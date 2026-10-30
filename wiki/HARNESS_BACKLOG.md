@@ -62,6 +62,7 @@ Bắt buộc log proposal khi:
 - **Đề xuất:** (a) BA tạo `FEAT-xxx.md` chính thức cho 2 spec này để vào luồng chuẩn có AC/status/milestones; **hoặc** (b) bổ sung chính thức "chế độ spec-sourced" vào `qa-orchestrator` + `qa-test-planner` + `qa-wiki-logger` — định nghĩa rõ: matrix hiển thị thế nào khi không có FEAT, ai/khi nào được sign-off, roll-up thay thế ra sao khi thiếu spine.
 - **Ưu tiên:** P1
 - **Status:** open
+- **Cập nhật 2026-10-30:** CR-LICH-SU-NHOM (3 FEAT/spec thiếu spine) — lần này còn thiếu cả `.project-config.yml`: pipeline phải chạy với `projectConfig` inline, không tick §4.4, không có `status.qa`/`signedOff` để ghi. Ghi nhận thêm ở HB-008; ưu tiên cân nhắc nâng P1 → có chế độ spec-sourced chính thức.
 
 ### HB-004 — Spec ZALO-OTP thiếu contract mã lỗi cho validate cơ bản (uuid/phone sai format)
 - **Phát hiện ngày:** 2026-09-28
@@ -97,6 +98,42 @@ Bắt buộc log proposal khi:
 - **Friction:** Reviewer append 2 dòng bằng cách nối cuối file, khiến chúng nằm ngoài bảng Markdown (sau đoạn "Đọc trend"). Phase 9 đã dời lên liền bảng (không đổi nội dung).
 - **Đề xuất:** Hướng dẫn qa-reviewer chèn dòng trend ngay sau hàng cuối của bảng (trước mục "## Đọc trend"), không append cuối file.
 - **Ưu tiên:** P2
+- **Status:** open
+
+### HB-008 — Thiếu `.project-config.yml` + FEAT spine cho CR-LICH-SU-NHOM → agent chạy config inline, không tick §4.4
+- **Phát hiện ngày:** 2026-10-30
+- **Phát hiện trong task:** CR-LICH-SU-NHOM — Phase 9 `qa-wiki-logger` (design-only, Phase 1-3 + 8)
+- **Loại:** process-debt
+- **Friction:** Project không có `.project-config.yml` và không có `wiki/features/FEAT-*.md` cho CR này. Orchestrator phải truyền `projectConfig` inline; Phase 9 bỏ B2 (checklist §4.4), B3 (roll-up §5), B4 (sign-off) và chỉ ghi hàng `(no FEAT spine)` vào matrix. Cùng gốc với HB-003 nhưng bổ sung thiếu config.
+- **Đề xuất:** Gộp xử lý với HB-003: (a) thêm `.project-config.yml` mẫu cho repo tester-skill (wikiPath, memoryPath, disciplines=[qa]); (b) định nghĩa chế độ "CR-sourced / spec-sourced" cho orchestrator + wiki-logger (matrix, sign-off, roll-up khi thiếu FEAT).
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-009 — Read tool lỗi với tên file có hậu tố "(1)/(2)" trong `tailieu/`
+- **Phát hiện ngày:** 2026-10-30
+- **Phát hiện trong task:** CR-LICH-SU-NHOM — Phase 1-3 (do orchestrator báo lại)
+- **Loại:** process-debt
+- **Friction:** Tool Read không mở được một số file `tailieu/` có "(1)" / "(2)" trong tên (nghi tên file lệch chuẩn Unicode NFC/NFD hoặc ký tự đặc biệt); agent phải dùng Grep để đọc thay thế, tốn lượt và dễ sót ngữ cảnh. Chưa xác minh nguyên nhân gốc.
+- **Đề xuất:** Chuẩn hoá tên file trong `tailieu/` (NFC, bỏ khoảng trắng + dấu ngoặc, hoặc đổi sang slug ASCII) và cập nhật trích dẫn trong wiki; hoặc ghi workaround vào skill `qa-flow` (dùng Grep `-n` theo dòng khi Read lỗi). Lưu ý: tên file "(n)" mang ý nghĩa bản hiệu lực (xem memory người dùng) — đổi tên phải giữ ánh xạ.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-010 — G026 BR03 hiện hành mâu thuẫn phiếu CR (Zalo quyết vs Gopany quyết) — spec chưa cập nhật
+- **Phát hiện ngày:** 2026-10-30
+- **Phát hiện trong task:** CR-LICH-SU-NHOM (`wiki/qa/intake/INTAKE-CR-LICH-SU-NHOM.md` Q-01)
+- **Loại:** contract-mismatch
+- **Friction:** G026 BR03 (v1.0 2026-08-17) ghi "một phần lịch sử gần đây, Zalo tự quyết, KHÔNG tự gate (~2 tuần)", mâu thuẫn trực tiếp BR-01/BR-02/AC của CR (Gopany gate theo từng thành viên, xem toàn bộ). Kéo theo rà lại G011 BR04, G017 BR13, G014 OOS01 vs G036 (Q-05, Q-07). Case có kết quả "xem toàn bộ" phải đánh `Chờ Q-01`, không tính phủ.
+- **Đề xuất:** BA xác nhận Q-01 (đổi mô hình gating?) rồi cập nhật G026 BR03 + các spec bị chạm; QA gỡ `Chờ Q-01` và tính lại độ phủ. Gắn với nhóm 8 Q chặn (Q-01, 02, 03, 04, 05, 11, 12, 15).
+- **Ưu tiên:** P0 (chặn 63 case nhóm A + 4 AC)
+- **Status:** open
+
+### HB-011 — Dữ liệu "tin nhiều tháng trước" không dựng được bằng nhóm mới → cần Dev seed
+- **Phát hiện ngày:** 2026-10-30
+- **Phát hiện trong task:** CR-LICH-SU-NHOM — test plan §môi trường / dữ liệu
+- **Loại:** template-gap
+- **Friction:** CR yêu cầu xem toàn bộ lịch sử không giới hạn thời gian (kể cả tin cũ nhiều tháng) và migration cho thành viên đã tham gia trước CR. QA không tạo được nhóm có lịch sử dài bằng nhóm mới, cũng thiếu bể tài khoản Zalo/Gopany đủ vai (Admin, Staff có/không quyền, thành viên mới/cũ).
+- **Đề xuất:** Dev seed 1-2 nhóm lịch sử dài (tin text/ảnh/file/ghim/thu hồi/xóa cách nhau nhiều tháng) + bể tài khoản trên staging/uat; ghi vào mục "Test data" của plan + Intake Form template (field "Cần seed lịch sử dài?").
+- **Ưu tiên:** P1
 - **Status:** open
 
 ---

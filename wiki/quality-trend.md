@@ -18,6 +18,12 @@
 | 2026-10-08 | TP-CR-004 + test-cases/CR-004.md (re-review sau fix, 79 case, 31 ❓, design; trục BR) | CR-004 | QA | qa-reviewer | 77 | 4 | 4 | 3 | escalate | [] | 1 |
 | 2026-10-30 | TP-CR-LICH-SU-NHOM + test-cases/CR-LICH-SU-NHOM.md (165 case, 36 B, 58 Chờ Q, design; trục BR; nguồn CR (1)) | CR-LICH-SU-NHOM | QA | qa-reviewer | 79 | 5 | 5 | 4 | loop-back | [] | 0 |
 | 2026-10-30 | TP-CR-LICH-SU-NHOM + test-cases/CR-LICH-SU-NHOM.md (re-review sau fix, 183 case = A 142/B 41, 63 Chờ Q nhóm A, design; trục BR; nguồn CR (1)) | CR-LICH-SU-NHOM | QA | qa-reviewer | 82 | 5 | 5 | 5 | escalate | [] | 1 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S1 + test-cases/NR-SUPPORT-01-S1.md (55 case = A 50/B 5, 2 Chờ Q-12, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S1 | QA | qa-reviewer | 86 | 4 | 4 | 4 | loop-back | [] | 0 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S4 + test-cases/NR-SUPPORT-01-S4.md (101 case = A 81/B 20, 5 Chờ Q nhóm A, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S4 | QA | qa-reviewer | 86 | 4 | 4 | 4 | loop-back | [] | 0 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S1 + test-cases/NR-SUPPORT-01-S1.md (re-review sau fix, 55 case = A 50/B 5, 4 Chờ Q nhóm A [Q-12 x2, Q-30 x2], 41 tính phủ, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S1 | QA | qa-reviewer | 94 | 5 | 5 | 5 | pass | [] | 1 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S2 + test-cases/NR-SUPPORT-01-S2.md (142 case = A 128/B 14, 34 Chờ Q nhóm A trong đó 9 Chờ toàn phần, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S2 | QA | qa-reviewer | 86 | 4 | 4 | 4 | loop-back | [] | 0 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S4 + test-cases/NR-SUPPORT-01-S4.md (re-review sau fix, 102 case = A 82/B 20, 8 Chờ Q nhóm A, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S4 | QA | qa-reviewer | 94 | 5 | 5 | 5 | pass | [] | 1 |
+| 2026-10-31 | TP-NR-SUPPORT-01-S2 + test-cases/NR-SUPPORT-01-S2.md (re-review sau fix, 142 case = A 128/B 14, 35 Chờ Q nhóm A trong đó 11 Chờ toàn phần, 117 tính phủ, design; trục BR; nguồn NR v1.0.0, không FEAT) | NR-SUPPORT-01-S2 | QA | qa-reviewer | 94 | 5 | 5 | 5 | pass | [] | 1 |
 
 ## Đọc trend (khi cần)
 

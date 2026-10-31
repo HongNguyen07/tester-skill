@@ -108,6 +108,7 @@ Bắt buộc log proposal khi:
 - **Đề xuất:** Gộp xử lý với HB-003: (a) thêm `.project-config.yml` mẫu cho repo tester-skill (wikiPath, memoryPath, disciplines=[qa]); (b) định nghĩa chế độ "CR-sourced / spec-sourced" cho orchestrator + wiki-logger (matrix, sign-off, roll-up khi thiếu FEAT).
 - **Ưu tiên:** P1
 - **Status:** open
+- **Cập nhật 2026-10-31:** lặp lại ở NR-SUPPORT-01 (S1/S2/S4, Phase 9): vẫn không có config/FEAT, matrix phải thêm hàng tổng + hàng con theo slice (`↳`) vì 1 NR = 8 slice, mà chế độ spec-sourced chưa định nghĩa "hàng con theo slice". Đây là lần thứ 3 (ZALO-OTP/Z-02, CR-LICH-SU-NHOM, NR-SUPPORT-01) → nâng ưu tiên đề xuất sang chế độ spec-sourced chính thức, gồm quy ước hàng tổng/hàng con.
 
 ### HB-009 — Read tool lỗi với tên file có hậu tố "(1)/(2)" trong `tailieu/`
 - **Phát hiện ngày:** 2026-10-30
@@ -133,6 +134,42 @@ Bắt buộc log proposal khi:
 - **Loại:** template-gap
 - **Friction:** CR yêu cầu xem toàn bộ lịch sử không giới hạn thời gian (kể cả tin cũ nhiều tháng) và migration cho thành viên đã tham gia trước CR. QA không tạo được nhóm có lịch sử dài bằng nhóm mới, cũng thiếu bể tài khoản Zalo/Gopany đủ vai (Admin, Staff có/không quyền, thành viên mới/cũ).
 - **Đề xuất:** Dev seed 1-2 nhóm lịch sử dài (tin text/ảnh/file/ghim/thu hồi/xóa cách nhau nhiều tháng) + bể tài khoản trên staging/uat; ghi vào mục "Test data" của plan + Intake Form template (field "Cần seed lịch sử dài?").
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-012 — Orchestrator chỉ dẫn ghi errorCode vào cột "Error Code", trái rule skill (cột để trống, chỉ Tester điền BUG-<NNN>)
+- **Phát hiện ngày:** 2026-10-31
+- **Phát hiện trong task:** NR-SUPPORT-01 S1/S2/S4 — Phase 3 (do orchestrator báo lại) + Phase 9
+- **Loại:** rule-clarification
+- **Friction:** Chỉ dẫn của orchestrator cho writer yêu cầu ghi mã lỗi kỳ vọng (vd 43002, 42201) vào cột Error Code. `qa-test-case-writing/skill.md` dòng 94 (và checklist dòng 132) quy định cột này để trống khi viết, Tester điền `BUG-<NNN>` khi Round Fail, KHÔNG phải nơi ghi mã lỗi kỳ vọng. Writer phải tự phát hiện mâu thuẫn và theo skill; mã lỗi kỳ vọng đưa vào Expected Result (theo từng bước). Không có file case nào cần sửa lại.
+- **Đề xuất:** (a) `qa-orchestrator` không ghi đè rule của skill khi dispatch: chỉ trỏ tới skill, không mô tả lại cột; (b) `qa-test-case-writer` tự nhắc rule "Error Code để trống" + "mã lỗi kỳ vọng nằm trong Expected Result" trong hand-back để phát hiện sớm khi prompt trái skill; (c) reviewer thêm 1 dòng checklist "cột Error Code trống" (đã có ở skill dòng 132, kiểm lại nó được chạy).
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-013 — Mã câu hỏi Q-nn trùng giữa các slice chạy song song (S1 và S2 cùng đề xuất Q-27)
+- **Phát hiện ngày:** 2026-10-31
+- **Phát hiện trong task:** NR-SUPPORT-01 S1/S2/S4 — Phase 2-3 chạy song song (`qa/intake/INTAKE-NR-SUPPORT-01.md` §7)
+- **Loại:** process-debt
+- **Friction:** Các planner/writer của S1, S2, S4 chạy song song, mỗi agent tự đặt số Q tiếp theo nên S1 và S2 cùng đề xuất Q-27; orchestrator phải gán lại thủ công (Q-26 từ S1, Q-27…Q-29 từ S2, Q-30 từ S1, Q-31…Q-36 từ S4, Q-37 từ S2) và case/plan đã trích mã cũ phải sửa theo. Tăng rủi ro trích sai Q trong case (`Chờ Q-nn`).
+- **Đề xuất:** quy ước: slice đặt mã **tạm** `Q-S<n>-nn` (vd `Q-S2-03`) trong plan/case; chỉ orchestrator gán số Q chính thức vào intake rồi thay mã tạm trong plan/case ở bước hợp nhất. Ghi quy ước vào `qa-orchestrator` + `qa-test-planner` + `qa-test-case-writer` (phần "câu hỏi mở"). Mã tạm không được dùng làm `Chờ` trong file case đã bàn giao.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-014 — Tài liệu NR do Codex viết từ code: 40 TC sẵn nhưng chỉ 16 AC cho 34 BR (AC gộp) → QA phải trace theo BR
+- **Phát hiện ngày:** 2026-10-31
+- **Phát hiện trong task:** NR-SUPPORT-01 — Phase 1 intake (§1.1) + Phase 9
+- **Loại:** missing-ac
+- **Friction:** `tailieu/12-...md` có 24 FR / 34 BR / 16 AC / 40 TC, nhưng AC gộp (AC-09 gộp 4 trạng thái x 3 hành động, AC-11 gộp UI + API + realtime, AC-12 gộp 5 BR, AC-15 gộp 4 BR); BR-03, 06, 09, 12, 23, 24, 29 không có AC riêng; FR-08, 09, 10, 14, 15, 17, 24 không có AC riêng. "AC phủ 100%" vì vậy không chứng minh phủ BR. Tài liệu viết từ code nên kỳ vọng theo code chưa qua BA duyệt (NR:15, NR:536).
+- **Đề xuất:** (a) giữ quy ước hiện tại: trục trace = BR (kèm FR/AC), TC tác giả chỉ đối chiếu, matrix ghi thêm số BR có case (13/34 sau S1/S2/S4); (b) BA tách AC cho 8 BR/7 FR nêu trên trước nghiệm thu, hoặc xác nhận chấp nhận trace theo BR; (c) thêm vào `qa-intake-classifier` một mục "AC-source gộp" (đã làm thủ công ở intake §1.1) để các tài liệu dạng này được xử lý đồng nhất; cân nhắc cột "# BR" thành cột chuẩn của matrix khi không có FEAT.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-015 — Test dùng chung + không có đồng hồ thử → S3/S5/S6/S7 chưa thực thi được nếu chưa chốt ADR-001
+- **Phát hiện ngày:** 2026-10-31
+- **Phát hiện trong task:** NR-SUPPORT-01 — Phase 1/2 (Q-15, Q-20) + initiative INIT-001 (D1, D5)
+- **Loại:** missing-skill
+- **Friction:** Môi trường Test là dùng chung (Q-20) và NR:68 chỉ nói "đồng hồ kiểm thử hoặc dữ liệu dựng sẵn" mà không nêu cơ chế (Q-15). Biên thời gian (reopen/edit), SLA, scheduler (`support:process-tickets`), tự đóng/nhắc và đổi cấu hình ở Thiết lập đều cần đồng hồ thử hoặc môi trường cô lập; Goni/Reverb/MySQL thật cũng chưa kiểm (Q-14, Q-17). Harness chưa có skill/checklist cho "chiến lược đồng hồ + môi trường cô lập".
+- **Đề xuất:** Duyệt `wiki/document/adr/ADR-001_support-ticket-test-env-clock-strategy.md` (đang Proposed) với Dev BE + DevOps trước khi thiết kế/thực thi S3, S5, S6, S7; sau đó thêm vào `qa-test-data` (hoặc skill mới) mục "đồng hồ thử / dựng sẵn mốc thời gian / khôi phục cấu hình mặc định", và field "Cần đồng hồ thử? Môi trường dùng chung?" vào Intake Form template. Liên quan HB-011 (seed dữ liệu).
 - **Ưu tiên:** P1
 - **Status:** open
 

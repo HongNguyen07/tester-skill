@@ -13,12 +13,18 @@
 >
 > **Cập nhật 2026-10-30:** thêm hàng CR-LICH-SU-NHOM (cũng `no FEAT spine`; nguồn = phiếu CR trong `tailieu/`).
 > Các hàng ZALO-OTP / Z-02 giữ nguyên số của lần regenerate trước (không đọc lại nguồn lần này).
+>
+> **Cập nhật 2026-10-31:** thêm NR-SUPPORT-01 (cũng `no FEAT spine`; nguồn = tài liệu NR trong `tailieu/`): 1 hàng tổng + 3 hàng con thụt `↳` cho slice S1/S2/S4 (hàng con nằm trong hàng tổng, không cộng dồn). Số liệu đọc từ file case/intake/initiative; các hàng cũ không đổi.
 
 | FEAT | # AC | # Test case | AC phủ % | Đã chạy % | Passed % | Defect mở | QA status | Sign-off |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZALO-OTP *(no FEAT spine)* | n/a¹ | 102 | 100%² | 0% | 0% | 0 | in-progress | ☐ |
 | Z-02 *(no FEAT spine)* | 31 | 95 | 100%³ | 0% | 0% | 0 | in-progress | ☐ |
 | CR-LICH-SU-NHOM *(no FEAT spine)* | 27 (+13 BR) | 183 (A 142 / B 41) | 85%⁴ (23/27) | 0% | 0% | 0 | in-progress (design) | ☐ |
+| NR-SUPPORT-01 *(no FEAT spine, 8 slice INIT-001)* | 16 (+34 BR, 24 FR) | 299 (S1 55 / S2 142 / S4 102; 5 slice còn lại chưa thiết kế) | 50%⁵ (8/16) | 0% | 0% | 0 | in-progress (design 3/8 slice) | ☐ |
+| ↳ NR-SUPPORT-01-S1 *(Quyền, cô lập, đường vào)* | 3 sở hữu (+3 BR) | 55 (A 50 / B 5) | 100%⁵ (3/3) | 0% | 0% | 0 | in-progress (design, review 94 pass) | ☐ |
+| ↳ NR-SUPPORT-01-S2 *(Khách: tạo, danh sách, chi tiết)* | 2 sở hữu (+5 BR) | 142 (A 128 / B 14) | 100%⁵ (2/2; AC-02 chỉ vế tạo) | 0% | 0% | 0 | in-progress (design, review 94 pass) | ☐ |
+| ↳ NR-SUPPORT-01-S4 *(Gopany: hàng chờ, nhận, giao, trả lời)* | 3 sở hữu (+5 BR) | 102 (A 82 / B 20) | 100%⁵ (3/3) | 0% | 0% | 0 | in-progress (design, review 94 pass) | ☐ |
 
 ¹ Spec ZALO-OTP không đánh số AC — trace theo Section/S-step; proxy gần nhất là errorCode
 (spec `tailieu/7` + `tailieu/8`): **17/17 = 100%** (thêm 30029 `account_already_verified` + 11000 cho verify; xem `qa/test-cases/ZALO-OTP.md` §2.9).
@@ -30,8 +36,9 @@ Gap còn mở: #1–#8 (xem `qa/test-cases/ZALO-OTP.md` §3; HB-002/HB-004/HB-00
 ³ 31/31 AC (§11 spec) có ≥1 case không phụ thuộc gap; 17/95 case đánh dấu ❓ chờ 18 OQ ở
 `qa/test-cases/Z-02.md` §3 (không ảnh hưởng tỉ lệ AC phủ vì mỗi AC còn case khác đã executable).
 ⁴ CR-LICH-SU-NHOM (phiếu CR "Điều chỉnh chức năng xem lịch sử nhóm cho thành viên mới", cập nhật 2026-10-30, mã case CRLS): **lane high-risk**, 3 hard gate (`data-integrity`, `security-test`, `cross-service-e2e` — gate thứ 3 tạm, xác nhận theo Q-03). 183 case = nhóm A (theo requirement) 142 + nhóm B (QA bổ sung) 41; trong A có 63 case `Chờ Q` (không tính phủ), 79 case không `Chờ`. AC phủ 23/27 = 85% **chỉ tính case A không `Chờ Q`**; 4 AC chưa có case không `Chờ` (AC-02, 04, 11, 23) do bị chặn bởi Q-01/Q-12; BR có case không `Chờ` 11/13 (thiếu BR-02, BR-11). **Con số có điều kiện Q-02** (giả định tạm "thành viên = tài khoản Zalo liên kết"); BA trả lời khác → rà lại. Review: 82/100 (vòng 2, gate `escalate`; vòng 1 = 79 loop-back). 16 câu hỏi Q-01…Q-16 chờ BA/Dev, **chặn**: Q-01, 02, 03, 04, 05, 11, 12, 15. Design-only — chưa execute nên không sign-off. Nguồn: `qa/intake/INTAKE-CR-LICH-SU-NHOM.md` · `qa/test-plans/TP-CR-LICH-SU-NHOM.md` · `qa/test-cases/CR-LICH-SU-NHOM.md`.
+⁵ NR-SUPPORT-01 (New Request "Ticket hỗ trợ giữa Gopany và công ty khách" v1.0.0 31/10/2026, mã case SUP1/SUP2/SUP4; cập nhật 2026-10-31): **lane high-risk** (`high-risk-confirmed` 2026-10-31, shift-left), 6 flag, **4 hard gate** (`security-test`, `multi-tenant-isolation`, `data-integrity`, `cross-service-e2e`; 2 gate sau tạm theo Q-01/Q-14/Q-17). Design-only 3/8 slice (S1, S2, S4; S3, S5, S6, S7, S8 chưa bắt đầu). **Hàng tổng:** 299 case = nhóm A 260 (S1 50 / S2 128 / S4 82) + nhóm B 39 (5/14/20); không trùng AC giữa slice. AC phủ 8/16 = 50% **chỉ tính case A không `Chờ Q`**: 7 AC phủ đủ (AC-01, 03, 04, 05, 06, 08, 11) + AC-02 phủ vế "tạo" (vế "trả lời" thuộc S3); 8 AC còn lại (AC-07, 09, 10, 12, 13, 14, 15, 16) thuộc S3/S5/S6/S7/S8 chưa thiết kế (nếu chỉ tính AC phủ đủ: 7/16 = 44%). BR sở hữu có case 13/34 (S1: BR-01, 02, 16; S2: BR-03, 04, 05, 06, 24; S4: BR-08, 09, 10, 17, 23). **Case tính phủ (không `Chờ` toàn phần):** S1 41 (4 `Chờ`: Q-12 x2, Q-30 x2), S2 117 (35 `Chờ`, trong đó 11 `Chờ` toàn phần), S4 74 (8 `Chờ`) — mỗi slice đếm theo định nghĩa trong file case của slice, tổng 232. **Review:** 94/100 `pass` cả 3 slice (vòng 2 sau loop-back 86). **37 câu hỏi Q-01…Q-37** (`qa/intake/INTAKE-NR-SUPPORT-01.md` §7): **chặn thực thi** Q-01, 14, 15, 16, 17, 20 (+ Q-04, Q-11 một phần); **chặn kỳ vọng** Q-05, 09, 11, 12; chặn kỳ vọng một phần (S1/S2/S4 chạm) Q-28, 30 và các Q MỘT PHẦN khác (Q-02, 03, 06, 07, 08, 10, 18, 19, 23–27, 31–34). Dev status theo NR: đã merge `dev` 31/10 (hrm-api MR !4975, FE MR !3320), đã migration + `support:install` trên Test (công ty nhà id 38), **chưa nghiệm thu, chưa chạy ca nào** → không sign-off. Thực thi chờ G0 (Q-16) + Q-20 (Test dùng chung) trước; không có FEAT nên không có `status.qa`/`signedOff` để ghi. Nguồn: `document/initiatives/INIT-001_nr-support-01-ticket-ho-tro.md` · `qa/intake/INTAKE-NR-SUPPORT-01.md` · `qa/test-plans/TP-NR-SUPPORT-01-S{1,2,4}.md` · `qa/test-cases/NR-SUPPORT-01-S{1,2,4}.md`.
 
-Đã chạy %/Passed % = 0% cho cả 3 dòng — `qa/test-runs/` chỉ có `_template.md`, chưa có run nào.
+Đã chạy %/Passed % = 0% cho cả 7 dòng (4 dòng NR-SUPPORT-01 gồm 1 dòng tổng + 3 dòng con S1/S2/S4; dòng con nằm trong dòng tổng, không cộng dồn) — `qa/test-runs/` chỉ có `_template.md`, chưa có run nào.
 Defect mở = 0 — `qa/defects/` chỉ có `_template.md`, chưa có defect nào được tạo.
 
 ## Chú thích cột

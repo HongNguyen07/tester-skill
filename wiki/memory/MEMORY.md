@@ -10,6 +10,8 @@ _(chưa có)_
 ## Project (facts về initiative, deadline, stakeholder)
 
 - [ZALO-OTP nguồn spec](project_zalo-otp-sources.md) — tailieu/7 (send) + tailieu/8 (verify) là spec theo endpoint, test trên api-dev (discipline=QA)
+- [CR-LICH-SU-NHOM nguồn + trạng thái design](project_cr-lich-su-nhom-sources.md) — phiếu CR (1) + G026/G014/G033/G011/G017/G024, mã CRLS, 183 case, 8 Q chặn, giả định Q-02 (discipline=QA)
+- [NR-SUPPORT-01 nguồn + trạng thái design](project_nr-support-01-sources.md) — tailieu/12, 8 slice INIT-001 (S1→S2→S4→S3→S5→S7→S6→S8), mã SUP<n>, S1/S2/S4 design xong 31/10 (299 case, review 94), 37 Q, quy ước Q-S<n>-nn (discipline=QA)
 
 ## Reference (pointer external systems)
 

@@ -281,6 +281,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-028 — Run song song 3 writer EPIC-WS-US1 bị huỷ giữa chừng do giới hạn 5 giờ của model → 2 writer chết, file `_parts` dở
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** EPIC-WS-US1 — Phase 3 (3 writer song song, `wiki/qa/test-cases/_parts/EPIC-WS-US1-P1.md` / `-P2.md` / `-P3.md` còn dở, chưa ghép, chưa có `qa/test-cases/EPIC-WS-US1.md`); đối chứng EPIC-SDT-US12 cùng ngày (1 writer, 132 case, xong một lượt — Lịch sử cập nhật của `qa/test-cases/EPIC-SDT-US12.md`)
+- **Loại:** process-debt
+- **Friction:** Run EPIC-WS-US1 tách 3 writer chạy song song; giữa chừng chạm giới hạn 5 giờ sử dụng của model nên run bị huỷ, 2 writer chết khi đang viết. Ba file `_parts` nằm lại ở trạng thái dở, không biết khối nào đã viết xong / khối nào cắt ngang, nên không dùng tiếp được mà không đọc lại toàn bộ. Song song làm tốn quota nhanh hơn (3 writer cùng đọc nguồn lớn) và khi đứt thì mất nhiều hơn. Cùng họ với HB-019 (phiên bị ngắt làm mất việc của writer) và HB-025 (ghép phần song song lệch dữ liệu).
+- **Đề xuất:** (a) `qa-orchestrator`: feature ước **≤ ~130 case** → dùng **1 writer** (US12 làm vậy, 132 case, ổn, không phải ghép); chỉ tách song song khi lớn hơn rõ rệt hoặc có slice độc lập; (b) khi chạy song song, `qa-test-case-writer` ghi file **theo khối BR** (mỗi khối một lần Edit/append) và **đóng khối sau mỗi BR** — ghi dòng mốc "Khối BRxx xong: [ID đầu]–[ID cuối]" ngay trong file — để phần đã viết dùng được khi phiên chết; hand-back nêu khối cuối đã ghi (bổ sung HB-019); (c) trước khi dispatch nhiều writer, orchestrator ước lượng quota / thời gian còn lại; (d) việc dọn EPIC-WS-US1: đọc `_parts` hiện có, xác định khối hoàn chỉnh, viết tiếp phần thiếu bằng 1 writer rồi ghép.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-029 — Lớp lỗi mới của feature bảo mật: "bất biến Pass rỗng" + bộ đếm khóa đăng nhập dùng chung tài khoản giữa các case
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** EPIC-SDT-US12 — Phase 8 review iter 0 (91, loop-back; `quality-trend.md` dòng EPIC-SDT-US12 iter 0): MF-3 nhóm N6 ([TMKG_34], [TMKG_39]–[TMKG_41], [TMKG_43]; [TMKG_39] bị US4:62 đăng xuất mọi thiết bị che) và MF-1 [TMKG_88] (bộ đếm khóa nhiễm từ [TMKG_32] bước 4 trên G0-2 — khóa ở lần 4 chứ không phải lần 5, US3:56); đã sửa ở loop-back 1 (định nghĩa BẤT-BIẾN-MK "Chống Pass rỗng", quy ước "Bộ đếm khóa" trong Quy ước dữ liệu của `qa/test-cases/EPIC-SDT-US12.md`)
+- **Loại:** checklist-fix
+- **Friction:** Hai lỗi chỉ có ở feature bảo mật / đăng nhập, checklist writer chưa có: (1) **bất biến Pass rỗng** — case kiểm phủ định ("mật khẩu đã có **không** bị ghi đè") sẽ đạt mặc định nếu lần gửi thử không bao giờ tới server (màn 03 không mở, nút mờ, thiết bị đã bị đăng xuất), tức Pass mà không kiểm gì; (2) **trạng thái chia sẻ ẩn** — bộ đếm sai mật khẩu / khóa đăng nhập tính theo tài khoản, case trước để lại lần sai trên cùng tài khoản làm case sau khóa sớm hơn kỳ vọng; tài khoản bền chưa có mật khẩu (G0r / G1r) còn cộng dồn qua vòng / retest vì không reset được bằng đăng nhập đúng.
+- **Đề xuất:** thêm vào checklist `qa-test-case-writing` (mục bảo mật) và `qa-reviewer`: (a) **mỗi bất biến phủ định phải kèm bằng chứng hành động đã thực sự xảy ra** (video thấy request / nút đang tải, proxy log, log server) — không có bằng chứng → `NA` kèm lý do, không ghi Pass; Expected ghi rõ dòng "chống Pass rỗng"; (b) **tài khoản dùng chung giữa các case phải ghi trạng thái bộ đếm / khóa ở Precondition** (số lần sai hiện tại, đã đăng nhập đúng để về 0 chưa, còn trong 15 phút khóa không) và thứ tự chạy; case cố ý khóa chạy cuối trên tài khoản đó; (c) quy ước chung ở `qa-test-data`: trạng thái tích lũy theo tài khoản (bộ đếm khóa, hạn mức OTP theo SĐT) là "dữ liệu tiêu hao", phải có bảng theo dõi như tài khoản tươi.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-030 — "Kênh kiểm": case assert câu thông báo trên web trong khi web làm sau app (EPIC-SDT:180) → template plan mobile cần kênh kiểm độc lập định nghĩa sẵn
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** EPIC-SDT-US12 — Phase 8 review iter 0 → loop-back 1 (SF-2 "Web ẩn danh" → "Kênh kiểm", Q-25 mới) và review iter 1 (SF-A [TMKG_89] Expected bước 2 assert câu US4 nguyên văn trên web; SF-B Quên mật khẩu trên web ở [TMKG_39] / [TMKG_89] / [TMKG_90]) — `qa/test-cases/EPIC-SDT-US12.md` Quy ước dữ liệu "Kênh kiểm", Q-25
+- **Loại:** template-gap
+- **Friction:** Feature mobile cần kiểm mật khẩu phía server mà không làm hỏng phiên app đang test, writer mặc định dùng "web ẩn danh" và assert nguyên văn câu thông báo US3 / US4 trên web. Nhưng EPIC-SDT:180 ghi web làm sau app (cùng API, release riêng) — web có thể chưa có đăng nhập email / SĐT + mật khẩu (US3) hay Quên mật khẩu (US4), nên các case đó không chạy được hoặc assert sai câu chữ. Phải sửa qua 2 vòng review (loop-back 1 + sau iter 1) mới đồng bộ hết.
+- **Đề xuất:** `qa/test-plans/_template.md` (phần môi trường / dữ liệu cho feature mobile) và `qa-test-planner`: định nghĩa sẵn mục **"Kênh kiểm"** — kênh độc lập để kiểm trạng thái phía server, **ưu tiên máy app thứ hai đã đăng xuất** (case 2 thiết bị → máy thứ ba); web chỉ dùng khi đã xác nhận web có chức năng tương ứng; câu thông báo nguyên văn chỉ assert trên kênh cùng nền tảng với spec; evidence ghi rõ kênh. Intake hỏi sớm "nền tảng còn lại đã có chức năng phụ thuộc chưa" (như Q-25) thay vì để writer tự giả định.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

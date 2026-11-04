@@ -209,6 +209,42 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-020 — Q trùng số giữa intake và writer đã tránh được nhờ writer đánh số tiếp từ Q cuối của intake (quy ước đã hoạt động)
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** G034 — Phase 3 + Phase 9 (`qa/test-cases/G034.md` §"Câu hỏi cần chốt", §"Q mới đề xuất")
+- **Loại:** process-debt
+- **Friction:** Không có friction lần này: INTAKE-G034 dừng ở Q-21, writer đánh số tiếp Q-22…Q-28, reviewer vòng 1 thêm Q-29, orchestrator chuyển cả 8 câu vào intake (nay 29 Q) mà không phải gán lại số như HB-013 (NR-SUPPORT-01, nhiều slice song song). Lý do chạy được: chỉ một writer, intake được orchestrator cập nhật tuần tự sau mỗi vòng.
+- **Đề xuất:** ghi vào `qa-test-case-writer` quy ước "khi chỉ có một writer: đánh số Q tiếp từ Q cuối của intake, đánh dấu **Mới** + 'chưa đưa vào INTAKE' trong bảng Q, và có mục 'Q mới đề xuất (chuyển cho intake)' để orchestrator hợp nhất"; khi nhiều slice song song vẫn dùng mã tạm `Q-S<n>-nn` của HB-013. Không cần sửa gì khác.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-021 — Lỗi dữ liệu bộ test (PCHL_211) chỉ lộ ở vòng 2 → writer tự tính lại trạng thái ☐/▣/☑ theo bộ dữ liệu trước khi nộp
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** G034 — Phase 8 reviewer vòng 1 (97, `escalate`, MF-5)
+- **Loại:** checklist-fix
+- **Friction:** [PCHL_211] (AC-17, ô nhân sự ▣ sau khi bỏ tick một hội thoại) có Expected mâu thuẫn với bộ dữ liệu 10B-S-211 (trạng thái ☐/▣/☑ theo BR07 không khớp tập hội thoại còn tick). Reviewer vòng 0 (86, 4 MF) không bắt được; vòng 1 mới bắt thành MF-5 khi đã hết lượt loop nên phải `escalate` cho Hồng duyệt sửa; vòng 2 (2026-11-04) sửa bước 2 bỏ tick K, thêm thành phần bộ 10B-S-211 vào Precondition, viết lại Expected bước 2-4 → 100. Case trạng thái ▣/☑ nhiều người × nhiều hội thoại là loại dễ sai số học.
+- **Đề xuất:** thêm vào checklist `qa-test-case-writing` (và hand-back của writer): với mỗi case có ô tri-state (☐/▣/☑, "có ở n/N"), **tính lại từ bộ dữ liệu trong Precondition** (liệt kê tập hội thoại của từng nhân sự, đếm n/N, suy ra ký hiệu) rồi mới ghi Expected; ghi bảng tính nhỏ ở Note hoặc "Quy ước dữ liệu". Reviewer vòng 0 cũng tính lại ngẫu nhiên ≥3 case tri-state.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-022 — Orchestrator nêu "kỳ vọng 97" làm reviewer ghi sai điểm → reviewer phải tính theo công thức, orchestrator không gợi số
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** G034 — Phase 8 (loop 1 → 2) theo báo của orchestrator; `quality-trend.md` dòng 28 (97, escalate) và 31 (100, pass)
+- **Loại:** process-debt
+- **Friction:** Theo orchestrator, prompt gửi reviewer có nêu điểm kỳ vọng (97) khiến reviewer ghi điểm sai so với kết quả tính theo `wiki/SCORING.md`; điểm cuối cùng 100 ở vòng 2 mới tính đúng theo công thức. Gợi số làm lệch ① ② ⑤ và làm quality-trend mất độ tin cậy (anchoring). Tôi không có prompt gốc để dẫn chính xác chỗ sai; dòng trend 28 giữ nguyên (append-only).
+- **Đề xuất:** `qa-orchestrator`: khi dispatch `qa-reviewer` không nêu điểm/gate kỳ vọng, chỉ nêu phạm vi file + must-fix cần kiểm lại. `qa-reviewer`: luôn tính điểm từ 6 dimension theo công thức SCORING.md, ghi bảng dimension trong báo cáo, bỏ qua số do caller gợi; nếu caller nêu số thì ghi nhận là friction.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-023 — INTAKE/TP-CR-005 còn dựa bản CR-005 cũ; `tailieu/` có "CR-005 - Staff có quyền assign được unassign (2).md" (viết lại 08/10)
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** G034 — Phase 1 intake (INTAKE-G034 dòng 21, 241, 438: `CR5b` = bản (2), `CR5a` = bản cũ) + Phase 9
+- **Loại:** missing-ac
+- **Friction:** G034 test theo G034 + CR5b (bản (2)), nhưng INTAKE-CR-005 / TP-CR-005 đã làm trước đó dựa bản cũ (CR5a); tên quyền Assign khác giữa 2 bản (liên quan Q-04 và 9 case ma trận quyền), R4/R5/D7/Q-02 của intake CR-005 có thể lệch. Intake G034 đã ghi "rà lại INTAKE-CR-005 / TP-CR-005, không sửa trong intake này" nhưng chưa ai nhận việc. Đ-01: G003 v1.11 vẫn "chỉ Admin unassign" (G003:197, :311, :603) → BA cập nhật.
+- **Đề xuất:** mở run rà `INTAKE-CR-005` + `TP-CR-005` (và test case CR-005 nếu có) theo bản (2); đồng thời BA cập nhật G003 UC-07 b5, BR15, AC theo CR-005 (2). Cho tới khi rà xong, các số liệu CR-005 coi là "theo bản cũ" và các case G034 ghi nhãn `nguồn: G034/CR5b only`.
+- **Ưu tiên:** P1
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

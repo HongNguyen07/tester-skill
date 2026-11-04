@@ -173,6 +173,42 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P1
 - **Status:** open
 
+### HB-016 — Spec cha CR-ANH-VIEWER chưa có test case → phần kế thừa phải viết ở nhóm B, nên có run riêng
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** CRNR-TRINH-XEM-ANH — Phase 3 + Phase 9 (`qa/test-cases/CRNR-TRINH-XEM-ANH.md`, nhóm B)
+- **Loại:** coverage-gap
+- **Friction:** CRNR thay thế một phần spec cha (cuộn chuột/nhấp đúp zoom, Đ-01) nhưng phần còn lại của spec cha ("[CR] Bổ sung các thao tác đối với ảnh đang được mở ra xem trong đoạn chat" v1.1, spec ESC, spec thu hồi) chưa có file test case nào. Writer phải đưa regression kế thừa vào nhóm B ([TXAN_146]-[TXAN_160]: R1…R8 icon zoom/xoay/kéo, Đóng/Esc, thumbnail, modal Chuyển tiếp, ảnh thu hồi, hội thoại phía sau, zoom trang) và bị `không tính phủ` (nhóm B), nên ma trận không phản ánh độ phủ của spec cha; đồng thời nguy cơ trùng/lệch với bộ case spec cha khi nó được viết sau.
+- **Đề xuất:** mở một run `qa-test-case-writer` riêng cho spec cha (id gợi ý `CR-ANH-VIEWER`, kèm ESC + thu hồi) có AC/BR của chính nó; khi có, chuyển R1…R8 ở nhóm B của CRNR sang tham chiếu (hoặc xóa trùng) và giữ ở CRNR chỉ phần hồi quy do thay đổi. Cho đến lúc đó, đánh dấu R1…R8 là "chạy lại sau mỗi lần Dev sửa".
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-017 — Q "MỘT PHẦN" ảnh hưởng kỳ vọng phải `Chờ`, không dùng `[giả định]` (lỗi TXAN_119)
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** CRNR-TRINH-XEM-ANH — Phase 8 reviewer vòng 0 (MF-3, 77 loop-back)
+- **Loại:** rule-clarification
+- **Friction:** [TXAN_119] (BR-32 / AC-25, cụm nút khi đổi kích thước cửa sổ) viết kỳ vọng "giữ vị trí tương đối" kèm `[giả định Q-24]`; reviewer bắt là kỳ vọng vượt spec vì Q-24 ảnh hưởng trực tiếp kết quả Pass/Fail. Plan cho phép giả định ở cấp case (Q-01, Q-05, Q-07, Q-13…) nhưng không phân định giả định nào được dùng khi đổi kỳ vọng. Cũng gặp ở [TXAN_52]-[TXAN_58] (MF-2: phần vị trí ảnh dựa ngầm vào Q-02). Sửa vòng 1: [TXAN_119] chỉ assert phần chắc (trong vùng xem, không chồng toolbar/thumbnail, 52 × 52), phần mơ hồ tách thành [TXAN_197] `Chờ Q-24`.
+- **Đề xuất:** thêm rule vào `qa-test-case-writing` + checklist reviewer: Q mức MỘT PHẦN mà câu trả lời đổi kết quả Pass/Fail của một bước → bước đó `Chờ Q-nn` và tách thành case riêng; `[giả định Q-nn]` chỉ dùng cho điều kiện dựng/đo (dung sai, loại chuột, ngưỡng đo) không đổi kỳ vọng nghiệp vụ. Thêm vào `qa-test-planner` mục "giả định cấp case" cột "đổi kỳ vọng? (có → Chờ)".
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-018 — Kỳ vọng "mức zoom tuyệt đối sau Xoay" phải tra spec cha (CR:107); reviewer bắt được MF-1
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** CRNR-TRINH-XEM-ANH — Phase 8 reviewer vòng 0 (MF-1)
+- **Loại:** checklist-fix
+- **Friction:** [TXAN_132]-[TXAN_134] đặt thứ tự thao tác Phóng to rồi Xoay và kỳ vọng mức zoom giữ nguyên, trái CR:107 (spec cha: Xoay đặt mức về 1). CRNR không nhắc lại quy tắc này nên writer không thấy khi chỉ đọc CRNR. Sửa vòng 1: Xoay trước, Phóng to sau, Expected thêm bước 1. Liên quan Đ-08/Q-27 (mức 1 sau Xoay = vừa vùng xem theo góc mới) vẫn chờ BA.
+- **Đề xuất:** thêm vào checklist `qa-test-case-writing` mục "kỳ vọng nói về mức/vị trí/trạng thái tuyệt đối sau một thao tác → grep spec cha cho thao tác đó (Xoay, Thu nhỏ, Đóng…) trước khi viết". Planner ghi trong plan danh sách "thao tác của spec cha có tác dụng phụ lên trạng thái" (Xoay → mức 1). Reviewer giữ bước đối chiếu chéo spec kế thừa.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-019 — Phiên bị ngắt làm mất việc của writer → writer Edit từng phần thay vì Write cả file lớn
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** CRNR-TRINH-XEM-ANH — Phase 3 (file case 197 dòng bảng rộng 15 cột, ~480 dòng)
+- **Loại:** process-debt
+- **Friction:** Phiên writer bị ngắt giữa chừng khiến công việc đang làm bị mất và phải làm lại; file case của TXAN dài (trên 180 dòng case + 8 mục thống kê/ma trận) nên rủi ro cao khi sinh bằng một lần Write. Phục hồi tốn thêm vòng, và lần loop-back vòng 1 cũng phải sửa nhiều chỗ ([TXAN_52]-[TXAN_58], [TXAN_187]-[TXAN_197]).
+- **Đề xuất:** cập nhật `qa-test-case-writer`: với file case lớn (ước > ~60 case hoặc > ~300 dòng) tạo khung (header, bảng thông tin, Manual test) trước, rồi Edit/append từng khối nhóm BR (5.1, 5.2…) và ghi tiến độ ngay vào file; ma trận BR/AC + thống kê viết ở bước cuối. Hand-back ghi "khối cuối đã ghi" để orchestrator nhận biết file chưa hoàn tất.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

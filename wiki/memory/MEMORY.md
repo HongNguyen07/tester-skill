@@ -14,6 +14,7 @@ _(chưa có)_
 - [NR-SUPPORT-01 nguồn + trạng thái design](project_nr-support-01-sources.md) — tailieu/12, 8 slice INIT-001 (S1→S2→S4→S3→S5→S7→S6→S8), mã SUP<n>, S1/S2/S4 design xong 31/10 (299 case, review 94), 37 Q, quy ước Q-S<n>-nn (discipline=QA)
 - [CRNR-TRINH-XEM-ANH nguồn + trạng thái design](project_crnr-trinh-xem-anh-sources.md) — CRNR Approved 15/10 + spec cha CR-ANH-VIEWER/ESC/thu hồi, mã TXAN, 197 case (A 156/B 41, 40 Chờ), 3 Q chặn (Q-01/02/03), review 88, chờ Dev `data-zoom` (discipline=QA)
 - [G034 nguồn + trạng thái design](project_g034-sources.md) — G034 v1.2 + CR-005 (2), mã PCHL, 212 case (A 162/B 50, 30 Chờ), Q-03/06/16 chặn, giả định Q-02/Q-04, review 100, INTAKE/TP-CR-005 chưa rà (discipline=QA)
+- [NR-DA-XEM-TIN-GUI nguồn + trạng thái design](project_nr-da-xem-tin-gui-sources.md) — NR "(2)" Draft 30/10 + G003/G036/G032 (1)/CRLS/CRTH, mã DXTG, 274 case (A 215/B 59, 32 Chờ), Q-06/17/24 chặn, giả định GA-01…GA-07, review 94, X = hồi quy / XP = exploratory, không FEAT, chạy qua /qa-orchestrator (discipline=QA)
 
 ## Reference (pointer external systems)
 

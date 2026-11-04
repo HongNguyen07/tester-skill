@@ -245,6 +245,42 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P1
 - **Status:** open
 
+### HB-024 — Agent plugin `tester-skill:qa-*` lỗi "plugin was synced for another account" → phải chạy general-purpose + đọc `agents/<tên>.md`
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** NR-DA-XEM-TIN-GUI — mọi phase dispatch sub-agent của qa-orchestrator (Phase 1 → 9)
+- **Loại:** process-debt
+- **Friction:** Gọi `Agent` với `subagent_type: tester-skill:qa-intake-classifier` / `qa-test-planner` / `qa-test-case-writer` / `qa-reviewer` / `qa-wiki-logger` bị từ chối với thông báo "plugin was synced for another account" (plugin 1.0.2 nằm trong thư viện org GOPANY.LTD; org "Gopany" còn bản cũ — xem memory `tester-skill-plugin-claude-ai`). Orchestrator phải chạy agent `general-purpose` và bảo agent đọc `agents/<tên>.md` để đóng vai — mất model/tool set khai báo trong frontmatter (vd `qa-wiki-logger` khai `model: sonnet`, tools không Bash) và mỗi phase phải nhắc lại "chỉ Read/Glob/Grep/Write/Edit; KHÔNG git".
+- **Đề xuất:** (a) trước khi chạy `/qa-orchestrator` kiểm org đăng nhập (`claude` login đúng GOPANY.LTD) và gỡ bản plugin cũ ở org "Gopany"; (b) ghi vào `qa-orchestrator` một fallback chuẩn: khi `subagent_type` plugin lỗi → dùng `general-purpose` + brief bắt buộc gồm "đọc `agents/<tên>.md` trước, giữ đúng tools/giới hạn trong frontmatter, không git"; (c) ghi nhận lỗi này một lần ở đầu run (không lặp ở từng phase).
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-025 — Writer song song 3 phần → ghép chưa đồng bộ dữ liệu dùng chung + lỗi "người thao tác phải mở nhóm nên bị tính đã xem" (BR-07)
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** NR-DA-XEM-TIN-GUI — Phase 3 (3 writer P1/P2/P3 song song, file ghép `qa/test-cases/NR-DA-XEM-TIN-GUI.md`) + Phase 8 review iter 0 (91, loop-back: MF-1 [DXTG_133], MF-2 [DXTG_64], MF-3 [DXTG_21] / [DXTG_211] / [DXTG_254] / [DXTG_266]) và iter 1 (91, escalate: MF-1b [DXTG_133])
+- **Loại:** checklist-fix
+- **Friction:** Hai nhóm lỗi chỉ lộ sau khi ghép: (1) **dữ liệu dùng chung không đồng bộ** — tên gợi nhớ của R1 có 3 giá trị khác nhau giữa các phần (GN-R1 / giá trị trong [DXTG_21] / [DXTG_211] không khôi phục), nhóm G4 được nhiều phần dùng với thành phần khác nhau (phải tách G4-a / G4-b / G4 mới), mốc tách tin dài ghi 1.000 ở phần này và 2.000 (CR-004) ở phần kia, TEN-DAI có 3 độ dài (40 / 41 / 60); (2) **sai nghiệp vụ read-receipt** — [DXTG_133] và [DXTG_64] cho người thao tác (R2 / R7) mở nhóm để làm bước phụ, nên theo BR-07 (NRDX:137) người đó bị tính đã xem các tin trước mốc đọc, làm kỳ vọng số người xem sai; reviewer iter 0 bắt một phần, iter 1 mới bắt hết → hết lượt loop, phải escalate cho Hồng duyệt. Backup 3 phần gốc: `wiki/qa/_backup/NR-DA-XEM-TIN-GUI_2026-11-04_parts/`.
+- **Đề xuất:** (a) brief cho writer song song PHẢI nêu **bất biến dữ liệu dùng chung** (bảng ký hiệu khoá: tên gợi nhớ, thành phần nhóm, mốc số như 1.000 / 2.000 / 40 ký tự, ai có cài đặt gì) do orchestrator chốt TRƯỚC khi tách phần, writer không được định nghĩa lại; (b) thêm vào checklist `qa-test-case-writing` (hoặc `qa-test-design`) cho feature kiểu read-receipt / trạng thái đã đọc: **"ai mở hội thoại trong case thì được tính đã đọc"** — mỗi bước có người nhận mở nhóm phải cộng người đó vào kỳ vọng hoặc dùng người thao tác khác (TK nguồn / nhân sự); (c) writer ghép phải grep mọi **chuỗi dữ liệu thô ngoài ký hiệu** (số mốc, tên riêng, độ dài) và quy về bảng ký hiệu trước khi nộp; reviewer iter 0 kiểm ngẫu nhiên ≥ 3 case có nhiều người nhận thao tác.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-026 — Brief orchestrator ghi "Round để trống" trái rule skill (Round 1–3 = `Todo`) → 2/3 writer theo brief, 1 theo rule (lặp HB-012)
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** NR-DA-XEM-TIN-GUI — Phase 3 (brief writer P1/P2/P3) + bước ghép (`qa/test-cases/NR-DA-XEM-TIN-GUI.md` Lịch sử cập nhật: "Round 1–3 = `Todo` cho mọi case")
+- **Loại:** rule-clarification
+- **Friction:** Brief của orchestrator cho 3 writer ghi "cột Round 1–3 để trống", trong khi `qa-test-case-writing` quy định giá trị khi viết là `Todo`. Hai writer theo brief (ô trống), một writer theo skill (`Todo`) → file ghép lệch, writer ghép phải thống nhất lại 274 × 3 ô. Cùng mẫu lỗi với HB-012 (NR-SUPPORT-01: brief bắt ghi errorCode vào cột Error Code trái skill): orchestrator mô tả lại cột của template thay vì chỉ trỏ skill.
+- **Đề xuất:** (a) `qa-orchestrator`: khi dispatch writer KHÔNG mô tả lại giá trị cột của template (Round, Error Code, Date, Tester…), chỉ trỏ "theo skill `qa-test-case-writing`"; nếu cần nhắc thì chép nguyên văn rule; (b) `qa-test-case-writer`: khi brief trái skill → theo skill và ghi friction ở hand-back (như HB-012 b) thay vì im lặng làm theo brief; (c) writer ghép thêm bước kiểm "giá trị cột cố định giống nhau giữa các phần" trước khi đánh số lại.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-027 — Tên nhóm `X` không cố định: brief gọi X = hồi quy, TP-G034 / TP-CRNR dùng X = exploratory → cần quy ước trong template plan
+- **Phát hiện ngày:** 2026-11-04
+- **Phát hiện trong task:** NR-DA-XEM-TIN-GUI — Phase 2 (`qa/test-plans/TP-NR-DA-XEM-TIN-GUI.md` §1.3 ghi chú "Đặt tên nhóm") + Phase 3 (khối "Hồi quy (X) R1…R10", nhóm B charter `XP`)
+- **Loại:** template-gap
+- **Friction:** Brief của orchestrator cho planner gọi **X = nhóm hồi quy** (R1–R10) và đặt exploratory / perf-smoke là **XP**; hai plan trước (TP-G034, TP-CRNR-TRINH-XEM-ANH) dùng **X = exploratory**. Planner phải ghi chú lệch ngay trong plan để writer theo; khi đọc chéo giữa các feature (matrix, memory, quality-trend) "17 hồi quy X" và "charter X" dễ bị hiểu ngược. Run này giữ X = hồi quy, XP = exploratory như plan đã ghi; không sửa lại.
+- **Đề xuất:** cố định quy ước tên nhóm trong `qa/test-plans/_template.md` (và nhắc ở `qa-test-planner`): **N1…Nn** = nhóm theo BR/AC, **R** = hồi quy (R1…Rn, bảng ma trận hồi quy), **X** = exploratory / perf-smoke (như TP-G034 / TP-CRNR); brief orchestrator không đặt tên nhóm khác template. Feature này giữ nguyên X = hồi quy / XP = exploratory (đã ghi chú trong plan) — không đổi ID case.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

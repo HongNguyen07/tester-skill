@@ -16,6 +16,7 @@ _(chưa có)_
 - [G034 nguồn + trạng thái design](project_g034-sources.md) — G034 v1.2 + CR-005 (2), mã PCHL, 212 case (A 162/B 50, 30 Chờ), Q-03/06/16 chặn, giả định Q-02/Q-04, review 100, INTAKE/TP-CR-005 chưa rà (discipline=QA)
 - [NR-DA-XEM-TIN-GUI nguồn + trạng thái design](project_nr-da-xem-tin-gui-sources.md) — NR "(2)" Draft 30/10 + G003/G036/G032 (1)/CRLS/CRTH, mã DXTG, 274 case (A 215/B 59, 32 Chờ), Q-06/17/24 chặn, giả định GA-01…GA-07, review 94, X = hồi quy / XP = exploratory, không FEAT, chạy qua /qa-orchestrator (discipline=QA)
 - [EPIC-SDT-US12 nguồn + trạng thái design](project_epic-sdt-us12-sources.md) — US12 Outline 24/10 (id 25dfba8b…) + EPIC-SĐT final 19/10 (US5/US9/US3/US4), mã TMKG, 132 case (A 94/B 38, 8 Chờ), Q-13/Q-17 chặn thực thi, GA-01…GA-09 (GA-05 = US5 AC18a gỡ, điều kiện tiên quyết), review 94, 1 writer, không FEAT (discipline=QA)
+- [CR-THONG-BAO-CHAT nguồn tài liệu Dev + trạng thái design](project_cr-thong-bao-chat-sources.md) — `tailieu/chat-notification-telegram-doc.md` (tài liệu Dev, không BR/AC; trục R-01…R-15 tự dựng), mã TBCH, 167 case (A 60/B 107, 15 Chờ), phủ R 7/8/0, Q-01 chặn toàn cục + Q-02/19/24/28/33 chặn thực thi, GA-01…GA-11, 2 hard gate (`cross-service-e2e` chờ Hồng), review 94, `[SUP1_45]` có thể xanh giả, chưa commit, không FEAT (discipline=QA)
 
 ## Reference (pointer external systems)
 

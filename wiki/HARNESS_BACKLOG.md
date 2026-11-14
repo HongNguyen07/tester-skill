@@ -308,6 +308,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-031 — Agent `qa-intake-classifier` không có công cụ Edit → không đính chính intake tại chỗ được, orchestrator phải chuyển sang general-purpose
+- **Phát hiện ngày:** 2026-11-14
+- **Phát hiện trong task:** CR-THONG-BAO-CHAT — sau Phase 2–3 và review loop 0 (`wiki/qa/intake/INTAKE-CR-THONG-BAO-CHAT.md`: đính chính khai hard gate `[]` → `[security-test, cross-service-e2e]`, R1…R8 → HQ-1…HQ-8, thêm Q-19…Q-35, GA-08…GA-11; dòng Lịch sử 2026-11-14)
+- **Loại:** process-debt
+- **Friction:** Agent `qa-intake-classifier` chỉ có công cụ ghi cả file (không có Edit) nên khi intake đã bàn giao cần sửa nhiều chỗ nhỏ (hard gate, mã trùng, bổ sung 17 Q) thì không sửa tại chỗ được mà phải ghi đè nguyên file lớn (rủi ro mất nội dung, như HB-019). Orchestrator phải chuyển việc sang `general-purpose` mới đính chính được. Cùng họ với HB-024 (đổi agent phải nhắc lại giới hạn tools).
+- **Đề xuất:** (a) thêm `Edit` vào tools của `agents/qa-intake-classifier.md` (giữ cấm Bash / git), hoặc (b) thêm vào `qa-orchestrator` quy ước "đính chính intake sau Phase 2–3 = giao `general-purpose` + brief chỉ Read / Edit, ghi dòng vào Lịch sử cập nhật của intake, không đánh số lại R / Q / GA / Đ"; (c) cho phép orchestrator gọi classifier ở chế độ "đính chính" với danh sách thay đổi cụ thể.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-032 — Agent plugin chạy model `claude-sonnet-5-5` lỗi API 403 (Cloudflare `authentication_failed`) giữa chừng → mất việc / mất báo cáo
+- **Phát hiện ngày:** 2026-11-14
+- **Phát hiện trong task:** CR-THONG-BAO-CHAT — Phase 2 (planner) và Phase 3 (writer P2), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Hai lượt agent plugin chạy model `claude-sonnet-5-5` bị lỗi API 403 (Cloudflare `authentication_failed`) giữa chừng: (1) một lượt `qa-test-planner` chết khi chưa ghi gì → phải chạy lại từ đầu; (2) một lượt `qa-test-case-writer` P2 đã ghi xong file `_parts` nhưng chết trước khi báo cáo → orchestrator không có hand-back (khối cuối đã ghi, Q mới đề xuất, friction) và phải đọc file để suy ra trạng thái. Khác HB-024 (plugin báo "synced for another account" ngay khi gọi): ở đây agent chạy được rồi mới lỗi. Cùng họ HB-019 / HB-028 (phiên đứt làm mất việc); chưa xác định nguyên nhân gốc (xác thực org hay giới hạn phía API).
+- **Đề xuất:** (a) `qa-orchestrator`: sau mỗi lượt agent lỗi API, kiểm file đầu ra (Glob + đọc dòng cuối) trước khi chạy lại — file đã ghi xong thì không viết lại, chỉ yêu cầu một lượt "hand-back" ngắn; (b) writer ghi mốc "Khối … xong: [ID đầu]–[ID cuối]" và danh sách Q mới ngay trong file (bổ sung HB-019 / HB-028) để mất báo cáo không mất thông tin; (c) planner ghi khung plan sớm (header + §1) trước khi đọc nguồn sâu; (d) thử lại với model khai trong frontmatter nếu 403 lặp, ghi một lần ở đầu run (như HB-024 c). Lỗi 403 lặp ≥ 2 lượt trong một run → dừng và báo user, không tự thử vô hạn.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-033 — Tài liệu nguồn là tài liệu kỹ thuật của Dev (không BR / AC / version): mẫu "trục R tự dựng + GA-01 + Q-01" cần đưa vào skill
+- **Phát hiện ngày:** 2026-11-14
+- **Phát hiện trong task:** CR-THONG-BAO-CHAT — Phase 1 intake (§2.1 R-01…R-15, §9 Q-01, §10 GA-01) + Phase 3 (`qa/test-cases/CR-THONG-BAO-CHAT.md` đầu file, điều kiện GA-01)
+- **Loại:** missing-skill
+- **Friction:** `tailieu/chat-notification-telegram-doc.md` (mã tác vụ 260910002_305) do Dev viết, mô tả cơ chế và vận hành (cửa sổ gom, env, log, rollback) kèm 9 kịch bản §6; không có BR / AC, không version, không BA phụ trách. Pipeline hiện chỉ có hai kiểu nguồn: spec BA (có BR / AC) và tài liệu viết từ code có AC gộp (HB-014). Lần này phải tự xử lý: (1) **trục R-01…R-15 do QA tự đánh** + 9 kịch bản §6 đóng vai AC; (2) **GA-01** "Pass = đúng như tài liệu Dev mô tả, chưa khẳng định đúng nghiệp vụ" áp cho mọi số phủ; (3) **Q-01** hỏi BA / PO tài liệu có là yêu cầu nghiệm thu không (chặn toàn cục → giả định minh bạch, không `Chờ` hàng loạt); (4) quy ước Trace `TBCH-DOC:<dòng>` thay vì BR / AC. Reviewer loop 0 bắt MF-1: nhóm A khẳng định điều tài liệu không nói ("log không chứa nội dung tin") — lỗi đặc trưng của loại nguồn này, vì dễ lấy suy luận QA làm kỳ vọng.
+- **Đề xuất:** thêm vào `qa-intake-classifier` + `qa-test-case-writing` mục "Nguồn là tài liệu kỹ thuật của Dev (không BR / AC)": (a) QA đánh R-nn theo hành vi tài liệu khẳng định, mỗi R trích số dòng; (b) GA-01 mẫu + Q-01 mẫu (nguồn có là yêu cầu nghiệm thu?) bắt buộc ở intake; (c) mọi điều không có trong tài liệu = `[suy luận QA]` / nhóm B ĐO & GHI, **không** vào Expected nhóm A; (d) "kịch bản" trong tài liệu được coi là AC nếu có (TP §4.2 mỗi kịch bản ≥ 1 case không `Chờ`); (e) matrix ghi cột "# AC" = n/a kèm số R. Liên quan HB-014 (nguồn viết từ code, AC gộp) — hai mẫu nên cùng nằm trong một mục "nguồn không phải spec BA".
+- **Ưu tiên:** P1
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

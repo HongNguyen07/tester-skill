@@ -17,6 +17,7 @@ _(chưa có)_
 - [NR-DA-XEM-TIN-GUI nguồn + trạng thái design](project_nr-da-xem-tin-gui-sources.md) — NR "(2)" Draft 30/10 + G003/G036/G032 (1)/CRLS/CRTH, mã DXTG, 274 case (A 215/B 59, 32 Chờ), Q-06/17/24 chặn, giả định GA-01…GA-07, review 94, X = hồi quy / XP = exploratory, không FEAT, chạy qua /qa-orchestrator (discipline=QA)
 - [EPIC-SDT-US12 nguồn + trạng thái design](project_epic-sdt-us12-sources.md) — US12 Outline 24/10 (id 25dfba8b…) + EPIC-SĐT final 19/10 (US5/US9/US3/US4), mã TMKG, 132 case (A 94/B 38, 8 Chờ), Q-13/Q-17 chặn thực thi, GA-01…GA-09 (GA-05 = US5 AC18a gỡ, điều kiện tiên quyết), review 94, 1 writer, không FEAT (discipline=QA)
 - [CR-THONG-BAO-CHAT nguồn tài liệu Dev + trạng thái design](project_cr-thong-bao-chat-sources.md) — `tailieu/chat-notification-telegram-doc.md` (tài liệu Dev, không BR/AC; trục R-01…R-15 tự dựng), mã TBCH, 167 case (A 60/B 107, 15 Chờ), phủ R 7/8/0, Q-01 chặn toàn cục + Q-02/19/24/28/33 chặn thực thi, GA-01…GA-11, 2 hard gate (`cross-service-e2e` chờ Hồng), review 94, `[SUP1_45]` có thể xanh giả, chưa commit, không FEAT (discipline=QA)
+- [NR-DOI-TEN-NHANH nguồn NR + trạng thái design](project_nr-doi-ten-nhanh-sources.md) — NR Approved 15/10 + G032 (1)/G011/G008/G026/G036/G003/G029, mã DTNH, 231 case (A 192/B 39, 39 Chờ, 17 Blocked Q-21), Q-09 chặn nhóm + Q-21/Q-22 chặn thực thi, GA-01…09 duyệt 16/11, review 89 → 95, NR-02 có thể ẩn avatar người xem DXTG (Q-31), chưa commit, không FEAT (discipline=QA)
 
 ## Reference (pointer external systems)
 

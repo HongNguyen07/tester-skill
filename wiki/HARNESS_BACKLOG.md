@@ -363,6 +363,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-039 — Writer subagent không tìm thấy skill `qa-test-case-writing` vì file trong repo tên `skill.md` (chữ thường), agent fallback phải đọc bản plugin
+- **Phát hiện ngày:** 2026-11-17
+- **Phát hiện trong task:** GONI-US3 — Phase 3 (7 writer part song song, `wiki/qa/test-cases/_parts-GONI-US3/`), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Các writer subagent không tìm thấy skill `qa-test-case-writing` vì file trong repo là `qa-test-case-writing/skill.md` (chữ thường), trong khi cơ chế nạp skill tìm `SKILL.md` (chữ hoa). Agent fallback phải tự đọc bản skill trong plugin để lấy rule (định dạng Expected theo bước, nhóm A / B, `Chờ Q-nn`, `Blocked`, `ĐO & GHI`) — tốn lượt, và nếu bản plugin lệch bản repo thì rule áp dụng có thể lệch mà không ai biết. Cùng họ HB-024 (agent / skill plugin không nạp được → phải đi đường vòng).
+- **Đề xuất:** (a) đổi tên `qa-test-case-writing/skill.md` → `SKILL.md` (kiểm các skill khác cùng thư mục có cùng lỗi tên không; `git mv` để giữ lịch sử); (b) tới khi đổi: brief orchestrator cho writer ghi đường dẫn tuyệt đối tới file skill cần đọc, thay vì dựa vào việc nạp theo tên; (c) nếu có hai bản (repo và plugin) thì ghi rõ bản nào là bản hiệu lực.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-040 — Agent intake ghi lại cả file khi chỉ cần sửa một đoạn (không có tool Edit) → từng gây lỗi gõ
+- **Phát hiện ngày:** 2026-11-17
+- **Phát hiện trong task:** GONI-US3 — sửa `wiki/qa/intake/INTAKE-GONI-US3.md` sau Phase 3 / review, theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Agent chạy sửa intake không có công cụ Edit nên mỗi lần chỉ cần đổi một đoạn vẫn phải ghi lại cả file bằng Write; lần này việc ghi lại từng gây **lỗi gõ** (chữ / mã bị sai trong phần không định sửa). Lặp lại HB-031 (kèm Bổ sung 2026-11-17 NR-DOI-TEN-NHANH: 4 lần Write lại intake trong một run) — lần thứ ba, và lần này đã có hậu quả hỏng nội dung nhỏ chứ không chỉ rủi ro.
+- **Đề xuất:** gộp xử lý với HB-031: (a) thêm `Edit` vào tools của agent intake / agent sửa intake (giữ cấm Bash / git); (b) giữa chừng chưa làm được: sau mỗi lần agent Write lại intake, orchestrator hoặc reviewer chạy kiểm tra (so số dòng + số mục §, Q / GA / Đ, Grep mã neo trước / sau; `git diff` phần không định sửa phải trống) trước khi chạy tiếp; (c) brief ghi rõ "Read cả file → sửa → Write đủ nội dung, không rút gọn, không gõ lại chữ ngoài đoạn cần sửa". Đề xuất nâng HB-031 lên P0 nếu còn lặp.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-041 — Mã tạm Q-P / GA-P và đánh số lại sau gộp làm ID trong intake lệch bảng Q chính thức (SF-L1-1) → chốt ID cuối trước khi intake ghi "Ảnh hưởng"
+- **Phát hiện ngày:** 2026-11-17
+- **Phát hiện trong task:** GONI-US3 — Phase 3 gộp 7 part + Phase 8 review loop 1 (`wiki/qa/reviews/REVIEW-GONI-US3.md`, phát hiện mới SF-L1-1; ánh xạ ID cũ → mới ở `wiki/qa/test-cases/_parts-GONI-US3/ID-MAP.md`)
+- **Loại:** process-debt
+- **Friction:** Writer song song đánh Q / GA tạm theo tiền tố part (`Q-P1-nn`, `GA-P…`), sau gộp mới đánh lại chính thức (Q-30…Q-47, GA-17…GA-22). Intake được cập nhật Q-30…Q-47 với cột "Ảnh hưởng" **trước khi** số cuối chốt nên trỏ **ID part-local**, lệch bảng Q ở file case — reviewer loop 1 trừ điểm ② Attribution (4/5) và ghi SF-L1-1 (should-fix low, sót ở loop 0, loop 0 không bắt vì chỉ kiểm file case). Cùng họ HB-013 (Q trùng giữa slice) và HB-036 (Q tạm `Q-P1/P2` đánh lại sau gộp), HB-037 (đánh số lại sau gộp): mỗi lần gộp part / chèn case là một cơ hội cho ID tham chiếu chéo lệch.
+- **Đề xuất:** (a) quy trình gộp: **chốt ID cuối (Q / GA / case) trong `ID-MAP.md` trước**, rồi mới cho agent intake ghi "Ảnh hưởng" / cột tham chiếu; intake không được ghi ID part-local; (b) bước gộp có script quét intake + plan + file case tìm ID tạm còn sót (`Q-P\d`, `GA-P\d`, `P\d_\d+`) và đối chiếu Q-nn giữa intake và bảng "Câu hỏi cần chốt" của file case; (c) reviewer loop 0 kiểm tham chiếu chéo cả intake + plan, không chỉ file case; (d) với feature nhiều part, orchestrator cấp **dải Q / GA cho từng part trước khi viết** (vd P1: Q-30…Q-34) để khỏi đánh lại (quy ước HB-020 "đánh số tiếp từ Q cuối" khó áp khi chạy song song).
+- **Ưu tiên:** P1
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

@@ -390,6 +390,42 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P1
 - **Status:** open
 
+### HB-042 — Gộp 8 part ~600 KB phải dùng general-purpose có Bash vì `qa-test-case-writer` không có Bash → cần một đường gộp part chuẩn
+- **Phát hiện ngày:** 2026-11-18
+- **Phát hiện trong task:** GONI-US4 — Phase 3 bước gộp 8 part (`wiki/qa/test-cases/_parts-GONI-US4/`, ~600 KB, 483 dòng case → file `wiki/qa/test-cases/GONI-US4.md`), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Agent `qa-test-case-writer` không có Bash nên không tự gộp được 8 part dung lượng lớn (Read không nạp nổi, Write lại cả file thì vừa tốn vừa rủi ro mất nội dung); orchestrator phải chuyển việc sang `general-purpose` có Bash để nối part, đánh lại ID, đổi mã Q / GA tạm, dựng Thống kê và ma trận. Cùng họ HB-031 / HB-040 (agent thiếu tool đúng chỗ → đổi agent) và HB-037 / HB-041 (đánh lại ID ở bước gộp). Lần thứ hai gộp nhiều part (GONI-US3 gộp 7 part), nhưng đây là lần đầu bước gộp bắt buộc phải có Bash vì quy mô.
+- **Đề xuất:** (a) viết **script gộp part dùng chung** lưu trong repo (vd `wiki/qa/features/<ID>/merge_parts.py` hoặc `scripts/qa-merge-parts.py`): nối part theo thứ tự, đánh lại ID liên tục, đổi Q / GA tạm theo bảng `ID-MAP.md`, in Thống kê (đếm A / B / Chờ / gate) và kiểm tham chiếu chéo; orchestrator chạy script thay vì giao cho agent; (b) hoặc thêm Bash (chỉ đọc / ghi trong `wiki/qa/`, cấm git) cho agent gộp; (c) ghi vào brief orchestrator: "feature ≥ 4 part → bước gộp dùng general-purpose có Bash ngay từ đầu, không thử writer trước".
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-043 — Agent intake không có Edit nên ghi lại toàn bộ file bằng Write → orchestrator phải kiểm lại nội dung (lần 4: GONI-US4)
+- **Phát hiện ngày:** 2026-11-18
+- **Phát hiện trong task:** GONI-US4 — cập nhật `wiki/qa/intake/INTAKE-GONI-US4.md` (thêm Q-33…Q-61, GA-19…GA-32 sau bước gộp), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Agent intake không có công cụ Edit nên mỗi lần bổ sung một đoạn đều Write lại cả file; rủi ro **mất / sai nội dung ngoài đoạn cần sửa** vẫn còn, orchestrator phải tự kiểm lại sau mỗi lần ghi (số dòng, số mục §, Q / GA / Đ, mã neo). Lặp HB-031 và HB-040 (đã có hậu quả lỗi gõ ở GONI-US3) — lần thứ tư (HB-031, rồi NR-DOI-TEN-NHANH, GONI-US3, GONI-US4). Không ghi nhận mất nội dung ở run này, nhưng không có cơ chế tự động chặn.
+- **Đề xuất:** **gộp xử lý với HB-031 / HB-040** thay vì mở thêm hướng mới: (a) thêm `Edit` vào tools của agent intake (giữ cấm Bash / git) — việc này đã đề xuất 2 lần, nên **nâng HB-031 lên P0**; (b) trong khi chưa sửa: orchestrator chạy kiểm tra trước / sau mỗi lần agent Write lại intake (so số dòng, số mục §, đếm `### Q-`, `GA-`, `Đ-`, `git diff` phần không định sửa phải trống) — đưa thành script dùng chung ở `wiki/qa/features/<ID>/` (xem HB-035 a); (c) brief ghi "Read cả file → sửa → Write đủ nội dung, không rút gọn, không gõ lại chữ ngoài đoạn cần sửa".
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-044 — ID-MAP sau gộp làm intake lệch ID (SF-2) → đổi tham chiếu ngay ở bước gộp, không để intake / plan trỏ ID part-local
+- **Phát hiện ngày:** 2026-11-18
+- **Phát hiện trong task:** GONI-US4 — Phase 3 gộp 8 part (`wiki/qa/test-cases/_parts-GONI-US4/ID-MAP.md`) + Phase 8 review (`wiki/qa/reviews/REVIEW-GONI-US4.md`, finding SF-2 loop 0, loop 1 kiểm lại), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Sau gộp, case và Q / GA được đánh lại theo `ID-MAP.md`, nhưng intake (và plan) đã trích **ID cũ / part-local** nên lệch bảng chính thức trong file case (SF-2). Lặp HB-041 (GONI-US3, SF-L1-1), HB-036 / HB-037 / HB-013: **cùng một lỗi lần thứ tư**, nghĩa là đề xuất của HB-041 (chốt ID cuối trước khi intake ghi "Ảnh hưởng") chưa được áp vào quy trình gộp.
+- **Đề xuất:** thêm vào bước gộp (brief `BRIEF.md` mục "Bước gộp") hai việc **bắt buộc, làm ngay trong cùng bước**: (1) từ `ID-MAP.md` sinh lệnh thay thế và áp lên intake + plan (hoặc cho agent intake danh sách thay thế) trước khi coi gộp là xong; (2) chạy script quét `Q-P\d`, `GA-P\d`, `P\d_\d+`, ID case cũ trong intake + plan + file case, kết quả 0 mới sang Phase 8. Xử lý cùng HB-041 (đánh dấu HB-041 là bản gốc, HB-044 là lặp lần 2); nếu còn lặp ở run sau → gom thành ADR "quy trình gộp part".
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-045 — Ghi nhận: agent plugin `tester-skill:qa-*` chạy được trong run này (không lỗi org) → HB-024 có thể không còn xảy ra
+- **Phát hiện ngày:** 2026-11-18
+- **Phát hiện trong task:** GONI-US4 — toàn run `/qa-orchestrator` (intake, plan, writer, reviewer), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Không có friction mới — ghi nhận để đối chiếu. HB-024 (04/11) ghi agent plugin `tester-skill:qa-*` báo "plugin was synced for another account" nên phải chạy general-purpose + đọc `agents/<tên>.md`; run GONI-US4 các agent plugin chạy bình thường, không phải fallback. Chưa rõ nguyên nhân hết lỗi (đăng nhập đúng org / plugin 1.0.2 đã vào thư viện GOPANY.LTD / lỗi tạm); các giới hạn tools của từng agent (HB-031 / HB-040 / HB-042) vẫn còn.
+- **Đề xuất:** (a) giữ cả hai cách trong brief (agent plugin trước, fallback `general-purpose` + đọc file agent nếu lỗi org) cho tới khi có ≥ 3 run liên tiếp không lỗi; (b) khi đủ 3 run, chuyển HB-024 sang `done` kèm điều kiện tái hiện (login đúng org, plugin 1.0.2); (c) ghi trong brief orchestrator agent nào đã chạy qua plugin / agent nào fallback để so sánh giữa các run.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

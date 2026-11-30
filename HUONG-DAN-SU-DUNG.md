@@ -8,6 +8,10 @@
 
 ## Bắt đầu nhanh (5 phút)
 
+> **Cách cài khuyến nghị hiện nay là plugin `tester-skill`** — xem mục "Cài đặt" trong [`README.md`](README.md).
+> Khi cài bằng plugin, lệnh có tiền tố: `/tester-skill:qa-flow`, `/tester-skill:qa-orchestrator`… Phần dưới đây mô tả
+> cách cài cũ bằng installer.
+
 ```bash
 # 1. Lấy bộ skill về máy (một lần)
 git clone https://github.com/HongNguyen07/tester-skill.git

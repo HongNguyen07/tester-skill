@@ -1,0 +1,7 @@
+{
+  "name": "tester-skill",
+  "version": "1.0.2",
+  "description": "Bộ skill + agent QA (tester) của Gopany: /qa-flow (luồng từ tài liệu BA), /qa-orchestrator (luồng từ FEAT), rule viết test case 15 cột, chấm point, test design/types/data, Playwright E2E, API test, defect, exit criteria, log bug / testcase mobile & web.",
+  "author": { "name": "Gopany QA" },
+  "keywords": ["qa", "tester", "test-case", "gopany"]
+}

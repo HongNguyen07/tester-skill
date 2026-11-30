@@ -1,0 +1,14 @@
+{
+  "name": "gopany-qa",
+  "owner": { "name": "Gopany QA" },
+  "metadata": {
+    "description": "Bộ skill + agent QA (tester) của Gopany, cài cho Claude Code từ repo GitHub."
+  },
+  "plugins": [
+    {
+      "name": "tester-skill",
+      "source": "./plugin/tester-skill",
+      "description": "Bộ skill + agent QA (tester) của Gopany: /qa-flow, /qa-orchestrator, rule viết test case 15 cột, chấm point, test design, log bug / testcase mobile & web."
+    }
+  ]
+}

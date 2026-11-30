@@ -97,6 +97,10 @@ Trên Windows, `~` là `%USERPROFILE%`.
 
 ### 3.2. Cài
 
+> **Cách cài khuyến nghị hiện nay là plugin `tester-skill`** — xem mục "Cài đặt" trong [`README.md`](README.md).
+> Khi cài bằng plugin, lệnh có tiền tố: `/tester-skill:qa-flow`, `/tester-skill:qa-orchestrator`… Phần dưới đây mô tả
+> cách cài cũ bằng installer.
+
 Bộ này nằm **chung repo `tester-skill`** với bộ `qa-*` và được cài bằng **cùng một installer**. Chưa có repo
 trên máy thì lấy về trước: `git clone https://github.com/HongNguyen07/tester-skill.git`. Rồi mở terminal
 tại thư mục `tester-skill`:

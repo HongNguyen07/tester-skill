@@ -9,29 +9,87 @@ Bộ skill thứ 4 (song song `ba-skills` / `java-skill` / `fe-nextjs-skill`), p
 - Lấp gap test cho FE (FE harness không sinh test).
 - **Gate cuối:** feature `done` toàn cục chỉ khi `status.qa=done` + `milestones.qa.signedOff=true`.
 
-## Cài đặt (portable — self-contained)
-Copy folder này sang máy bất kỳ → chạy 1 lệnh → xong:
+## Cài đặt
 
-```bat
-:: Windows
-install.bat
+Bộ skill phát hành dưới dạng **plugin `tester-skill`** (14 skill + 14 agent). Mỗi tài khoản Claude tự cài một
+lần; skill không tự có ở tài khoản khác khi một người đã cài. Chọn **một** trong hai cách — cài cả hai sẽ ra
+hai bộ lệnh trùng nhau.
 
-:: hoặc bash
-bash install.sh
+| Bạn dùng ở đâu | Cách cài |
+|---|---|
+| Web claude.ai | Cách A (bắt buộc — web chỉ nhận plugin từ thư viện tổ chức) |
+| Claude Code / Cowork, tài khoản thuộc workspace **GOPANY.LTD** | Cách A hoặc Cách B |
+| Claude Code, tài khoản khác (cá nhân, workspace khác) | Cách B |
+
+### Cách A — từ thư viện tổ chức GOPANY.LTD
+
+**Web claude.ai**
+1. Đăng nhập, chọn đúng workspace **GOPANY.LTD** (workspace tên "Gopany" là workspace khác, không có bản mới).
+2. Vào **Settings → Plugins**, bật `tester-skill`.
+3. Mở hội thoại mới, gõ `/qa` để kiểm tra thấy skill.
+
+Web dùng được: hỏi nhanh về tài liệu, `/qa-log-bug-web`, `/qa-log-bug-mobile`, `/qa-point-scoring`, và
+`/qa-flow` đến bước debate. `/qa-orchestrator` và phần thiết kế test case của `/qa-flow` cần Claude Code hoặc
+Cowork vì web không chạy được sub-agent.
+
+**Claude Code**
+1. Mở claude.ai trên trình duyệt ở workspace GOPANY.LTD, rồi trong terminal chạy `claude auth logout` và
+   `claude auth login`. Chạy `claude auth status`, dòng `orgName` phải là GOPANY.LTD.
+2. Trong Claude Code gõ `/plugin` → **Marketplaces** → thêm organization library.
+3. Gõ `/plugin install tester-skill@claudeai-organization-library`.
+
+### Cách B — từ repo GitHub (Claude Code, tài khoản nào cũng được)
+
+Trong Claude Code gõ:
+
+```
+/plugin install tester-skill --marketplace HongNguyen07/tester-skill
 ```
 
-Cài gì:
-- Skills `qa-orchestrator` + `qa-*` → **`~/.claude/skills/<name>/SKILL.md`** (để hiện trong menu `/`
-  của Claude Code) **và** `~/.agents/skills/` (cho `npx skills` / Cursor)
-- Skill `qa-flow` (bộ qa-ai-agents, nhiều file) → **copy cả thư mục** `~/.claude/skills/qa-flow/`
-  (SKILL.md + CLAUDE.md + `rules/` + `templates/`)
-- Agents `qa-*` + `cx-reviewer` → `~/.claude/agents/`
-- `qa-project-template` + `shared-wiki-template` (vendored) → `~/.claude/skills/` & `~/.agents/skills/`
-- Mẫu test case trong bản cài của `qa-project-template` **luôn lấy từ** `qa-flow/templates/testcase-template.md`
-  (installer cảnh báo nếu bản copy trong repo bị lệch)
+Claude Code cũ hơn 2.1.275 thì gõ hai lệnh:
 
-> Sửa rule/template: sửa **trong repo** rồi chạy lại installer. Sửa thẳng trong `~/.claude/` sẽ bị ghi đè ở
-> lần cài kế tiếp.
+```
+/plugin marketplace add HongNguyen07/tester-skill
+/plugin install tester-skill@gopany-qa
+```
+
+Cập nhật khi có bản mới, chạy trong terminal:
+
+```bash
+claude plugin marketplace update gopany-qa
+claude plugin update tester-skill@gopany-qa
+```
+
+### Sau khi cài
+
+- Đóng hẳn Claude Code rồi mở lại. Lệnh có tiền tố tên plugin: `/tester-skill:qa-flow <ID>`,
+  `/tester-skill:qa-orchestrator`, `/tester-skill:qa-log-bug-mobile`…
+- Máy từng cài bằng `install.sh` / `install.bat`: gỡ bản cũ trước (`bash install.sh --uninstall` hoặc
+  `install.bat -Uninstall`), nếu không sẽ có hai bộ skill song song.
+- **Chỉ khi dùng `/qa-orchestrator`**: lệnh này cần thêm bộ khung project, không nằm trong plugin. Lấy repo về
+  rồi chép hai thư mục vào `~/.claude/skills/` (Windows: `C:\Users\<tên>\.claude\skills\`, chạy trong Git Bash):
+
+  ```bash
+  git clone https://github.com/HongNguyen07/tester-skill.git
+  mkdir -p ~/.claude/skills
+  cp -r tester-skill/project-template ~/.claude/skills/qa-project-template
+  cp -r tester-skill/shared-wiki-template ~/.claude/skills/shared-wiki-template
+  ```
+
+  `/qa-flow` không cần bước này.
+
+### Dành cho người sửa bộ skill
+
+Sửa rule/template **trong repo** (`qa-*/`, `agents/`), không sửa bản đã cài — bản cài bị ghi đè ở lần cập nhật kế
+tiếp. Phát hành:
+
+1. `PLUGIN_VERSION=x.y.z ./build-plugin.sh` — dựng plugin ra `~/.cache/tester-skill-plugin/tester-skill/` và chép
+   một bản vào `plugin/tester-skill/` trong repo.
+2. Commit cả thư mục `plugin/` rồi push — người cài theo Cách B nhận bản mới.
+3. Publish thư mục trong `~/.cache/…` lên thư viện tổ chức GOPANY.LTD — người cài theo Cách A nhận bản mới.
+
+`install.sh` / `install.ps1` / `install.bat` là cách cài cũ (chép từng skill vào `~/.claude/`, lệnh không có tiền
+tố). Vẫn chạy được nhưng không dùng chung với plugin.
 
 Hướng dẫn cho team: [`HUONG-DAN-SU-DUNG.md`](HUONG-DAN-SU-DUNG.md) (bộ `qa-*` / `/qa-orchestrator`) ·
 [`HUONG-DAN-QA-AI-AGENTS.md`](HUONG-DAN-QA-AI-AGENTS.md) (bộ qa-ai-agents / `/qa-flow`).
@@ -48,7 +106,9 @@ của team, từ tài liệu BA) hoặc `/qa-orchestrator` (khi đã có FEAT + 
 ```
 tester-skill/
   install.sh/.ps1/.bat        # cài global + copy template + vendored shared-wiki
-  build-plugin.sh             # dựng dist/tester-skill/ để publish plugin lên claude.ai (thư viện tổ chức)
+  build-plugin.sh             # dựng plugin: ~/.cache/tester-skill-plugin/ (publish thư viện tổ chức) + plugin/ (GitHub)
+  .claude-plugin/marketplace.json  # khai báo marketplace "gopany-qa" để cài từ GitHub (Cách B)
+  plugin/tester-skill/        # bản plugin do build-plugin.sh sinh ra — KHÔNG sửa tay
   qa-orchestrator/skill.md     # entry point (thin dispatcher) — luồng từ FEAT
   qa-*/skill.md                # rule skills (P2–P6)
   qa-log-bug-mobile|web/       # log bug Gopany theo template (mobile / web)

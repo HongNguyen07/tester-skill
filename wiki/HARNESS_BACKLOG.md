@@ -426,6 +426,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-046 — `qa-intake-classifier` không có Edit / Bash; một số writer không có Bash nên tự kiểm bằng Grep, không chạy được script (lần 5: NR-THONG-TIN-TK-NHOM-CHUNG)
+- **Phát hiện ngày:** 2026-12-03
+- **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — đợt 1 + đợt 2 (sửa `wiki/qa/intake/INTAKE-NR-THONG-TIN-TK-NHOM-CHUNG.md` dài; writer P2 / P4 / P5 tự kiểm), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Agent `qa-intake-classifier` không có công cụ Edit và Bash nên không sửa được file intake dài tại chỗ; orchestrator phải chuyển nội dung đã soạn sẵn sang `general-purpose` để chèn vào intake. Một số writer cũng không có Bash nên tự kiểm số case / 15 ô / ID trùng bằng Grep, không chạy được script đếm (qa-wiki-logger lần này cũng không có Bash, đếm lại bằng Grep có regex theo cột). Lặp HB-031 / HB-040 / HB-043 (intake không có Edit — lần thứ năm) và HB-042 (agent thiếu Bash ở bước cần script).
+- **Đề xuất:** gộp xử lý với HB-031 / HB-040 / HB-043 (đề xuất nâng HB-031 lên P0 vẫn chưa thực hiện): (a) thêm `Edit` vào tools của agent intake (giữ cấm git); (b) cho writer và wiki-logger một đường kiểm bằng script chuẩn — thêm Bash giới hạn đọc `wiki/qa/`, hoặc script đếm dùng chung trong repo (`scripts/qa-count-cases.py`: đếm ID / 15 ô / A-B theo vị trí tiêu đề / `Chờ Q-nn` ở cột Expected / `ĐO & GHI` ở A) để orchestrator chạy thay agent; (c) trong brief ghi rõ agent nào có / không có Bash để không giao việc cần script cho agent không có.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-047 — Phiên Claude Code kết thúc giữa chừng hai lần (01/12, 02/12) làm 3 writer và 3 agent sửa dừng dở; resume chạy tiếp được nhưng có agent ghi nhận sai trạng thái đĩa
+- **Phát hiện ngày:** 2026-12-03
+- **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — đợt 2 (writer P2 / P4 / P5) và các agent sửa theo review (đợt 1 loop 1, đợt 2), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Phiên kết thúc giữa chừng hai lần (01/12, 02/12): 3 writer và 3 agent sửa dừng dở. Gửi tin nhắn resume thì chạy tiếp được, nhưng có agent ghi nhận **sai trạng thái đĩa** (tin là đã ghi / chưa ghi một phần mà thực tế khác, vì không đọc lại file sau khi resume). Cùng họ HB-019 (phiên bị ngắt làm mất việc writer → Edit từng phần), HB-028 (run huỷ giữa Phase 3, file `_parts` dở), HB-032 / HB-034 (agent chết giữa chừng).
+- **Đề xuất:** (a) brief writer / agent sửa: **ghi file sớm theo nhóm** (xong một nhóm plan thì ghi / Edit ngay, không dồn tới cuối), mỗi lần ghi để lại dấu mốc (dòng "Tiến độ: nhóm … xong" ở đầu file hoặc ghi chú trong `_brief-writer.md`); (b) tin nhắn resume mẫu bắt buộc có câu "**đọc lại file trên đĩa (Grep ID cuối, đếm dòng) trước khi làm tiếp, không dựa vào trí nhớ về lần ghi trước**"; (c) orchestrator sau resume kiểm độc lập (ID liên tục, số dòng, 15 ô) trước khi gọi reviewer.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-048 — File `refs.py` không rõ nguồn ở gốc repo (nghi subagent tạo khi đếm / kiểm tham chiếu) — để Hồng xem, chưa xóa
+- **Phát hiện ngày:** 2026-12-03
+- **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — Phase 9 (`git status` có `?? refs.py` ở gốc repo), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Có file `refs.py` ở gốc repo (untracked), không rõ agent nào tạo, khi nào, để làm gì. Có thể do subagent (writer / reviewer) tạo khi đếm hoặc kiểm tham chiếu chéo `[TTN<n>_<NN>]` mà ghi ra gốc repo thay vì thư mục scratchpad riêng (cùng họ HB-038: scratchpad dùng chung / script ghi sai chỗ). qa-wiki-logger không đọc / sửa / xóa file này.
+- **Đề xuất:** (a) Hồng xem `refs.py`: giữ (chuyển vào `scripts/` hoặc `wiki/qa/features/NR-THONG-TIN-TK-NHOM-CHUNG/`) hoặc xóa; (b) brief mọi agent ghi rõ "script tạm chỉ ghi vào thư mục scratchpad của agent, không ghi ở gốc repo"; (c) trước commit, orchestrator rà `git status` tìm file untracked lạ ở gốc repo và hỏi Hồng.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

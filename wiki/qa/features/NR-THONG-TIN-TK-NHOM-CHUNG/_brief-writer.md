@@ -61,6 +61,9 @@ Subagent từng chết vì lỗi API 403 Cloudflare, nghi do nạp file có chu�
   KHÔNG thuộc GA-04 / Q-06 (Q-06 hỏi về đổi quyền) → khẳng định nhóm A theo chữ NR; chỉ đổi quyền / ngắt kết nối mới `Chờ Q-06`.
 - (Hồng chốt 2026-12-02) Q-26…Q-39 đều không trọng yếu (ĐO & GHI, không `Chờ`). Q mới của đợt 3 dùng mã tạm
   `Q-P6-nn`; orchestrator gán số chính thức từ Q-40.
+- (Hồng chốt 2026-12-08, review đợt 3) Q-40, Q-43 không trọng yếu; Q-41, Q-42 không trọng yếu cho thiết kế nhưng
+  bắt buộc có trả lời trước sign-off. AC-89[4] ([TTN6_18]) giữ `Chờ Q-06`; AC-24 ([TTN6_28]) giữ `Chờ Q-03`;
+  "không có trong DOM" ([TTN6_11], [42]) giữ nhóm A; HQ-10 khẳng định ở case A [TTN6_24], [72] giữ nhóm B.
 - Mỗi phần một file `wiki/qa/test-cases/NR-THONG-TIN-TK-NHOM-CHUNG-P<n>.md`, mã `TTN<n>`.
 
 ## Quy ước bắt buộc

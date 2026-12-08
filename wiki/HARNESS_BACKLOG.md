@@ -471,3 +471,21 @@ Bắt buộc log proposal khi:
 2. Mỗi sprint review, lọc P0/P1 để xử lý.
 3. Khi 1 backlog item được fix → update SKILL.MD / checklist / template / Intake Form tương ứng, **rồi** chuyển item về Done.
 4. Nếu cùng pattern friction xuất hiện ở nhiều backlog item → gom thành 1 ADR (`document/adr/`) thay vì chỉ patch lẻ.
+### HB-049 — Writer chèn chữ "Chờ Q-nn" làm con trỏ vào Expected của case khẳng định → Grep đếm `Chờ` ra 34 thay vì 26 (MF-2 đợt 3 NR-THONG-TIN-TK-NHOM-CHUNG)
+- **Phát hiện ngày:** 2026-12-08
+- **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — đợt 3 (P6), `REVIEW-NR-THONG-TIN-TK-NHOM-CHUNG-DOT3.md` §2 / §7 MF-2 (verify trên đĩa bằng script của reviewer)
+- **Loại:** process-debt
+- **Friction:** Writer P6 để con trỏ "(trang 403 xem [TTN6_21], Chờ Q-05)" trong ô Expected của 8 case khẳng định (nhóm A, không `Chờ`). Plan `:167` và các review trước đếm case `Chờ` bằng Grep cột Expected → ra 34 thay vì 26 (định nghĩa của writer: case có kỳ vọng `Chờ` của chính nó), làm AC-09 / AC-89 / BR-17 / BR-18 trông như mất case khẳng định và người chạy lọc theo "Chờ" có thể bỏ nhầm. Brief writer (`_brief-writer.md`) chưa có quy tắc "chữ `Chờ Q-nn` chỉ xuất hiện ở case thật sự `Chờ`"; đợt 1 + 2 không gặp vì không dùng con trỏ chéo. Reviewer bắt được ở loop 0, writer đã sửa (đợt 3 exit đạt). Chưa tái diễn ở feature khác — ghi nhận 1 lần.
+- **Đề xuất:** (a) thêm vào brief writer / skill writer một dòng: con trỏ tới case `Chờ` viết "(hình thức …: xem [ID])", không chứa chuỗi `Chờ Q-`; (b) định nghĩa chuẩn một lần trong plan / template: "case `Chờ` = ô Expected của case chứa `Chờ Q-nn` làm kỳ vọng; đếm bằng Grep `Chờ Q-` ở cột Expected phải khớp số trong Thống kê"; (c) check cơ học trước Phase 8: số dòng Grep `Chờ Q-` trong cột Expected = số `Chờ` ghi ở Thống kê. Nếu lặp ở feature thứ 2 → nâng thành rule checklist-fix.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-050 — Agent "đóng vai" phải dùng script Python vì Edit báo file đổi sau Read (theo báo của orchestrator, đợt 3 NR-THONG-TIN-TK-NHOM-CHUNG)
+- **Phát hiện ngày:** 2026-12-08
+- **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — đợt 3 (sửa file case P6 / intake sau review), theo báo của orchestrator; qa-wiki-logger không tự quan sát được, chỉ ghi lại
+- **Loại:** process-debt
+- **Friction:** Agent chạy theo kiểu "đóng vai" (general-purpose đọc `agents/<tên>.md`) gặp lỗi Edit "file đã đổi sau khi Read" nên phải sửa bằng script Python thay vì Edit từng đoạn. Cùng họ HB-019 / HB-047 (file bị đổi / phiên dừng giữa chừng, agent không đọc lại đĩa) và HB-046 (agent thiếu Edit / Bash). Nguyên nhân chưa xác định (nhiều agent cùng sửa một file? file bị hook / agent khác ghi giữa Read và Edit?).
+- **Đề xuất:** (a) orchestrator không chạy song song hai agent sửa cùng một file case / intake; (b) brief agent sửa: Read lại ngay trước mỗi Edit, Edit theo chuỗi ngắn duy nhất; script Python chỉ làm đường lui và phải ghi vào scratchpad, không ghi ở gốc repo (HB-048); (c) orchestrator bổ sung chi tiết (agent nào, file nào, lần thứ mấy) để xác định nguyên nhân.
+- **Ưu tiên:** P2
+- **Status:** open
+

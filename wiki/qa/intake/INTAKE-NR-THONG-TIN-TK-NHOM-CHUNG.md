@@ -8,9 +8,9 @@ uiReference: "Figma node 708-54753 (NRTT:9) — QA chưa truy cập được; kh
 createdBy: QA
 createdAt: 2026-11-16
 updatedBy: QA
-updatedAt: 2026-12-02
+updatedAt: 2026-12-08
 phase: "Phase 1 — intake & classification (CHƯA có plan / case); gate đã chốt 2026-11-20"
-totalQuestions: 39   # Q-01..Q-25 intake + Q-26..Q-31 đợt 1 + Q-32..Q-39 phát sinh Phase 3 đợt 2 (P2, P4, P5)
+totalQuestions: 43   # Q-01..Q-25 intake + Q-26..Q-31 đợt 1 + Q-32..Q-39 phát sinh Phase 3 đợt 2 (P2, P4, P5) + Q-40..Q-43 phát sinh Phase 3 đợt 3 (P6)
 status: high-risk-confirmed
 confirmedAt: 2026-11-20
 confirmedBy: "Hồng · 2026-11-20 · /qa-orchestrator"
@@ -600,6 +600,32 @@ Spec lớn (52 BR, 90 AC, 5 popup + chip + sidebar + chế độ chọn nhiều)
 - Liên quan (không trùng): Q-29 và Q-35 — cùng họ thời điểm cập nhật số theo BR-34.
 - Mức: **Không trọng yếu** — `[TTN5_52]` theo (a) đúng chữ BR-34 / BR-46; nếu BA chốt (b) thì sửa bước chip của 1 case.
 
+> **Q-40…Q-43 phát sinh ở Phase 3 đợt 3 (P6, 2026-12-08)**, số chính thức do orchestrator gán 2026-12-08 (P6: mã tạm `Q-P6-01…04` → Q-40…Q-43). Nguyên văn + phương án ở mục "Câu hỏi cần chốt" của `wiki/qa/test-cases/NR-THONG-TIN-TK-NHOM-CHUNG-P6.md`. Đã đối chiếu từng câu với spec NRTT; **không câu nào trùng Q-01…Q-39** (chỉ liên quan, ghi ở từng câu). **Mức: Hồng chốt 2026-12-08** — Q-40, Q-43 không trọng yếu; Q-41, Q-42 không trọng yếu cho thiết kế nhưng **bắt buộc có trả lời trước sign-off** (theo đề xuất review đợt 3). Case liên quan đều ở nhóm B (ĐO & GHI), không `Chờ`.
+
+### Q-40 — Popup Thông tin tài khoản mở từ Danh sách thành viên / Sidebar Thành viên rồi mất quyền hội thoại cá nhân: đóng tới lớp nào?   [Không trọng yếu (Hồng chốt 2026-12-08) — ĐO & GHI — BA · case `[TTN6_56]`, `[TTN6_57]`]
+- Trích: BR-04 (NRTT:456) "đóng popup Thông tin tài khoản và các lớp mở từ popup, gồm trình xem và popup thao tác" — không nói về lớp liền trước popup (Danh sách thành viên / Sidebar Thành viên); BR-09 (NRTT:461) mất quyền hội thoại cá nhân áp BR-04; AC-77 (NRTT:610) mở từ Sidebar Thành viên thì Sidebar giữ nguyên danh sách, ô tìm kiếm; EP-4, EP-5.
+- (a) Đóng hẳn mọi popup, kể cả Danh sách thành viên; (b) chỉ đóng lớp Thông tin tài khoản, quay về Danh sách thành viên / giữ Sidebar Thành viên (danh sách, từ khóa, vị trí cuộn).
+- Liên quan (không trùng): Q-24 (chuỗi popup lồng nhau, độ sâu quay lại theo BR-08) — Q-24 hỏi quay lại chủ động, Q-40 hỏi đóng do thu hồi quyền; gửi BA cùng Q-24.
+- Mức: **Không trọng yếu** (Hồng chốt 2026-12-08) — TOAST-01 và việc đóng popup Thông tin tài khoản vẫn khẳng định đúng chữ BR-04; chỉ lớp phía dưới ĐO & GHI.
+
+### Q-41 — Mất quyền xem trong lúc Đang xử lý xóa: yêu cầu đã gửi Zalo và toast kết quả; mất quyền một nhóm khác nhóm nơi mở   [Không trọng yếu cho thiết kế (case nhóm B, không `Chờ`) — **BẮT BUỘC có trả lời trước sign-off** (Hồng chốt 2026-12-08, theo đề xuất review đợt 3); gửi BA cùng Q-17 / Đ-23 — ĐO & GHI — BA + Dev · case `[TTN6_66]`, `[TTN6_67]`]
+- Trích: BR-54 (NRTT:503) "Nếu mất quyền xem trong thời gian chờ, đóng popup theo BR-04 và BR-06 tùy quyền bị thu hồi" — không nói yêu cầu xóa đã gửi Zalo và toast kết quả TOAST-04 / 05 / 06 (NRTT:516-518) sau khi popup đóng; BR-06 ý 4 (NRTT:458) mất quyền một nhóm khác hội thoại đang mở thì "không xử lý ngay"; BR-41 (NRTT:491) kiểm tra quyền xem nhóm trước khi xóa.
+- Yêu cầu đã gửi: (a) vẫn hoàn tất, toast kết quả (TOAST-04 / 05 / 06) vẫn hiện sau khi popup đóng; (b) vẫn hoàn tất, chỉ TOAST-01 / TOAST-14, không toast kết quả; (c) bị hủy / bỏ qua khi popup đóng. Nhóm khác nhóm nơi mở: (d) giữ popup tới khi hoàn tất, nhóm mất quyền tính như nhóm bị loại ở bước BR-41; (e) khác.
+- Liên quan (không trùng): Q-06 (thời điểm lan truyền quyền — `[TTN6_50]`…`[TTN6_52]` vẫn `Chờ Q-06` phần thời điểm); Q-17 (Đang xử lý + ngắt kết nối / timeout) khác tác nhân; Q-36 (mất QLN + quyền xem **trước** khi click Đồng ý) khác thời điểm.
+- Mức: **Không trọng yếu cho thiết kế, bắt buộc có trả lời trước sign-off** (Hồng chốt 2026-12-08) — vế "đóng popup theo BR-04 / BR-06" đã khẳng định ở nhóm A; phần NR không nói chỉ ĐO & GHI. Lưu ý data-integrity: nếu bản build cho (c) mà Zalo vẫn xóa thật thì là lệch dữ liệu ↔ giao diện → xem lại mức khi BA / Dev trả lời.
+
+### Q-42 — Ngắt kết nối trong lúc Đang xử lý của popup Xác nhận xóa: BR-54 hay BR-55?   [Không trọng yếu cho thiết kế (case nhóm B, không `Chờ`) — **BẮT BUỘC có trả lời trước sign-off** (Hồng chốt 2026-12-08, theo đề xuất review đợt 3); gửi BA cùng Q-17 / Đ-23 — mâu thuẫn nội bộ NR — BA + Dev · case `[TTN6_68]`]
+- Trích: BR-54 (NRTT:503) "Hủy, icon X, overlay và Esc không đóng popup trong thời gian này" vs BR-55 (NRTT:504) "đóng các popup, trình xem và popover đang mở từ hội thoại đó. Hiển thị popup Cảnh báo ngắt kết nối"; BR-45 (NRTT:495) / TOAST-10 (NRTT:520) chỉ áp khi ngắt kết nối **trước khi gửi**.
+- (a) BR-55 thắng: đóng popup Xác nhận xóa ngay + popup Cảnh báo; (b) BR-54 thắng: giữ Đang xử lý tới khi có phản hồi rồi mới đóng + Cảnh báo (toast kết quả theo TOAST-10 hay TOAST-06?).
+- Liên quan (không trùng): Q-17 / Đ-23 (ngắt kết nối + nhóm hết điều kiện BR-41 cùng lúc, trước khi gửi) — Q-42 là ngắt kết nối **sau khi đã gửi**; gửi BA cùng Q-17.
+- Mức: **Không trọng yếu cho thiết kế, bắt buộc có trả lời trước sign-off** (Hồng chốt 2026-12-08) — tổ hợp thời điểm hẹp, cần Dev giả lập ngắt kết nối giữa chừng (Q-23); ĐO & GHI.
+
+### Q-43 — Ngắt kết nối khi Sidebar Nhóm chung đang mở: Sidebar giữ hay đóng?   [Không trọng yếu (Hồng chốt 2026-12-08) — ĐO & GHI — BA · case `[TTN6_64]`]
+- Trích: BR-55 (NRTT:504) chỉ nêu "đóng các popup, trình xem và popover đang mở từ hội thoại đó" — Sidebar không phải popup; §6.4#1 (NRTT:305) chỉ nêu icon quay lại của Sidebar Nhóm chung.
+- (a) Sidebar đóng về Sidebar Thông tin hội thoại; (b) Sidebar giữ nguyên, chỉ đóng popup / hiện Cảnh báo; (c) đóng toàn bộ Sidebar.
+- Liên quan (không trùng): Q-16 (thao tác khi TK đã ngắt kết nối, dữ liệu Nhóm chung (n) đã đồng bộ) và Q-31 (đóng sidebar bằng icon ẩn / hiện khi đang ở Sidebar Nhóm chung) — gửi BA cùng Q-16, Q-31.
+- Mức: **Không trọng yếu** (Hồng chốt 2026-12-08) — popup mở từ Sidebar vẫn đóng đúng chữ BR-55; chỉ trạng thái Sidebar ĐO & GHI.
+
 ### Tóm tắt bảng Q (mức: Hồng chốt 2026-11-20)
 
 | Q | Mức (đã chốt) | Tác động | Người trả lời | GA (Hồng chốt 2026-11-20) |
@@ -623,9 +649,10 @@ Spec lớn (52 BR, 90 AC, 5 popup + chip + sidebar + chế độ chọn nhiều)
 | Q-32, Q-33 (P2 — Q-32: `[TTN2_73]`; Q-33: `[TTN2_24]`, `[TTN2_31]`, `[TTN2_35]`, `[TTN2_76]`) | Không (Hồng chốt 2026-12-02) | Không chặn — ĐO & GHI; Q-33 là mâu thuẫn NR ↔ G032 | BA | — |
 | Q-34, Q-35, Q-36 (P4 — Q-34: `[TTN4_95]`; Q-35: `[TTN4_103]` + Note `[TTN4_29]`, `[TTN4_30]`, `[TTN4_31]`, `[TTN4_79]`; Q-36: `[TTN4_104]`) | Không (Hồng chốt 2026-12-02) | Không chặn — ĐO & GHI | BA | — |
 | Q-37, Q-38, Q-39 (P5 — Q-37, Q-38: `[TTN5_97]`; Q-39: `[TTN5_52]`) | Không (Hồng chốt 2026-12-02) | Không chặn — ĐO & GHI | BA | — |
+| Q-40, Q-41, Q-42, Q-43 (P6 — Q-40: `[TTN6_56]`, `[TTN6_57]`; Q-41: `[TTN6_66]`, `[TTN6_67]`; Q-42: `[TTN6_68]`; Q-43: `[TTN6_64]`) | Không (Hồng chốt 2026-12-08) — Q-41, Q-42: không trọng yếu cho thiết kế, **bắt buộc có trả lời trước sign-off** | Không chặn viết / thực thi — ĐO & GHI (nhóm B, không `Chờ`); Q-41, Q-42 chặn sign-off; Q-42 là mâu thuẫn BR-54 ↔ BR-55 | BA (Q-41, Q-42 + Dev) | — |
 | **Q-23** | **Trọng yếu** | Chặn thực thi nhiều nhóm case | Dev / PO / QA lead | — |
 
-Ưu tiên gửi BA: Q-02, Q-04, Q-05, Q-03, Q-09, Q-01. Ưu tiên Dev: Q-23, Q-06, Q-08, Q-22, Q-21. Không trọng yếu, gửi kèm: Q-33 cùng Q-02; Q-32 cùng Q-09; Q-37 cùng Q-04; Q-35, Q-39 cùng Q-29.
+Ưu tiên gửi BA: Q-02, Q-04, Q-05, Q-03, Q-09, Q-01. Ưu tiên Dev: Q-23, Q-06, Q-08, Q-22, Q-21. Không trọng yếu, gửi kèm: Q-33 cùng Q-02; Q-32 cùng Q-09; Q-37 cùng Q-04; Q-35, Q-39 cùng Q-29; Q-40 cùng Q-24; Q-41, Q-42 cùng Q-17 / Đ-23 (+ Dev; phải có trả lời trước sign-off); Q-43 cùng Q-16, Q-31.
 
 ## 12. Rủi ro
 
@@ -668,15 +695,15 @@ traceAxes: "BR-01..BR-55 (52 mã, trục chính) · AC -> BR do QA suy (§2.2) �
 numberingGaps: {BR: [BR-13, BR-24, BR-53], AC: [AC-81, AC-85, AC-86], TOAST: [TOAST-03, TOAST-07, TOAST-08, TOAST-12, TOAST-13]}   # Q-01
 discrepancies: 23   # Đ-01..Đ-16 với spec hiện hành, Đ-17..Đ-23 nội bộ NR
 questions:
-  total: 39   # Q-01..Q-25 intake; Q-26..Q-31 đợt 1; Q-32..Q-39 đợt 2 (P2: Q-32, Q-33; P4: Q-34..Q-36; P5: Q-37..Q-39)
-  pendingLevel: []   # Hồng chốt 2026-12-02: Q-32…Q-39 không trọng yếu; Q-26, 27, 29, 30, 31 chốt 2026-11-20
+  total: 43   # Q-01..Q-25 intake; Q-26..Q-31 đợt 1; Q-32..Q-39 đợt 2 (P2: Q-32, Q-33; P4: Q-34..Q-36; P5: Q-37..Q-39); Q-40..Q-43 đợt 3 (P6)
+  pendingLevel: []   # Hồng chốt 2026-12-08: Q-40…Q-43 (Q-41, Q-42 bắt buộc trả lời trước sign-off); Hồng chốt 2026-12-02: Q-32…Q-39 không trọng yếu; Q-26, 27, 29, 30, 31 chốt 2026-11-20
   closed: {Q-28: "Hồng · 2026-11-20 — phương án (a), căn cứ AC-11[3] (NRTT:544)"}
-  levelDecidedBy: "Hồng chốt 2026-11-20 — chấp nhận mức đề xuất; 2026-12-02 (Q-32…Q-39)"
+  levelDecidedBy: "Hồng chốt 2026-11-20 — chấp nhận mức đề xuất; 2026-12-02 (Q-32…Q-39); 2026-12-08 (Q-40…Q-43, Q-41 / Q-42 bắt buộc trả lời trước sign-off theo đề xuất review đợt 3)"
   critical: [Q-02, Q-03, Q-04, Q-05, Q-06, Q-23]   # Q-02..05 chặn viết một phần; Q-06, Q-23 chặn thực thi
   nonCritical: [Q-01, Q-07, Q-08, Q-09, Q-10, Q-11, Q-12, Q-13, Q-14, Q-15, Q-16, Q-17, Q-18, Q-19, Q-20, Q-21, Q-22, Q-24, Q-25]
   blockingWrite: [Q-02, Q-03, Q-04, Q-05, Q-09]   # chỉ nhóm case nêu ở §11, không Chờ hàng loạt; case Chờ không tính phủ
   blockingExecution: [Q-06, Q-07, Q-08, Q-21, Q-22, Q-23]
-  nonBlocking: [Q-01, Q-10, Q-11, Q-12, Q-13, Q-14, Q-15, Q-16, Q-17, Q-18, Q-19, Q-20, Q-24, Q-25, Q-26, Q-27, Q-29, Q-30, Q-31, Q-32, Q-33, Q-34, Q-35, Q-36, Q-37, Q-38, Q-39]   # Q-26, 27, 29, 30, 31: Hồng chốt không trọng yếu 2026-11-20; Q-32…Q-39: Hồng chốt không trọng yếu 2026-12-02; Q-28 đã đóng
+  nonBlocking: [Q-01, Q-10, Q-11, Q-12, Q-13, Q-14, Q-15, Q-16, Q-17, Q-18, Q-19, Q-20, Q-24, Q-25, Q-26, Q-27, Q-29, Q-30, Q-31, Q-32, Q-33, Q-34, Q-35, Q-36, Q-37, Q-38, Q-39, Q-40, Q-41, Q-42, Q-43]   # Q-26, 27, 29, 30, 31: Hồng chốt không trọng yếu 2026-11-20; Q-32…Q-39: Hồng chốt không trọng yếu 2026-12-02; Q-40…Q-43: Hồng chốt không trọng yếu 2026-12-08 — riêng Q-41, Q-42 không chặn viết / thực thi nhưng BẮT BUỘC có trả lời trước sign-off (yaml chưa có khóa mustAnswerBeforeSignOff); Q-28 đã đóng
 assumptions:
   approved: [GA-05, GA-06, GA-07]   # Hồng · 2026-11-20
   notSelected: {GA-01: "Chờ Q-05", GA-02: "Chờ Q-02", GA-03: "Chờ Q-03", GA-04: "Chờ Q-06", GA-08: "Chờ Q-04"}   # không áp; case liên quan Chờ theo Q gốc, không tính phủ
@@ -701,3 +728,5 @@ nextAction:
 | 2026-11-20 | QA (qa-intake-classifier) | Ghi quyết định của Hồng 2026-11-20 (/qa-orchestrator): thêm §0; gate `high-risk-confirmed`, `confirmedBy: Hồng · 2026-11-20 · /qa-orchestrator` (thay lý do quyết định thường trực 30/10); phạm vi plan đủ 6 phần, case theo 3 đợt (P1+P3 → dừng cho Hồng xem → P2+P4+P5 → P6); mã case `TTN1`…`TTN6`, mỗi phần một file `NR-THONG-TIN-TK-NHOM-CHUNG-P<n>.md`, bỏ mã chung `TTNC` và dải giữ chỗ (frontmatter, quy ước, §9, RK-07, §14); mức Q chấp nhận như đề xuất (§11, tóm tắt bảng Q, §14). **Bổ sung cùng ngày (Hồng quyết thêm):** GA-05, GA-06, GA-07 đã duyệt; GA-01, 02, 03, 04, 08 không chọn → case liên quan `Chờ` theo Q gốc (Q-05, Q-02, Q-03, Q-06, Q-04) — sửa §0, §10, §11 (dòng mức + tóm tắt bảng Q), §13, §14; giữ cả 4 hard gate (sửa §3, §14); ngoại lệ ranh giới B1a (AC-49[2], 60, 79, 83 → P4) và B1b (AC-82, 91 → P3) ghi ở §0, §9, §13, §14 — cột Slice §2.2 vốn đã xếp đúng, không sửa; plan `TP-NR-THONG-TIN-TK-NHOM-CHUNG.md` là bản hiệu lực cho phân nhóm, ID `[TTN<n>_<NN>]`. **Bổ sung sau Phase 3 đợt 1:** thêm Q-26, Q-27 (P1, mã tạm Q-P1-01/02) và Q-28…Q-31 (P3, mã tạm Q-P3-01…04) vào §11 + tóm tắt bảng Q, kèm mã case; mức "không trọng yếu" là đề xuất của writer, chờ Hồng chốt; `totalQuestions` và yaml §14 `questions.total` 25 → 31, thêm `pendingLevel`. **Sau review đợt 1 (Hồng quyết):** Q-28 **đóng** (Hồng · 2026-11-20, phương án (a), căn cứ AC-11[3] NRTT:544); Q-26, Q-27, Q-29, Q-30, Q-31 chốt không trọng yếu — sửa §11 (nhãn từng câu + ghi chú nguồn), tóm tắt bảng Q, yaml §14 (`pendingLevel: []`, thêm `closed`, `nonBlocking` bỏ Q-28); quy ước MF-1 (vế có trong BR / mục NR nhưng không có AC → case nhóm A khẳng định đúng chữ NRTT, không xếp nhóm B) ghi đầu §2.3; MF-2 (GA-02 không chọn áp cả case 1 TK — mọi kỳ vọng tên gợi nhớ `Chờ Q-02`) ghi ở §10 GA-02. **Chỉnh tiếp:** câu MF-1 §2.3 bổ sung vế nhóm B (i) phần còn phụ thuộc Q (`Chờ`) hoặc chỉ đo được; §13 P1 / P2 bỏ AC-18[2], AC-20, AC-88 khỏi "viết được ngay", ghi `Chờ Q-02` (AC-18[1] tên Zalo vẫn viết được ngay); dòng "Viết bước, Expected `Chờ`" §13 thêm phạm vi MF-2. **Đánh lại số case sau khi writer sửa đợt 1:** §11 Q-26 → `[TTN1_88]`, Q-27 → `[TTN1_90]`, Q-28 → `[TTN3_47]`, `[TTN3_46]` + thêm `[TTN3_48]` (case mới SF-7 "số nhóm = 0 khi quay lại", nhắc Q-28 đã đóng), Q-29 → `[TTN3_77]`, `[TTN3_78]`, `[TTN3_100]`, Q-30 → `[TTN3_18]`, `[TTN3_19]`, `[TTN3_87]` (cả tiêu đề Q lẫn tóm tắt bảng Q; đã đối chiếu mục câu hỏi file P1 / P3); yaml §14 `nextAction` thêm số cuối đợt 1: P1 103 (6 Chờ Q-02), P3 100 (1 Chờ Q-06), tổng 203. Không đổi lane / flag / Q-01…Q-25 / Đ. |
 | 2026-12-01 | QA (qa-test-case-writer, sửa nhỏ) | Sửa theo REVIEW-NR-THONG-TIN-TK-NHOM-CHUNG-DOT1-LOOP1 (SF-L1-3): tiêu đề Q-02 (§11) và dòng Q-02 trong tóm tắt bảng Q đổi "chặn viết case 2 TK / nhiều TK liên quan" → "chặn viết mọi kỳ vọng tên gợi nhớ, kể cả case chỉ 1 TK (MF-2)". Không đổi lane / flag / Q / Đ / GA |
 | 2026-12-02 | QA (qa-intake-classifier) | Thêm Q-32…Q-39 phát sinh Phase 3 đợt 2 (số chính thức do orchestrator gán 2026-12-02): P2 — Q-32 (mã tạm Q-P2-01, `[TTN2_73]`), Q-33 (Q-P2-02, mâu thuẫn NR ↔ G032, `[TTN2_24]`, `[TTN2_31]`, `[TTN2_35]`, `[TTN2_76]`); P4 — Q-34, Q-35, Q-36 (Q-P4-01…03; `[TTN4_95]`, `[TTN4_103]`, `[TTN4_104]`); P5 — Q-37, Q-38, Q-39 (Q-P5-01…03; `[TTN5_97]`, `[TTN5_52]`). Đối chiếu từng câu với NRTT (:310, :371, :390, :410, :484, :491, :496-500, :519, :538, :543, :547, :553): đều có căn cứ, không câu nào trùng Q-01…Q-31. Mức "không trọng yếu" cả 8 câu — Hồng chốt 2026-12-02 (/qa-orchestrator). Hồng chốt thêm: ca P4 "popup đang mở, quyền / vai trưởng đổi rồi mới click" giữ nhóm A theo "kiểm tra lại khi click", chỉ phần realtime trước click `Chờ Q-06` (AC-83). Cập nhật frontmatter (`updatedAt`, `totalQuestions` 31 → 39), mục câu hỏi, tóm tắt bảng Q, yaml §14 (`total`, `nonBlocking`). Không đổi gate / lane / flag / GA / Đ / Q-01…Q-31. |
+| 2026-12-08 | QA (qa-intake-classifier) | Thêm Q-40…Q-43 phát sinh Phase 3 đợt 3 (P6, số chính thức do orchestrator gán 2026-12-08, mã tạm Q-P6-01…04): Q-40 (đóng tới lớp nào khi mất quyền hội thoại cá nhân lúc popup TK mở từ Danh sách thành viên / Sidebar Thành viên, `[TTN6_56]`, `[TTN6_57]`), Q-41 (yêu cầu xóa đã gửi + toast kết quả khi mất quyền trong lúc Đang xử lý; nhóm khác nhóm nơi mở, `[TTN6_66]`, `[TTN6_67]`), Q-42 (ngắt kết nối trong lúc Đang xử lý — mâu thuẫn BR-54 ↔ BR-55, `[TTN6_68]`), Q-43 (ngắt kết nối khi Sidebar Nhóm chung đang mở, `[TTN6_64]`). Đối chiếu với NRTT (:305, :456, :458, :461, :491, :495, :503, :504, :516-520, :610): đều có căn cứ, không câu nào trùng Q-01…Q-39. Mức "không trọng yếu" — orchestrator xếp tạm 2026-12-08, **chờ Hồng xác nhận**; case liên quan ở nhóm B (ĐO & GHI), không `Chờ`. Cập nhật frontmatter (`updatedAt`, `totalQuestions` 39 → 43), mục câu hỏi, tóm tắt bảng Q (+ dòng ưu tiên gửi kèm), yaml §14 (`total` 39 → 43, `pendingLevel` [Q-40…Q-43], `nonBlocking`). Không đổi gate / lane / flag / GA / Đ / Q-01…Q-39. |
+| 2026-12-08 | QA (qa-intake-classifier) | Ghi mức Hồng chốt 2026-12-08 cho Q-40…Q-43: Q-40, Q-43 không trọng yếu; Q-41, Q-42 không trọng yếu cho thiết kế (case nhóm B, không `Chờ`) nhưng **bắt buộc có trả lời trước sign-off** (theo đề xuất review đợt 3), gửi BA cùng Q-17 / Đ-23. Sửa ghi chú đầu đợt 3, tiêu đề + dòng Mức của Q-40…Q-43, dòng tóm tắt bảng Q và dòng gửi kèm, yaml §14 (`pendingLevel: []`, `levelDecidedBy` thêm 2026-12-08, ghi chú cạnh `nonBlocking` — yaml không có khóa mustAnswerBeforeSignOff). Không đổi gate / lane / flag / GA / Đ / Q-01…Q-39. |

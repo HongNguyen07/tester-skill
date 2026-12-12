@@ -489,3 +489,39 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-051 — Tên file trong zip macOS (Unicode NFD) làm Read báo "không tồn tại" → phải tạo symlink ASCII (`_src/`)
+- **Phát hiện ngày:** 2026-12-12
+- **Phát hiện trong task:** ADM-002 + ADM-003 (đợt 1 run Gopany Admin; `tailieu/Gopany-App/`; brief `wiki/qa/features/ADM/_brief-orchestrator.md` §7), theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Gói `tailieu/Gopany-App/` giải nén từ zip macOS giữ tên file dạng Unicode **NFD** (dấu tiếng Việt tách rời) nên Read theo đường dẫn gõ / copy bình thường (NFC) báo không tồn tại; Glob cũng không liệt kê qua symlink (chỉ Read mở được). Orchestrator phải tạo thư mục symlink tên ASCII `wiki/qa/features/ADM/_src/` (`A002.md`…`A005.md`, `00-CHUAN-CHUNG.md`…`08-…`, `nguon/*`, `anh/*`) rồi ép mọi agent dùng đường dẫn này; số dòng giống file gốc nên trích `A00n:dòng` vẫn đúng. Cùng họ HB-009 (Read lỗi với tên file có hậu tố "(1)/(2)" trong `tailieu/`).
+- **Đề xuất:** (a) khi nhận tài liệu từ zip macOS, bước intake chạy chuẩn hoá tên về NFC (hoặc tạo symlink ASCII như lần này) **trước** khi giao agent; (b) đưa mẫu thư mục `_src/` + bảng "đường dẫn đọc được" vào brief orchestrator (đã làm ở run này, tái dùng cho feature sau); (c) ghi chú trong brief: Glob không thấy symlink, dùng đúng tên trong bảng; (d) dùng `__MACOSX/` làm dấu hiệu nhận biết gói NFD.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-052 — GA nhắc ở Note mà cột Trace thiếu: lỗi lặp ở cả ADM-002 (SF-L1-1) và ADM-003 (MF-1) → đưa vào checklist writer + bước gộp
+- **Phát hiện ngày:** 2026-12-12
+- **Phát hiện trong task:** ADM-002 (`wiki/qa/reviews/REVIEW-ADM-002.md` loop 1, SF-L1-1) + ADM-003 (`wiki/qa/reviews/REVIEW-ADM-003.md` loop 0, MF-1; loop 1 SF-L1-3)
+- **Loại:** checklist-fix
+- **Friction:** Quyết định Hồng 12/12 #4 (brief §8.4): case dựa GA thì ghi `GA-nn` ở cột Trace. Writer vẫn để GA chỉ ở Note / Expected: **ADM-003** loop 0 = **44 case** thiếu GA ở Trace (must-fix MF-1, trừ ② Attribution; sửa ở loop 1 còn lệch chiều ngược 13 case — Trace có GA mà Note không ghi điều kiện, SF-L1-3); **ADM-002** loop 1 = **69 case / 73 cặp (case, GA)** nhắc GA ở Note mà Trace thiếu (GA-01 × 28, GA-03 × 12, GA-11 × 10 …; 4 case GA chưa duyệt: [KYTT_128], [213], [247], [561]), reviewer chỉ để should-fix vì không đổi Expected. Script kiểm của orchestrator báo "mọi GA-nn đều có trong Trace" nhưng reviewer quét **mọi cột** thì ra lệch — script chỉ quét một phần cột / một loại GA. Cùng họ HB-041 / HB-044 (tham chiếu chéo lệch sau gộp).
+- **Đề xuất:** (a) thêm vào checklist writer + skill `qa-test-case-writing`: "mọi `GA-nn` xuất hiện ở Precondition / Steps / Data / Expected / Note phải có trong Trace, và ngược lại Trace có GA thì Note ghi 1 dòng điều kiện áp"; (b) bước gộp chạy script cơ học quét `GA-\d+` ở **tất cả cột** của dòng case so với cột Trace, kết quả 0 lệch mới sang Phase 8 (đặc biệt GA chưa duyệt); (c) reviewer phân loại mức: GA chưa duyệt = must-fix, GA đã duyệt = should-fix (đang không thống nhất giữa hai feature); (d) nếu lặp ở feature thứ 3 → nâng thành rule cứng trong template.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-053 — Writer agent không có Bash nên không chạy script tự kiểm; merge / kiểm cuối phải dùng agent có Bash (lần 6, lặp HB-046)
+- **Phát hiện ngày:** 2026-12-12
+- **Phát hiện trong task:** ADM-002 + ADM-003 — Phase 3 (writer từng part, bước gộp 9 + 8 part) và Phase 8 (reviewer chạy script độc lập bắt được lỗi mà kiểm của writer / orchestrator bỏ sót, xem HB-052), theo báo của orchestrator; qa-wiki-logger lần này cũng không có Bash nên không chạy lại script đếm, chỉ đối chiếu số trong file case với báo cáo review
+- **Loại:** process-debt
+- **Friction:** `qa-test-case-writer` không có Bash nên chỉ tự kiểm bằng Grep (không đếm được 15 ô / ID trùng / A-B theo vị trí tiêu đề / GA-Trace trên file 500+ KB). Lặp HB-042 (gộp part cần Bash) và HB-046 (lần 5): đây là lần 6, và lần này hệ quả cụ thể là lỗi GA ↔ Trace (HB-052) lọt qua bước kiểm của writer và chỉ lộ ở reviewer.
+- **Đề xuất:** gộp xử lý với HB-042 / HB-046: (a) brief ghi rõ "bước gộp và kiểm cuối của feature ≥ 4 part dùng `general-purpose` có Bash ngay từ đầu, không giao cho writer"; (b) script kiểm dùng chung trong repo (`scripts/qa-check-cases.py`: ID liên tục / trùng, 15 ô, A-B theo tiêu đề, `Chờ Q-nn` ở cột Expected, `ĐO & GHI` ở A, GA ở mọi cột ↔ Trace, `Q-P\d` / `GA-P\d` còn sót) để orchestrator chạy trước Phase 8; (c) cân nhắc thêm Bash giới hạn đọc `wiki/qa/` cho writer / wiki-logger.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-054 — GA mới phát sinh ở Phase 3 có 2 loại ảnh hưởng độ phủ khác nhau (đổi kỳ vọng ↔ quy ước thực thi) → báo thêm số "phủ có điều kiện" cạnh "AC phủ %"
+- **Phát hiện ngày:** 2026-12-12
+- **Phát hiện trong task:** ADM-002 (GA-14…GA-29 mới, `wiki/qa/reviews/REVIEW-ADM-002.md` §5) + ADM-003 (GA-16, GA-17 mới)
+- **Loại:** template-gap
+- **Friction:** Writer Phase 3 đề xuất GA mới (ADM-002: 16 GA; ADM-003: 2 GA) chưa được Hồng duyệt, và chúng khác bản chất: **(1) "đổi kỳ vọng"** (ADM-002: GA-14, 15, 16, 20, 21, 22, 25; ADM-003: GA-16, GA-17 phần chữ hồi quy) → case / vế phụ thuộc **KHÔNG tính phủ** tới khi duyệt; **(2) "quy ước thực thi / phạm vi assert / dữ liệu"** (ADM-002: GA-17, 18, 19, 23, 24, 26, 27, 28, 29) → không đổi Expected, case **vẫn tính phủ nhưng có điều kiện thật** (vd GA-23 R5 xem được Nhật ký = tiền đề của ~25 case nhật ký data-integrity; GA-17 Dev seed; GA-29 cần ADM-004). Reviewer ADM-002 §5.3 khuyên: "53/53 AC nên đi kèm số 'phủ có điều kiện' khi báo Hồng" — hiện mẫu Thống kê / hàng matrix chưa có cột này nên `QA_COVERAGE_MATRIX.md` ghi 100% danh nghĩa, chỉ nêu điều kiện bằng chữ (footnote ¹⁶, ¹⁷). Cũng nên duyệt GA loại (1) từng cái (GA-21 riêng — đụng data-integrity, đừng gộp mã tạm GA-P5-01 + GA-P7-01), loại (2) có thể duyệt lô.
+- **Đề xuất:** (a) mẫu mục Thống kê của file case thêm 3 dòng: "case A phụ thuộc GA chưa duyệt — đổi kỳ vọng", "— quy ước thực thi", "AC phủ có điều kiện (số AC / tổng)"; (b) hàng matrix ghi `phủ danh nghĩa` + `phủ có điều kiện` (qa-wiki-logger đếm bằng script / Grep theo cột Trace); (c) bảng GA mới trong file case có cột "Loại" cố định (đã làm ở ADM-002 — tái dùng) và intake / plan ghi cách duyệt (từng cái / lô); (d) thống nhất ngôn ngữ "KHÔNG tính phủ" (đổi kỳ vọng) ↔ "phủ có điều kiện" (quy ước) trong skill writer.
+- **Ưu tiên:** P1
+- **Status:** open
+

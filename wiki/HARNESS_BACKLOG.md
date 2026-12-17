@@ -551,3 +551,39 @@ Bắt buộc log proposal khi:
 - **Đề xuất:** (a) checklist writer + bước gộp: mỗi Q / GA mới phải kèm **câu mô tả vế bị ảnh hưởng** (vd "dòng lịch sử riêng cho từng lần tạo") và orchestrator / agent gộp Grep cụm từ khoá của vế đó trên **toàn file đã gộp** (không chỉ part sinh ra Q / GA), mọi case khớp phải có nhãn Q / GA hoặc ghi lý do không phụ thuộc; (b) bảng Q / GA của file case: cột "Case liên quan" chỉ liệt case có nhắc Q / GA đó (đối chiếu bằng script — ADM-004 SF-4 đã đưa 58 liên kết lệch về 0), case ảnh hưởng gián tiếp ghi `Ghi nhận: Q-nn` ở Note; (c) reviewer giữ mức must-fix khi vế bị ảnh hưởng đổi kết quả Pass / Fail (như MF-1), should-fix khi chỉ thiếu marker; (d) nếu lặp ở feature thứ 3 → thêm vào skill `qa-test-case-writing` thành rule "rà ngang theo vế khi đặt Q / GA".
 - **Ưu tiên:** P1
 - **Status:** open
+
+### HB-058 — Scratchpad dùng chung: `check.py` bị agent song song ghi đè (lần 2, lặp HB-038) — run OUTLINE-1712 đợt 1
+- **Phát hiện ngày:** 2026-12-17
+- **Phát hiện trong task:** OUTLINE-1712 đợt 1 (7 feature: CBDD, MTVD, TKNS, DDST, TGLK, CVPQ, DLGT) — Phase 3 / Phase 8 chạy song song nhiều agent, theo báo của orchestrator
+- **Loại:** process-debt
+- **Friction:** Các agent chạy song song cùng ghi script kiểm tên `check.py` vào chung một thư mục scratchpad nên script của agent này bị agent kia ghi đè → kết quả kiểm có thể là của script khác mà không ai biết. Đây là lần thứ 2 (HB-038 ghi lần đầu ở NR-DOI-TEN-NHANH 17/11) và đề xuất (a) của HB-038 chưa được đưa vào brief mẫu. Run này tạm xử lý: mỗi agent dùng thư mục con riêng.
+- **Đề xuất:** làm cứng HB-038 (a): brief mẫu của orchestrator ghi sẵn dòng "script / file tạm của bạn đặt trong `<scratchpad>/<mã-feature>-<vai trò>/`, tuyệt đối không ghi `check.py` ở gốc scratchpad"; script kiểm dùng chung chuyển vào repo (HB-053 (b)) để agent chỉ đọc, không tự viết lại. Nếu lặp lần 3 → đưa vào skill `qa-orchestrator` thành bước bắt buộc của bước tạo brief.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-059 — Một số writer không có Bash nên không chạy được script kiểm → orchestrator chạy thay (lần 7, lặp HB-046 / HB-053) — run OUTLINE-1712 đợt 1
+- **Phát hiện ngày:** 2026-12-17
+- **Phát hiện trong task:** OUTLINE-1712 đợt 1 — Phase 3 (writer một số feature), theo báo của orchestrator; qa-wiki-logger lần này cũng **không có Bash** nên đếm lại số case bằng Grep (đếm dòng ID `[<MÃ>_nnn]` từng file; tách A / B theo bảng Thống kê, đối chiếu dải ID), không chạy script
+- **Loại:** process-debt
+- **Friction:** Một số agent `qa-test-case-writer` không có Bash nên không tự chạy script kiểm (15 ô / ID liên tục / A-B theo tiêu đề / GA ↔ Trace); orchestrator phải chạy thay sau mỗi writer. Lặp HB-042, HB-046 (lần 5), HB-053 (lần 6) — nay lần 7 và cả qa-wiki-logger cũng thiếu Bash, nên khâu đếm lại độc lập ở Phase 9 chỉ còn Grep.
+- **Đề xuất:** như HB-053: (a) làm `scripts/qa-check-cases.py` và cho orchestrator chạy sau mỗi writer, ghi kết quả vào mục Thống kê; (b) cân nhắc cấp Bash giới hạn đọc `wiki/qa/` cho writer và wiki-logger; (c) gộp xử lý HB-042 / HB-046 / HB-053 / HB-059 thành một ADR (quy tắc backlog #4) vì đã lặp 4 lần.
+- **Ưu tiên:** P1
+- **Status:** open
+
+### HB-060 — Reviewer chấm trên bản trước vá, không re-review sau vá cơ học → điểm / số case trong review lệch file case cuối — run OUTLINE-1712 đợt 1
+- **Phát hiện ngày:** 2026-12-17
+- **Phát hiện trong task:** OUTLINE-1712 đợt 1 — Phase 8 → vá của orchestrator / writer. Đối chiếu file case cuối với "Artifact" trong review: CBDD review 88 case (A 74 / B 14) ↔ file cuối 91 (A 76 / B 15); MTVD review 51 (A 43 / B 8) ↔ cuối 51 (A 42 / B 9, `[MTVD_041]` bỏ trống, thêm `[MTVD_052]`); TGLK review 68 (A 45 / B 23) ↔ cuối 69 (A 46 / B 23); DLGT review 45 (A 36 / B 9) ↔ cuối 45 (A 39 / B 6); TKNS review 127 (A 106 / B 21) ↔ cuối 130 (A 109 / B 21); DDST (120) và CVPQ (52, A 36 / B 16) khớp số review. Cộng lại 4 feature lệch số case (CBDD +3, TKNS +3, TGLK +1, MTVD đổi A/B) — nguồn: dòng "Artifact" / dòng 3 của từng `REVIEW-<id>.md`. Review DDST còn ghi 2 must-fix (MF-1 thiếu GA ở Trace — lặp HB-052 / HB-057; MF-2 dữ liệu `[DDST_112]`) với gate vẫn `pass`: qa-wiki-logger không xác nhận được MF-1/MF-2 đã vá hay chưa
+- **Loại:** process-debt
+- **Friction:** Gate `pass` (≥ ngưỡng) nên chỉ vá cơ học (thêm / bỏ case, sửa Trace, sửa Note) rồi dừng, **không re-review**. Hệ quả: (1) điểm trong `REVIEW-<id>.md` và `quality-trend.md` mô tả bản case **trước vá**, không phải bản đang nằm trong repo / sắp commit; (2) vá có thể thêm lỗi mới mà không ai chấm (vd đổi số case làm lệch Thống kê, ma trận, `ID-MAP`); (3) người đọc matrix thấy "review 91" cạnh số case khác số reviewer đếm. Matrix ghi rõ "review chấm trên bản trước vá" để tránh hiểu nhầm.
+- **Đề xuất:** (a) vá cơ học > 5 case hoặc có đổi Expected → chạy lại script kiểm (HB-053 (b)) + reviewer đọc nhanh phần đã đổi (re-review rút gọn, không chấm lại 100%); (b) mục Lịch sử của file case ghi rõ "sau review: +n / −n case, số liệu Thống kê đã đếm lại ngày …" để reviewer / wiki-logger đối chiếu được; (c) dòng quality-trend thêm tiền tố "(trước vá)" khi vá làm đổi số case — nhưng KHÔNG sửa dòng cũ (append-only), nên ghi vào cột Story/Artifact lúc append hoặc ở HB này; (d) nếu lặp ở đợt 2 → thêm bước "re-verify sau vá" vào skill `qa-orchestrator` Phase 8.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-061 — `quality-trend.md` append-only nên số liệu dòng trend lệch sau vá (TGLK 68→69, DLGT 18→23 case biên) → cần quy ước ghi chú lệch
+- **Phát hiện ngày:** 2026-12-17
+- **Phát hiện trong task:** OUTLINE-1712 đợt 1 — 7 dòng trend 2026-12-17 (dòng 65–71 của `wiki/quality-trend.md`) do reviewer append đủ 1 dòng / feature; qa-wiki-logger không append thêm
+- **Loại:** process-debt
+- **Friction:** Dòng trend ghi số liệu tại thời điểm review (vd TGLK 68 case, DLGT số case biên 18), nhưng sau đó vá làm file case đổi (TGLK 69 case; DLGT số case biên 23). Quy tắc append-only cấm sửa dòng cũ nên số trong trend vĩnh viễn lệch số trong file case, và không có cột / ghi chú nào báo "đã đổi sau review". Liên quan HB-060 (không re-review sau vá).
+- **Đề xuất:** (a) mỗi lần vá làm đổi số case / điểm → ghi một dòng đính chính vào **HARNESS_BACKLOG hoặc mục Lịch sử của file case** (đã làm ở HB-060 / HB-061), không sửa dòng trend; (b) nếu muốn có điểm sau vá → chạy re-review và reviewer append dòng mới `loop 1` (append-only, không sửa dòng cũ) như ADM-005; (c) cân nhắc thêm cột "Số case lúc chấm" vào `quality-trend.md` cho các dòng mới để lệch có thể đối chiếu tự động.
+- **Ưu tiên:** P3
+- **Status:** open

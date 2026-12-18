@@ -8,7 +8,7 @@ uiReference: "— (NR không có ảnh / Figma; cột User Interface = —)"
 createdBy: QA
 createdAt: 2026-12-17
 phase: "1 — intake & classification"
-status: high-risk-pending-confirmation
+status: confirmed — Hồng chốt shift-left 17/12 (giữ high-risk, duyệt GA-01…GA-13; GA-14 của planner chưa duyệt)
 lane: high-risk
 ---
 
@@ -318,7 +318,9 @@ Case dựa trên GA ghi `GA-nn` ở cột Trace sau BR / AC.
 | P5 | PDF: UI54, AC-24[3], 25…32, 38, 39, BR-27/28/35, T63 cột PDF | ~52 |
 | P6 | Ảnh dạng file + zoom: UI55, AC-24[4], 33…36, T63 cột ảnh, BR-29/30/31/32/22, lỗi ảnh, regression / a11y / exploratory cuối | ~48 |
 
-Writer dùng **mã trace** của §2 (BR-nn, AC-nn, T61-n, T62-n, T63-n, UI5x-n). Bộ file mẫu F1…F33 khai báo một chỗ ở plan (§5).
+Writer dùng **mã trace** của §2 (BR-nn, AC-nn, T61-n, T62-n, T63-n, UI5x-n). Bộ file mẫu F1…F33 khai báo một chỗ ở plan (`wiki/qa/test-plans/TP-NR-XEM-TRUOC-FILE.md` §3.3).
+
+**Số thực tế sau Phase 3 (18/12):** plan chia 7 part (thay 6); file case gộp `wiki/qa/test-cases/NR-XEM-TRUOC-FILE.md` = 309 case lúc gộp (bỏ 4 trùng); +6 case seed FX33–FX41 theo quyết định Hồng 18/12 → **315 case** (nhóm A 269 `[XTFL_001]`–`[XTFL_269]`, nhóm B 46 `[XTFL_270]`–`[XTFL_315]`; nhóm B cũ dịch +5, đối chiếu ở ID-MAP mục "Case thêm sau quyết định Hồng 18/12"). Chờ 22 (A 20 / B 2). Số case `Chờ` theo mục "Thống kê" của file case.
 
 ## 11. Kết luận Phase 1
 
@@ -326,3 +328,33 @@ Writer dùng **mã trace** của §2 (BR-nn, AC-nn, T61-n, T62-n, T63-n, UI5x-n)
 - `testDepth`: Happy / Edge / Error đủ AC + exploratory + a11y + automation regression (chỉ liệt kê ứng viên) + confirm scope với Hồng.
 - `recommendedTestTypes`: acceptance, system, e2e, regression, exploratory, a11y, security-test, perf-smoke.
 - `nextAction`: parent **dừng**, xin Hồng xác nhận scope (giữ lane high-risk; chọn tiếp Phase 2-3 theo "shift-left"; duyệt GA-01…GA-13) trước khi gọi `qa-test-planner`. Phần cần Dev (Q-03, Q-19) chỉ ảnh hưởng khâu chạy.
+
+18/12 đồng bộ metadata sau Phase 3/8 (qa-test-planner): status high-risk-pending-confirmation → confirmed (Hồng chốt shift-left 17/12); test plan `wiki/qa/test-plans/TP-NR-XEM-TRUOC-FILE.md`, file case gộp `wiki/qa/test-cases/NR-XEM-TRUOC-FILE.md` (315 case, A 269 / B 46 sau khi thêm 6 case FX33–FX41), review `wiki/qa/reviews/REVIEW-NR-XEM-TRUOC-FILE.md` (loop 0: 91.33 loop-back do MF-1 Q-37 → loop 1: 94.00 PASS, 0 MF/SF; Chờ chốt 21 = A 19 / B 2; sau khi thêm case: 22 = A 20 / B 2, thêm Q-35 ×1). Không đổi phân tích §1–§10 và mục "Q bổ sung từ Phase 3".
+
+## Q bổ sung từ Phase 3 (18/12)
+
+> Phát sinh khi viết test case (7 part), gán mã chính thức ở bước gộp 18/12/2026. Case liên quan theo ID của **file case chính** `wiki/qa/test-cases/NR-XEM-TRUOC-FILE.md` (315 case sau quyết định Hồng 18/12: nhóm A `[XTFL_001]`–`[XTFL_269]`, nhóm B `[XTFL_270]`–`[XTFL_315]` — ID nhóm B trong mục này đã đổi sang số mới; bảng ID part → ID file chính và mã tạm → mã chính thức: `wiki/qa/test-cases/_parts-NR-XEM-TRUOC-FILE/ID-MAP.md`). Số tiếp nối Q-19 của §8 và Q-20 của planner (`TP-NR-XEM-TRUOC-FILE` §5.3). Không Q nào chặn toàn cục; "Chặn một phần" = vế liên quan ghi `Chờ Q-nn`, KHÔNG tính phủ.
+>
+> Q-20 (planner, BR-27 tập tên miền "bên ngoài") được dùng ở [XTFL_160] (A, Chờ) và [XTFL_294] (B, Chờ). **GA-14 (planner đề xuất cho Q-20) chưa được Hồng duyệt — không assert, không làm căn cứ Expected.**
+
+| Q | Mã tạm | Mức | Câu hỏi | Dòng | Case liên quan / xử lý tạm |
+|---|---|---|---|---|---|
+| Q-21 | Q-P1-01 | Không chặn | BR-01 (`ZXT:196`) nêu "kết quả tìm kiếm giữ nguyên hành vi hiện tại" nhưng AC-42 không có nhánh này: "kết quả tìm kiếm" là ô tìm trong hội thoại (G003:397) hay tìm kiếm khác; kết quả có liệt kê tin file không; click kết quả hiện làm gì | ZXT:196, :296 (AC-42) | Liên quan / ghi nhận: [XTFL_049] |
+| Q-22 | Q-P2-01 | Chặn một phần | BR-13 chỉ nêu click vùng thẻ file khác **đủ điều kiện** khi đang lấy file. Nếu đang lấy file mà user (a) click **icon Tải xuống** của chính thẻ đó / thẻ khác, (b) click thẻ file **không đủ điều kiện** (vd `.pptx`): lượt lấy file có bị dừng không, Trình xem có mở sau đó không, icon thẻ đang lấy ở trạng thái nào (`ZXT:208`, `ZXT:210`) | ZXT:208, :210 | Chờ (KHÔNG tính phủ): [XTFL_071], [XTFL_072] |
+| Q-23 | Q-P2-02 | Chặn một phần | BR-14: đang lấy file rồi chuyển hội thoại; nếu sau đó lượt lấy **thất bại / quá 15 giây** thì có TOAST-02 + tự tải (khi user đang ở hội thoại khác) không; quay lại hội thoại cũ thì icon thẻ là icon loại file hay đang tải (`ZXT:206`, `ZXT:209`) | ZXT:206, :209 | Chờ (KHÔNG tính phủ): [XTFL_075] |
+| Q-24 | Q-P2-03 | Không chặn | BR-11 "chờ tối đa 15 giây": sai số cho phép quanh mốc; mốc tính từ lúc nhả chuột? (`ZXT:206`) | ZXT:206 | Liên quan / ghi nhận: [XTFL_273] (B) |
+| Q-25 | Q-P2-04 | Không chặn | Sự kiện trong lúc đang lấy file (Trình xem chưa mở) chưa đặc tả: (a) Esc (có thoát đoạn chat / có coi như chuyển hội thoại theo BR-14); (b) tải lại trang / Back; (c) mạng mất rồi có lại trước mốc 15 giây (`ZXT:89`, `ZXT:205-206`, `ZXT:213`) | ZXT:89, :205-206, :209, :213 | Liên quan / ghi nhận: [XTFL_274] (B), [XTFL_275] (B), [XTFL_276] (B) |
+| Q-26 | Q-P3-01 | Chặn một phần (nhóm B) | BR-39 / AC-47 "không gửi yêu cầu lên Zalo" (`ZXT:234`, `ZXT:301`): (a) request lấy file từ máy chủ / CDN Zalo khi mở Trình xem có tính là "yêu cầu lên Zalo" không; (b) ý vế này là không gửi trạng thái đã xem / đã đọc lên Zalo?; (c) QA kiểm chứng bằng gì (Network trình duyệt không thấy request máy chủ Gopany → Zalo, cần log Dev) | ZXT:234, :301 (AC-47) | Chờ (KHÔNG tính phủ): [XTFL_281] (B)<br>Liên quan / ghi nhận: [XTFL_127] |
+| Q-27 | Q-P3-02 | Không chặn | UI52-4 (`ZXT:97`): tên người gửi dài tại "Thông tin gửi" xử lý thế nào (truncate, tooltip, ưu tiên giữ thời gian / dung lượng)? Tài liệu chỉ có quy tắc truncate cho tên file (`ZXT:96`) | ZXT:96-97 | Liên quan / ghi nhận: [XTFL_279] (B) |
+| Q-28 | Q-P3-03 | Không chặn | BR-12 (`ZXT:207`) chỉ nói click liên tục "trên thẻ file". Click icon Tải xuống **tại Trình xem** nhiều lần liên tiếp có phát sinh nhiều lần tải / nhiều toast không? | ZXT:207, :98 | Liên quan / ghi nhận: [XTFL_280] (B) |
+| Q-29 | Q-P4-01 | Không chặn | BR-26 "link không chứa tên file" (`ZXT:221`): link có được chứa riêng đuôi tệp (".docx", ".xlsx") để bộ xem Microsoft nhận loại tệp không, hay đuôi cũng tính là một phần tên file? | ZXT:221 | Liên quan / ghi nhận: [XTFL_153] |
+| Q-30 | Q-P4-02 | Không chặn | Máy user / mạng công ty không truy cập được bộ xem Microsoft (hoặc Microsoft sự cố): Trình xem Word / Excel hiển thị gì — mở Trình xem với vùng lỗi / trống, hay xử lý như không lấy được file (TOAST-02 + tự tải)? BR-33 chỉ nêu lỗi do file (`ZXT:228`) | ZXT:228, :107 | Liên quan / ghi nhận: [XTFL_289] (B) |
+| Q-31 | Q-P4-03 | Không chặn | Nhóm chỉ đọc do T1 bị xóa khỏi nhóm / nhóm giải tán (BR-05, `ZXT:200`): Zalo còn cho Gopany lấy file của tin cũ trong nhóm không? Nếu không, case rơi vào BR-10 (TOAST-02 + tự tải) thay vì mở Trình xem — cần xác nhận để dựng dữ liệu N3, N4 | ZXT:200, :298 (AC-44) | Liên quan / ghi nhận: [XTFL_163], [XTFL_164], [XTFL_165] |
+| Q-32 | Q-P5-01 | Không chặn | "Số trang đang xem" trên ô số trang (UI54-3, `ZXT:117`) khi nhiều trang cùng hiển thị (mức 0,5 / 0,75) hoặc dừng ở ranh giới hai trang: lấy trang trên cùng, trang chiếm nhiều diện tích nhất hay trang chứa tâm vùng? | ZXT:117 | Liên quan / ghi nhận: [XTFL_172], [XTFL_293] (B) |
+| Q-33 | Q-P5-02 | Không chặn | Thao tác không bằng chuột khi Trình xem PDF mở: Ctrl + "+" / "−" / "0", pinch touchpad đổi zoom nội dung (8 mức) hay zoom trình duyệt? PageUp / PageDown / Home / End / mũi tên / Space có điều hướng trang không? NR chỉ nêu chuột (`ZXT:217`, `ZXT:115`) | ZXT:115, :217 | Liên quan / ghi nhận: [XTFL_291] (B), [XTFL_292] (B) |
+| Q-34 | Q-P5-03 | Không chặn | Thanh công cụ PDF "nổi ở giữa cạnh dưới vùng nội dung" (`ZXT:111`): ở mức 1, thanh công cụ có được che đáy trang 1 không; vùng nội dung để tính mức 1 (BR-28 "trọn") có trừ phần thanh công cụ không? | ZXT:111, :223 | Liên quan / ghi nhận: [XTFL_168], [XTFL_187], [XTFL_188] |
+| Q-35 | Q-P5-04 | Không chặn | Link **nội bộ** trong PDF (mục lục / link tới trang khác cùng file): click mở tab mới (theo chữ UI54-1 "mở link tại tab mới", `ZXT:115`) hay chuyển tới trang đích trong Trình xem? | ZXT:115 | Chờ (KHÔNG tính phủ): [XTFL_269] (A, seed FX33 — TP §3.3.2; thêm 18/12 theo quyết định Hồng) |
+| Q-36 | Q-P6-01 | Chặn một phần | Mất kết nối khi nội dung **đã hiển thị xong**: BR-35 (`ZXT:230`) nói "mất kết nối / bộ xem không tải tiếp được nội dung" thì PDF / ảnh hiển thị trạng thái lỗi 5.6; Note 5.6 (`ZXT:136`) chỉ nêu "khi bộ hiển thị không tải tiếp được nội dung". Ảnh đã hiển thị xong / PDF đã tải hết trang mà máy mất kết nối thì **giữ nội dung** (vẫn zoom, cuộn được) hay **chuyển sang trạng thái lỗi**? | ZXT:136, :230, :293 (AC-39) | Chờ (KHÔNG tính phủ): [XTFL_252] |
+| Q-37 | Q-P6-02 | **Chặn một phần — mâu thuẫn tài liệu** | **Mâu thuẫn nội tại tài liệu — AC-33[2] / T63-3 / T63-4 với BR-29.** AC-33[2] (`ZXT:287`): double click tại chi tiết Y khi ảnh ở mức 2 → "ảnh chuyển về mức 1, chi tiết Y giữ tại vị trí con trỏ"; T63-3 / T63-4 (`ZXT:184-185`) cũng lấy vị trí con trỏ làm điểm zoom khi về mức 1 → ảnh có thể lệch tâm, bị cắt một phần. BR-29 (`ZXT:224`): "Ở mức 1, ảnh căn giữa, hiển thị trọn trong vùng nội dung". Hai câu không thể cùng đúng khi điểm con trỏ lệch tâm. BA chốt: về mức 1 thì (a) giữ điểm dưới con trỏ (BR-29 chỉ áp dụng khi mở / Kính lúp), hay (b) căn giữa, hiển thị trọn (AC-33[2] và T63-3 / T63-4 phải sửa), hay (c) giữ điểm con trỏ rồi căn lại — khi nào? | ZXT:184-185 (T63-3/4), :224 (BR-29), :287 (AC-33[2]) | Chờ (KHÔNG tính phủ): [XTFL_234]<br>Liên quan / ghi nhận: [XTFL_222]<br>Case theo chữ AC-33[2] / T63-4 vẫn khẳng định "giữ Y tại con trỏ" ([XTFL_222]); nếu BA chọn "căn giữa" → sửa AC-33[2] và đổi Expected [XTFL_222], [XTFL_223] |
+| Q-38 | Q-P7-01 | Không chặn | Popup "Thông tin tin nhắn" của NR-DA-XEM-TIN-GUI có vùng xem trước hiển thị tin file như trong hội thoại. BR-01 nói xem trước "chỉ áp dụng cho thẻ file trong khung chat" nhưng danh sách vị trí giữ nguyên không kể popup này. Xác nhận vùng xem trước của popup DXTG cũng **không** có tooltip / không mở Trình xem file? (liên quan DXTG Q-12(c)) | ZXT:196; NR-DA-XEM-TIN-GUI Q-12(c) | Liên quan / ghi nhận: [XTFL_258] |
+| Q-39 | Q-P7-02 | Không chặn | Thẻ file đủ điều kiện có hỗ trợ bàn phím không: nhận focus, tooltip "Nhấn để xem trước" khi focus, Enter / Space mở Trình xem? Trình xem có giữ focus bên trong (focus trap) không? | ZXT:80, :86-90 | Liên quan / ghi nhận: [XTFL_302] (B) |

@@ -7,9 +7,12 @@ specDependencies: "tailieu/G001-lien-ket-tai-khoan-zalo.md · tailieu/G002 - Chi
 uiReference: "— (không có ảnh / Figma)"
 createdBy: QA
 createdAt: 2026-12-17
-phase: "1 — intake & classification"
+phase: "1 — intake & classification (metadata đồng bộ 18/12 sau Phase 3/8: design xong, review 94 pass)"
 status: ok
 lane: normal
+caseFile: "wiki/qa/test-cases/NR-TK-LIEN-KET.md (file chính: 102 case — nhóm A [TKLK_001]–[TKLK_086] = 86, nhóm B [TKLK_087]–[TKLK_102] = 16; Chờ 14 (A 6 · B 8); part cũ ở _parts-NR-TK-LIEN-KET/, bảng ID cũ → mới ở ID-MAP.md)"
+testPlan: "wiki/qa/test-plans/TP-NR-TK-LIEN-KET.md"
+review: "wiki/qa/reviews/REVIEW-NR-TK-LIEN-KET.md (94 pass)"
 ---
 
 # INTAKE — NR-TK-LIEN-KET Tìm kiếm, lọc và cuộn danh sách tài khoản liên kết
@@ -250,3 +253,17 @@ reason: "Thay phân trang bằng vùng cuộn + thêm tìm kiếm / lọc trên 
 nextAction:
   - "ok → parent gọi qa-test-planner (Phase 2), chia 3 part, ~113 case"
 ```
+
+## Q bổ sung từ Phase 3 (18/12)
+
+> Ghi ở bước gộp Phase 3 (qa-test-case-writer, run OUTLINE-1712 đợt 2). Case liên quan theo ID của **file case chính** `wiki/qa/test-cases/NR-TK-LIEN-KET.md` (102 case: nhóm A `[TKLK_001]`–`[TKLK_086]`, nhóm B `[TKLK_087]`–`[TKLK_102]`; bảng ID part → ID file chính và Q tạm → Q chính thức: `wiki/qa/test-cases/_parts-NR-TK-LIEN-KET/ID-MAP.md`). Q-16…Q-18 do planner thêm ở Phase 2 (`TP-NR-TK-LIEN-KET` §5.2) — chép vào đây để intake đủ dãy số; Q mới của Phase 3 bắt đầu từ Q-19. Không Q nào chặn toàn cục.
+
+| Q | Mã tạm | Mức | Câu hỏi | Dòng | Case liên quan / xử lý tạm |
+|---|---|---|---|---|---|
+| Q-16 | — (TP §5.2) | Không chặn | Quy tắc thứ tự "hiện tại" của danh sách (ngày liên kết? tên? trạng thái?) — seed cần thứ tự cụ thể để tính hàng / thẻ cuối | ZLK:52 | Mọi case nêu thứ tự / hàng; Expected so theo thứ tự tương đối với bản Tất cả (GA-08). Vị trí thẻ mới thêm `Chờ Q-08, Q-16` ở [TKLK_094] (nhóm B) |
+| Q-17 | — (TP §5.2) | Chặn 1 case nhóm B | Từ khóa tiếng Việt dạng Unicode tổ hợp (dán / gõ từ nguồn khác) có khớp như dạng dựng sẵn không | ZLK:53 | [TKLK_087] `Chờ Q-17`, KHÔNG tính phủ |
+| Q-18 | — (TP §5.2) | Chặn 1 case nhóm A | `09` (2 chữ số có `0` đầu): tính đủ 2 chữ số (khớp đầu số `09` → TK-01, 02, 03, 10, 11, 12) hay tương đương `9` (1 chữ số → "Nhập từ 2 ký tự để tìm kiếm")? BR-03 vừa nói "từ 2 chữ số" vừa nói "có / bỏ số 0 đầu cho cùng kết quả". **Căn cứ thêm từ Phase 3:** tên "Shop 0988 Online" (TK-10) chứa `09` → nếu hệ thống coi `09` là 1 chữ số (hiện hướng dẫn) thì vênh BR-02 / BR-04 (2 ký tự phải khớp tên) | ZLK:53-55 | [TKLK_020] `Chờ Q-18`, KHÔNG tính phủ (vế `09` của BR-03) |
+| Q-19 | Q-P3-01 | Không chặn | "Chọn nhân viên" (`ZLK:38`, AC-10[2] `ZLK:85`, `G031:162`) có phải chính icon phân quyền mở popup Phân quyền nhân sự (`G002:200`, Z10 `ZCV:44`) không, hay là nút / màn khác? | ZLK:38, :85; G031:162; G002:200 | [TKLK_066], [TKLK_071], [TKLK_078], [TKLK_093], [TKLK_098], [TKLK_102] — bước ghi "Chọn nhân viên (icon phân quyền)"; Expected không đổi theo câu trả lời, chỉ đổi tên điều khiển |
+| Q-20 | Q-P3-02 | Chặn 1 case nhóm B | BR-06 "áp dụng điều kiện trên dữ liệu tài khoản mới nhất": danh sách có tự cập nhật khi người dùng / phiên khác thao tác trên tài khoản (không tải lại trang), hay chỉ sau thao tác của chính user? | ZLK:57 | [TKLK_098] `Chờ Q-20`, KHÔNG tính phủ. Nhóm A ([TKLK_063]–[TKLK_070]) chỉ kiểm thao tác của chính user → không bị chặn |
+
+**Số case sau Phase 3:** 102 (nhóm A 86, nhóm B 16; ước intake ~113, A ~95 / B ~18). Case `Chờ` = 14 (A 6: Q-01 ×4, Q-07, Q-18; B 8: Q-02, Q-03, Q-08 ×2, Q-09, Q-11, Q-17, Q-20).

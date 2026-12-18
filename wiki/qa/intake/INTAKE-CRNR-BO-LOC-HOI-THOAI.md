@@ -248,3 +248,23 @@ nextAction:
   - "ok → parent gọi qa-test-planner (Phase 2), dùng mã BR-01…BR-12, AC-01…AC-21, CR-01/NR-01/CR-02, GA-01…GA-06; mã case BLHT, chia 4 part"
   - "Q-01…Q-04 gửi BA (chặn cục bộ); Q-05…Q-10 không chặn"
 ```
+
+## Q bổ sung từ Phase 3 (18/12)
+
+> Phát sinh khi viết test case (4 part), gán mã chính thức ở bước gộp 18/12/2026. Số nối tiếp Q-10 (intake) và Q-11, Q-12 (TP §8) → bắt đầu từ **Q-13**. Case liên quan theo ID của **file case chính** `wiki/qa/test-cases/CRNR-BO-LOC-HOI-THOAI.md` (160 case: nhóm A `[BLHT_001]`–`[BLHT_118]`, nhóm B `[BLHT_119]`–`[BLHT_160]`; bảng ID part → ID file chính và mã tạm → mã chính thức: `wiki/qa/test-cases/_parts-CRNR-BO-LOC-HOI-THOAI/ID-MAP.md`). Mục này chỉ thêm, không sửa §1–§8. Không có GA mới. **Tổng Q sau Phase 3 = 23** (10 intake + 2 TP + Q-13…Q-23): chặn cục bộ vẫn là Q-01…Q-04; trong Q mới chỉ Q-19 chặn 1 vế của một case vốn đã Chờ Q-03; còn lại không chặn.
+
+| Q | Mã tạm | Mức | Câu hỏi | Dòng | Case liên quan / xử lý tạm |
+|---|---|---|---|---|---|
+| Q-13 | P1 số 01 + P4 số 01 (trùng nghĩa, gộp) | Không chặn | Bấm / chọn lại **đúng mục đang chọn** trong dropdown có tính là "điều kiện lọc thay đổi" không — danh sách có tải lại / đưa về đầu không? BR-06 chỉ nói đưa về đầu "khi điều kiện lọc thay đổi" | ZBL:59, :46 | [BLHT_007] khẳng định menu đóng + giữ mục + giữ kết quả; [BLHT_129] nhóm B ĐO & GHI vị trí cuộn / tải lại |
+| Q-14 | P1 số 02 | Không chặn | Dropdown / menu mới có hiển thị **số chưa đọc** cạnh "Chưa đọc", "Người lạ" không? Tab Người lạ cũ có số chưa đọc riêng theo tài khoản đang lọc; ảnh bố cục mới không có số | ZBL:46 · TD0929:106 · ảnh Z05-bo-loc-2 | [BLHT_128] nhóm B ĐO & GHI |
+| Q-15 | P1 số 03 | Không chặn | Nút **"Phân loại ▾"** thể hiện trạng thái đang lọc thế nào (chip thẻ, số điều kiện, tên tài khoản, đổi màu)? Nút "Xóa lọc" nằm ở đâu? Spec cũ hiện chip thẻ + Xóa lọc; CR và ảnh chỉ có trạng thái mặc định | ZBL:46 · G020:89, :266 | [BLHT_127] nhóm B ĐO & GHI |
+| Q-16 | P2 số 01 | Không chặn | BR-05 / AC-05 không nêu **thời gian tối đa** từ lúc có tin mới tới lúc danh sách Cá nhân cập nhật (tin cuối + vị trí). Có ngưỡng nghiệm thu không? | ZBL:58, :72 | [BLHT_051]–[BLHT_058]; nhóm B [BLHT_132], [BLHT_133]. Expected chỉ khẳng định cập nhật không cần tải lại; thời gian đo ghi Actual, không tự đặt ngưỡng |
+| Q-17 | P2 số 02 | Không chặn | Hội thoại 1:1 **mới phát sinh** (người chưa kết bạn nhắn lần đầu) có xuất hiện ngay trong Cá nhân không, hay chỉ sau khi tài khoản chạy "Gửi Gopany" ("hội thoại chỉ được phân loại sau khi tài khoản chạy Gửi Gopany")? | ZBL:54, :58 · TD0929:113 | [BLHT_056] viết theo ZBL:54 + ZBL:58 (xuất hiện ngay); BA trả lời khác thì sửa Precondition / Expected bước 2 |
+| Q-18 | P2 số 03 (hỏi Dev) | Không chặn | Khi có hội thoại ghim khớp lọc, dòng ghim có tính vào 20 dòng của lần tải đầu không (ranh giới các lần tải)? | ZBL:57, :71 · G003:66-67 | [BLHT_037], [BLHT_046] chỉ khẳng định ghim ở đầu, tổng số dòng, không trùng; không khẳng định ranh giới lần tải |
+| Q-19 | P3 số 01 | Chặn 1 vế ([BLHT_036] bước 2) | Nút **"Xóa lọc"** có hiển thị khi Phân loại chỉ còn điều kiện tài khoản (không chọn thẻ) không? (AC-14 bước [4] làm Xóa lọc sau khi đã bỏ VIP, chỉ còn tài khoản Lan Anh) | ZBL:81, :56 · G020:89 | [BLHT_036] bước 2 `Chờ Q-19` (case vốn đã Chờ Q-03 ở bước 3, không thêm case Chờ); [BLHT_078] ghi cách chạy cho cả hai trường hợp |
+| Q-20 | P3 số 02 | Không chặn | Khi hội thoại đang mở xuất hiện lại trong danh sách sau lọc, dòng của nó có được đánh dấu đang chọn (tô nền) không; khi bị loại thì có dòng nào khác bị tô chọn không? | ZBL:48, :60 | [BLHT_139] nhóm B ĐO & GHI |
+| Q-21 | P3 số 03 | Không chặn | "Nội dung đang soạn" (BR-07) có bao gồm trạng thái **đang trả lời / trích dẫn** một tin không? | ZBL:60 | [BLHT_146] nhóm B ĐO & GHI |
+| Q-22 | P4 số 02 | Không chặn | Khi phiên / người dùng khác đổi thẻ, gán, phân quyền, danh sách bên trái của phiên đang mở cập nhật thế nào ("theo logic hiện tại"): đẩy realtime hay chỉ khi thao tác lại / tải lại? | ZBL:61, :83 | [BLHT_100], [BLHT_104] chờ "danh sách cập nhật theo logic hiện tại" rồi mới kiểm, ghi cách cập nhật vào Actual; charter [BLHT_158] |
+| Q-23 | P4 số 03 | Không chặn | Khi đang hiển thị kết quả tìm kiếm, dropdown lọc nhanh và Phân loại có thao tác được không; nếu đổi thì kết quả tìm kiếm và danh sách sau khi thoát áp dụng điều kiện nào? | ZBL:62 | [BLHT_153] nhóm B ĐO & GHI |
+
+**Case Chờ sau Phase 3:** 13 (nhóm A 11: Q-01 ×3, Q-02 ×2, Q-03 ×4 — [BLHT_036] thêm Q-19 —, Q-04 ×2; nhóm B 2: Q-06). Ước intake ~12-15 case Chờ, ~12 case nhóm B; thực tế nhóm B 42 (a11y / tương tác GA-05, hiển thị phụ, security SEC-2/7/8/10/11/12, biên dữ liệu, perf-smoke, charter EX-1…EX-6). Tổng 160 case (ước 155-190).

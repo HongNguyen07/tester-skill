@@ -24,6 +24,17 @@
 - **BE:** Security · Multi-tenancy · Performance · Data-model/Liquibase · Test-quality · AC-coverage.
 - **FE:** (UX từ `fe-ux-reviewer`) tokens/common-components/a11y/module + (code) TS-strict/RSC/security/perf/AC-coverage. `fe-code-reviewer` **gộp** sub-score UX + code thành 1 total FE.
 - **BA:** Traceability · Completeness(DoD) · Consistency(glossary).
+- **QA** (`qa-reviewer`): AC-coverage · Case-completeness (defectQuality / automationStability = n/a khi chỉ design). Quy tắc chấm `acCoverage` bên dưới.
+
+### acCoverage (QA) — AC chỉ có case `Chờ Q-nn`
+
+> Hồng chốt 18/12/2026 (run OUTLINE-1712 đợt 2, feature NR-TIM-NHOM-CHUNG, HB-064). Trước đó SCORING không nói gì → cùng một feature ra 94 (loại AC Chờ) hay 82 (đếm nghiêm), chênh hai phía ngưỡng gate 85.
+
+- **Chấm design (shift-left, chưa có build):** AC mà **mọi** case nhóm A đều `Chờ Q-nn` (Q chưa BA trả lời; case **đã viết đủ bước + dữ liệu**, chỉ Expected phần phụ thuộc Q ghi `Chờ`) **KHÔNG tính vào phần thiếu** của `acCoverage` — loại khỏi mẫu số (acCoverage = AC có ≥ 1 case nhóm A không `Chờ` / (tổng AC − AC chỉ có case `Chờ`)). Điều kiện: case thật sự đã viết đủ; AC không có case nào, hoặc case thiếu bước / dữ liệu, vẫn là **thiếu** như thường.
+- **Bắt buộc minh bạch:** review **phải liệt kê** các AC được loại (mã AC + Q chặn + ID case `Chờ`) và ghi **hai số** — headline (đã loại) và **đếm nghiêm** (coi các AC đó là chưa phủ) — để đối chiếu. Dòng trend / ghi chú ghi cả hai khi chúng lệch nhau; nếu hai số nằm hai phía ngưỡng gate, ghi rõ cho người duyệt. `qa-wiki-logger` giữ cột "AC phủ %" của `QA_COVERAGE_MATRIX.md` theo số nghiêm (AC có ≥ 1 case A không `Chờ` / tổng AC), không đẩy số đã loại lên matrix.
+- **Chấm execution / sign-off:** **vẫn đếm nghiêm** — AC phải có ≥ 1 case nhóm A không `Chờ` (Q đã trả lời, Expected đã chốt) mới tính phủ; AC chỉ có case `Chờ` = chưa phủ, chặn exit criteria "AC phủ 100%". Quy tắc loại ở trên **không** áp dụng cho sign-off.
+- Không thay đổi gate ưu tiên (must-fix / ⑤ < 5 / total < 85); chỉ làm rõ cách tính `acCoverage`.
+- *Nguồn:* OUTLINE-1712 đợt 2 — NR-TIM-NHOM-CHUNG (5 AC chỉ có case `Chờ`: AC-03, 12, 34, 40, 11; headline 94, nghiêm 82; Hồng nhận 94 ngày 18/12); `wiki/qa/reviews/REVIEW-NR-TIM-NHOM-CHUNG.md` loop 1 mục 9.6; `wiki/HARNESS_BACKLOG.md` HB-064; tiền lệ NR-THONG-TIN-TK-NHOM-CHUNG (Hồng duyệt 8 AC ngoại lệ bằng văn bản — nay thành quy tắc chung cho design).
 
 ## Tổng điểm
 

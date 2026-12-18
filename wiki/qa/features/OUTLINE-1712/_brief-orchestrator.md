@@ -110,3 +110,10 @@ Không sửa file của feature khác. Không sửa file wiki dùng chung (MATRI
 - Đo thời gian real time (≤ N giây) trên nhiều khu vực: quan sát đồng thời (cửa sổ cạnh nhau / quay màn hình có đồng hồ), không chuyển tab tuần tự.
 - Case có tiền điều kiện state do case khác dựng → case tự dựng + tự khôi phục.
 - Seed/tên nhân vật cần dùng ở Expected phải có tên cụ thể ngay trong TP (không để placeholder).
+
+### Quyết định của Hồng sau đợt 2 (18/12) — ĐÃ CHỐT
+- GA-13, GA-14 (Z06) và GA-14 (Z11): **chưa duyệt, gửi BA** → giữ case Chờ Q-17 / Q-20.
+- Chấm review: AC chỉ có case Chờ Q **không tính vào phần thiếu** acCoverage khi chấm design (Z06 = 94) → ghi thành quy tắc trong SCORING (HB-064).
+- Đổi mã case: **chỉ viết case mới** cho seed mới (Z11 FX33–FX41, Z06 T42–T46), nối cuối từng nhóm; KHÔNG gộp/sắp lại case cũ (Z05 SF-6/SF-9/N-2, Z11 [309]→[307] chỉ ghi trong TP).
+- Commit: re-review rút gọn Z05 + Z06 (+ case mới Z11) → 1 commit cả đợt 2 (giữ 6 staged deletion NR-THONG-TIN, không push) → chạy đợt 3 (Z07, Z04, Z03, Z02, Z01).
+- Còn chưa chốt (mặc định đang áp): AC-17 Z05 ghi "Phủ một phần"; "không phân biệt dấu" Z12 hiểu hai chiều (gửi BA); "huỷ liên kết = Xoá TK" Z06 (gửi BA); QR thật/mock Z12 (thiếu → Blocked môi trường).

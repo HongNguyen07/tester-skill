@@ -188,3 +188,15 @@ nextAction:
   - "ok → parent gọi qa-test-planner (Phase 2); ước ≈ 62 case, chia 2 part (P1 BR-01…05+09, P2 BR-06…08+resize+nhóm B)"
   - "Q-01, Q-02 chặn nhóm (≈ 6–8 case ghi Chờ); 6 Q khác không chặn; 0 chặn toàn cục; 6 GA"
 ```
+
+## Q bổ sung từ Phase 3 (18/12)
+
+> Phát sinh khi viết test case (2 part), gán mã chính thức ở bước gộp. Case liên quan theo ID của **file case chính** `wiki/qa/test-cases/CR-KHONG-GIAN-HIEN-THI.md` (67 case: nhóm A `[KGHT_001]`–`[KGHT_056]`, nhóm B `[KGHT_057]`–`[KGHT_067]`; bảng ID part → ID file chính: `wiki/qa/test-cases/_parts-CR-KHONG-GIAN-HIEN-THI/ID-MAP.md`). Mục này chỉ thêm, không sửa §1–§10. Q-09, Q-10 do planner thêm ở TP §5.2 (Phase 2) — ghi lại ở đây để dãy số Q liên tục; Q mới của Phase 3 bắt đầu từ Q-11. Không có GA mới. **Tổng Q sau Phase 3 = 11**: chặn nhóm Q-01, Q-02; chặn 1 case nhóm B Q-05; còn lại không chặn.
+
+| Q | Mã tạm | Mức | Câu hỏi | Dòng | Case liên quan / xử lý tạm |
+|---|---|---|---|---|---|
+| Q-09 | — (TP §5.2) | Không chặn | Thanh điều hướng trái khi top bar ẩn: kéo lên sát mép trên cửa sổ hay giữ vị trí cũ (chừa dải trống)? Nó thuộc "khung Zalo Chat" hay là thành phần Gopany riêng; AC-03 "thêm chiều cao" tính cho khung nào? | ZKG:87, :97; ảnh Z04 | [KGHT_059] (nhóm B, ĐO & GHI); [KGHT_027] chỉ khẳng định hiển thị đủ, không bị cắt / chồng |
+| Q-10 | — (TP §5.2) | Không chặn | Chọn một hội thoại có đổi URL / tạo mục lịch sử trình duyệt không (AC-07 "hội thoại đang chọn", đích Back/Forward AC-10)? **Gửi BA chung Z01 RPHT Q-11** | ZKG:101, :104 | [KGHT_035] (vế hội thoại đang chọn chỉ ghi quan sát); [KGHT_046], [KGHT_047] dựng lịch sử bằng click điều hướng giữa mục |
+| Q-11 | Q-P1-01 | Không chặn | BR-04 / AC-03 có hai vế: "phần chiều rộng tăng thêm dành cho vùng nội dung hội thoại" và "chiều rộng danh sách hội thoại kế thừa logic hiện tại". Nếu logic hiện tại tính chiều rộng danh sách theo tỉ lệ khung Zalo Chat (hoặc user kéo đổi được — Z01 RPHT), khi right sidebar ẩn danh sách có được rộng thêm không? Có cần so `W_list` trước / sau thay đổi cùng cỡ cửa sổ không (môi trường không có bản trước thay đổi — Q-03)? **Gửi BA cùng Q-03** | ZKG:82, :97 | [KGHT_017], [KGHT_020] — không chặn: hai case chỉ so tương đối trong bản mới (`W_list`, `W_nd` hai lần đo bằng nhau; `X_right` nhỏ hơn `X_rA`) |
+
+**Số case sau Phase 3:** 67 (A 56 · B 11; ước intake ≈ 62, TP ≈ 68). Case `Chờ` = 7: Q-02 ×3 ([KGHT_037], [KGHT_044], [KGHT_045]), Q-01 ×3 ([KGHT_055], [KGHT_056] nhóm A; [KGHT_067] bước 5 zoom 200% nhóm B), Q-05 ×1 ([KGHT_066] nhóm B).

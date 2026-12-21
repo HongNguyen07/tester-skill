@@ -117,3 +117,9 @@ Không sửa file của feature khác. Không sửa file wiki dùng chung (MATRI
 - Đổi mã case: **chỉ viết case mới** cho seed mới (Z11 FX33–FX41, Z06 T42–T46), nối cuối từng nhóm; KHÔNG gộp/sắp lại case cũ (Z05 SF-6/SF-9/N-2, Z11 [309]→[307] chỉ ghi trong TP).
 - Commit: re-review rút gọn Z05 + Z06 (+ case mới Z11) → 1 commit cả đợt 2 (giữ 6 staged deletion NR-THONG-TIN, không push) → chạy đợt 3 (Z07, Z04, Z03, Z02, Z01).
 - Còn chưa chốt (mặc định đang áp): AC-17 Z05 ghi "Phủ một phần"; "không phân biệt dấu" Z12 hiểu hai chiều (gửi BA); "huỷ liên kết = Xoá TK" Z06 (gửi BA); QR thật/mock Z12 (thiếu → Blocked môi trường).
+
+### Quyết định của Hồng sau đợt 3 (21/12) — ĐÃ CHỐT
+- Z03 D2-2: **giữ thu hẹp** — vế "người được nhắc tên nhận thông báo kể cả khi tắt" (G008:228/304, browser push Gopany) không áp phía app Zalo; chỉ ghi Actual ở [DAAN_095][108][109], khác → báo BA.
+- Z04 SF-1: **giữ "sát mép phải cửa sổ" tuyệt đối** theo chữ GA-02 đã duyệt (8 case [KGHT_001][013][014][015][017][020][052][053] + vế [003][051]) — không nới.
+- Các điểm còn lại đợt 3: **giữ mặc định đang áp, gửi BA** (Z01 D1–D6/ĐG; Z02 Q-01/HIS-9/mobile/thứ tự deploy; Z03 Q-10 chặn cục bộ, giữ tách cụm, [140] ở A, GA-09, [090], [181], 2 chỗ mở rộng của writer; Z07 GA-12/13 chưa duyệt, Q-21, SEC-11 phủ một phần, không thêm case Q-26, [195][196] ĐO & GHI, Blocked (Chờ Q-14) + MIG 1 lần/Round). "Giữ mặc định" ≠ BA đã trả lời: nhãn trong case/TP vẫn "mặc định đang áp", Q vẫn mở.
+- Commit: 1 commit cả đợt 3 (giữ 6 staged deletion NR-THONG-TIN, không push).

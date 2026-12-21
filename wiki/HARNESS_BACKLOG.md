@@ -455,22 +455,6 @@ Bắt buộc log proposal khi:
 
 ---
 
-## Done Items (changelog)
-
-> Khi item chuyển `done`, di chuyển xuống đây kèm ngày + commit/PR link.
-
-| HB-ID | Tên | Done date | Bằng cách nào |
-|---|---|---|---|
-| _(chưa có)_ | | | |
-
----
-
-## Quy tắc
-
-1. Không xoá item — chỉ chuyển status `wontfix` + ghi lý do.
-2. Mỗi sprint review, lọc P0/P1 để xử lý.
-3. Khi 1 backlog item được fix → update SKILL.MD / checklist / template / Intake Form tương ứng, **rồi** chuyển item về Done.
-4. Nếu cùng pattern friction xuất hiện ở nhiều backlog item → gom thành 1 ADR (`document/adr/`) thay vì chỉ patch lẻ.
 ### HB-049 — Writer chèn chữ "Chờ Q-nn" làm con trỏ vào Expected của case khẳng định → Grep đếm `Chờ` ra 34 thay vì 26 (MF-2 đợt 3 NR-THONG-TIN-TK-NHOM-CHUNG)
 - **Phát hiện ngày:** 2026-12-08
 - **Phát hiện trong task:** NR-THONG-TIN-TK-NHOM-CHUNG — đợt 3 (P6), `REVIEW-NR-THONG-TIN-TK-NHOM-CHUNG-DOT3.md` §2 / §7 MF-2 (verify trên đĩa bằng script của reviewer)
@@ -644,3 +628,76 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 - **Cập nhật 2026-12-18 (lượt cuối đợt 2):** (a) đã làm một phần — **BLHT** re-review rút gọn loop 1: 94.00 pass, 0 MF / SF mới (`REVIEW-CRNR-BO-LOC-HOI-THOAI.md` mục "Loop 1"; `[BLHT_161]` qua review; N-6 Note `[BLHT_161]` đã vá); **TNCH** loop 1: 94 pass (`REVIEW-NR-TIM-NHOM-CHUNG.md` mục 9: MF-1 `[TNCH_074]`, MF-2 `[TNCH_140]`, `[TNCH_221]` (cũ `[TNCH_217]`) đóng, 5 case mới đạt); **XTFL** loop 2 rút gọn: 94.00 pass (6 case mới + đổi số B, SF-8 ma trận AC-02 / N-13 vá nhỏ). **TKLK** vẫn chưa re-review (số case không đổi 102; vá SF-1…7 + N-1 / 3 / 4 theo `REVIEW-NR-TK-LIEN-KET.md`, chưa có dòng loop 1 — cần Hồng / orchestrator quyết có re-review rút gọn hay không trước khi commit; theo đề xuất (b) thì vá chỉ đổi Trace / Note chỉ cần script kiểm). (b) skill `qa-orchestrator` Phase 8 "re-verify sau vá" **chưa** sửa — vẫn open. **Ghi nhận mới (đổi số nhóm B):** khi thêm case A sau gộp theo quyết định Hồng 18/12 (chỉ viết case mới, không sắp lại), nhóm B cũ phải đổi số — XTFL B cũ +5 (`[XTFL_265]–[XTFL_309]` → `[XTFL_270]–[XTFL_314]`), TNCH B cũ +4 (`[TNCH_181]`–`[TNCH_219]` → `[TNCH_185]`–`[TNCH_223]`) — planner đổi **cả số ID trong dòng lịch sử cũ** của TP / intake (chỉ đổi số, có ghi chú) nên lịch sử và số nhóm B ở review loop 0 / 1 trở thành số cũ; tra bằng ID-MAP (`wiki/qa/test-cases/_parts-<ID>/ID-MAP.md`, mục "Đổi số nhóm B"). Số liệu cuối đợt 2: **802 case** = BLHT 161 (A 118 / B 43) + XTFL 315 (269 / 46) + TKLK 102 (86 / 16) + TNCH 224 (184 / 40), thay cho 791 ở friction (1)–(6) bên trên (giữ nguyên làm lịch sử). (c) intake BLHT "Q bổ sung" còn ghi 160 — chưa đổi, không chặn. (d) wiki-logger vẫn không có Bash (lượt cuối: số case lấy từ bảng Thống kê, đối chiếu số orchestrator đưa). Giữ `open` cho (b), (c), (d).
+
+### HB-068 — Giới hạn 5 giờ của model giết 6 agent giữa chừng ở đợt 3 → resume bằng `SendMessage` tới agent cũ giữ được ngữ cảnh, không mất việc (lần 5, lặp HB-062 / HB-055 / HB-047 / HB-028) — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3 (Z07, Z04, Z03, Z02, Z01) — Phase 3 / sửa review; theo báo của orchestrator, chi tiết tiến độ ở `wiki/qa/features/OUTLINE-1712/_notes-dot3-gop.md`
+- **Loại:** process-debt
+- **Friction:** Dù đợt 3 đã xếp hàng writer để giới hạn song song (HB-062 (a): Z04 → Z01 P1–3 → các feature sau), giới hạn 5 giờ vẫn ngắt **6 agent** giữa chừng. Khác các lần trước: lần này **resume bằng `SendMessage` tới đúng agent cũ** → agent còn nguyên ngữ cảnh (brief, TP, ID đã dùng, seed đã tính), chạy tiếp được và **không mất việc**, không phải dựng lại agent mới đọc lại từ đầu như HB-028 / HB-047.
+- **Đề xuất:** (a) skill `qa-orchestrator` ghi quy trình chuẩn: agent chết do giới hạn → **ưu tiên `SendMessage` tới agent cũ**, chỉ spawn agent mới khi `SendMessage` không còn tác dụng; (b) tin nhắn resume mẫu vẫn kèm "đọc lại file trên đĩa (ID cuối, số dòng, dòng Lịch sử cuối) trước khi làm tiếp" (HB-055 (d)); (c) notes điều phối (trong repo) ghi danh sách agent + giờ bắt đầu để biết agent nào cần resume; (d) giữ giới hạn song song nhưng coi đây là giảm nhẹ, không phải ngăn chặn.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-069 — Planner viết lại cả TP bằng `Write` (Z01 CR-RESPONSIVE-HOI-THOAI) → khó review; quy định planner đồng bộ bằng `Edit` từng đoạn và reviewer rà kỹ TP sau đồng bộ — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3, Z01 RPHT — `_notes-dot3-gop.md` ("PLANNER Z01 xong: TP viết lại cả file (Write) … Chưa chạy script kiểm → re-review rà kỹ") và loop 1 `REVIEW-CR-RESPONSIVE-HOI-THOAI.md` (TP 131 ID 0 hỏng)
+- **Loại:** process-debt
+- **Friction:** Khi đồng bộ TP sau gộp (ID thật, Q mới, seed bổ sung), planner Z01 **ghi lại cả file TP bằng `Write`** thay vì sửa từng đoạn. Hệ quả: không có diff đọc được, reviewer không biết đoạn nào đã đổi / đoạn nào bị mất, và chưa chạy script kiểm trước khi nộp. Reviewer phải rà lại toàn TP (kết quả: không hỏng — 131 ID, nghĩa đúng, nguồn 168 dòng; còn 4 nit số ký tự seed / R0 / hàng 90% / ma trận) nhưng tốn công. Ở Z03 / Z07 / Z02 / Z04 planner dùng `Edit` từng đoạn nên không phát sinh. Cùng họ HB-019 / HB-040 / HB-043 (ghi lại cả file khi chỉ cần sửa một đoạn).
+- **Đề xuất:** (a) brief planner (phase đồng bộ TP): "**đồng bộ bằng `Edit` từng đoạn**, không `Write` lại cả file; nếu bắt buộc viết lại thì liệt kê các mục đã đổi trong Lịch sử TP"; (b) brief reviewer: sau planner đồng bộ, **rà tất cả ID trong TP có tồn tại trong file case** (script) và đối chiếu số liệu §5.2 / §7; (c) orchestrator chạy script kiểm ID TP ↔ case ngay sau planner (HB-053 (b): script trong repo).
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-070 — Nhãn "ĐÃ CHỐT" bị gán cho mặc định của orchestrator / planner (Z03 D2-2; Z07 `Blocked (Chờ Q-14)` + MIG 1 lần / Round) → reviewer bắt được; chỉ mục có trong brief §7 / §8 mới được ghi ĐÃ CHỐT (lặp HB-065) — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3 — Z03 loop 1 SF-7 (TP §5.3 / §3.6 xếp D2-2 bản đã thu hẹp 18/12 vào "ĐÃ CHỐT (Hồng)") và Z07 loop 1 SF-4 (TP:504 §9.1 + case Quy ước 15 :672 gọi `Blocked (Chờ Q-14)` và "MIG 1 lần / Round" là ĐÃ CHỐT; TP:18 con trỏ "mục 9 điểm 1" mâu thuẫn); theo `_notes-dot3-gop.md`
+- **Loại:** rule-clarification
+- **Friction:** HB-065 (đợt 2) đã đưa quy ước hai nhãn vào brief nhưng planner đợt 3 vẫn ghi **ĐÃ CHỐT** cho điều chỉnh do chính orchestrator / planner đặt (Z03: D2-2 "push G008 không áp app Zalo" — mà Hồng từng khớp "nhận thông báo kể cả khi tắt" ở debate; Z07: hai quy ước thực thi). Brief §7 / §8 không có các mục này. Reviewer đợt 3 bắt cả hai (loop 1) và đã hạ nhãn thành "mặc định đang áp" / "CẦN Hồng quyết (chưa chốt)"; không mất điểm nhưng nếu không bắt thì wiki-logger / memory có thể ghi như quyết định của Hồng.
+- **Đề xuất:** (a) quy tắc cứng ở brief planner / writer: **chỉ mục có trong brief §7 / §8 (có ngày + nguồn) mới được ghi "ĐÃ CHỐT"**; còn lại dùng "mặc định đang áp (chưa chốt)" hoặc "CẦN Hồng quyết (chưa chốt)"; (b) reviewer luôn đối chiếu mọi nhãn ĐÃ CHỐT trong TP / case với brief (đã làm tốt ở đợt 3 — đưa vào checklist reviewer); (c) HB-065 (b)–(d) vẫn open — làm cùng lúc.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-071 — Writer sửa theo review tự mở rộng phạm vi (Z03 N-9 thêm vế cho 5 case, SF-3 mở rộng `[DAAN_064]`) — có lợi nhưng phải báo rõ để Hồng xác nhận — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3, Z03 CR-DAN-ANH-SOAN-TIN — `_notes-dot3-gop.md` ("SỬA Z03 xong … CẦN Hồng xác nhận phần mở rộng ([064]; N-9 5 case thêm)") và loop 1 `REVIEW-CR-DAN-ANH-SOAN-TIN.md` ("mở rộng đúng chữ ZDA:79/84/90/96/98")
+- **Loại:** process-debt
+- **Friction:** Khi sửa theo review loop 0, writer Z03 không chỉ sửa đúng mục reviewer nêu mà **mở rộng thêm**: SF-3 thêm bước Esc fallback ở `[DAAN_061]`, `[069]`, `[072]`, `[076]`, `[080]` và mở rộng `[DAAN_064]`; N-9 (chỉ nêu `[DAAN_095]`, `[108]`) được áp thêm cho `[DAAN_109]`, `[117]`, `[119]`, `[120]`, `[136]` (5 case ngoài danh sách review: bỏ khẳng định thông báo phía app Zalo). Reviewer loop 1 xác nhận đúng chữ nguồn và không mất vế AC, nhưng nếu không báo thì phạm vi review loop 0 không còn khớp file cuối và Hồng không biết case nào đã đổi ngoài danh sách. Mặt trái: phần mở rộng tự nó phát sinh lỗi mới ở loop 1 (SF-6: `[064]` b6 "mở lại H-K" sai, case ở H-G; SF-5: Note còn chép D2-2 cũ) — nên cần reviewer kiểm riêng.
+- **Đề xuất:** (a) brief writer (sửa review): **được phép mở rộng nếu lý do rõ, nhưng phải liệt kê "phần mở rộng ngoài danh sách review"** (ID + lý do + trích nguồn) trong báo cáo và dòng Lịch sử file case; (b) orchestrator chuyển danh sách này sang "CẦN Hồng xác nhận" trong notes (đã làm cho Z03); (c) reviewer loop 1 kiểm riêng phần mở rộng (đã làm — giữ trong checklist re-review).
+- **Ưu tiên:** P3
+- **Status:** open
+
+### HB-072 — Báo cáo gộp ghi nhầm ID (Z07: security ngoài bảng SEC là `[PHNH_057]`, không phải `[PHNH_056]`) → orchestrator luôn đối chiếu ID-MAP trước khi chuyển cho planner — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3, Z07 CRNR-PHO-NHOM — `_notes-dot3-gop.md` ("PLANNER Z07 xong: security ngoài bảng = [057][081] (ID-MAP đúng; báo cáo gộp ghi nhầm [056])")
+- **Loại:** process-debt
+- **Friction:** Báo cáo của bước gộp Z07 ghi case security ngoài bảng SEC (cũ P3 `[205]`, `[229]`) là `[056]`, `[081]`, trong khi ID-MAP cho `[PHNH_057]`, `[PHNH_081]`. Planner đối chiếu với ID-MAP nên TP đúng, nhưng nếu planner tin báo cáo thì TP / intake trỏ sai ID — cùng họ HB-044 (ID-MAP sau gộp làm intake lệch ID, SF-2) và HB-041. Không để lọt vào file cuối lần này.
+- **Đề xuất:** (a) orchestrator **luôn đối chiếu ID-MAP** (hoặc chạy script tra ID cũ → ID mới) trước khi chuyển báo cáo gộp cho planner; ID trong báo cáo gộp chỉ dùng để tham khảo, ID-MAP là nguồn đúng; (b) báo cáo gộp ghi cả ID cũ (part-local) lẫn ID mới theo cột của ID-MAP; (c) reviewer kiểm danh sách ID ngoài bảng hard gate với ID-MAP (đã làm ở Z07 loop 0 / 1: SEC 43 / E2E 29 khớp).
+- **Ưu tiên:** P3
+- **Status:** open
+
+### HB-073 — Số case thực thấp hơn TP ước 20–37% (Z03 201 / ~261, Z07 229 / ~360) — không phải do gộp mà do writer viết gọn; reviewer chỉ cần kiểm không sót vế, TP nên ước sát hơn — run OUTLINE-1712 đợt 3
+- **Phát hiện ngày:** 2026-12-18
+- **Phát hiện trong task:** OUTLINE-1712 đợt 3 — `_notes-dot3-gop.md` (Z03 "201 vs ~261 không phải gộp — writer viết ít hơn ước, không sót vế TP §7"; Z07 229 vs ~360; Z01 213 vs ~290; Z02 167 vs ~160; Z04 67 vs ~68) và REVIEW Z03 / Z07 loop 0
+- **Loại:** template-gap
+- **Friction:** Số case TP ước theo part (đếm tay trong TP) cao hơn số thực: **Z03 201 so với ~261 (−23%)**, **Z07 229 so với ~360 (−36%)**, Z01 213 so với ~290 (−27%, một phần do writer gộp mốc biên vào case nhiều bước, ghi ở báo cáo part); Z02 / Z04 sát (+4% / −1%). Reviewer Z03 / Z07 xác nhận chênh lệch là do writer viết gọn (không độn, không bỏ cụm), **không sót vế BR / AC**, nên không trừ điểm. Nhưng ước quá cao làm sai kỳ vọng (Hồng thấy "thiếu" khi so TP), làm intake / TP ghi số lệch, và gây lo ngại caseCompleteness không đáng có.
+- **Đề xuất:** (a) planner ước theo **tỉ lệ thực tế đã thấy** (ở các đợt 1–3: số case thực ≈ 0,65–1,0 × ước đếm tay; vế biên gộp vào case nhiều bước) hoặc ghi **khoảng** (min–max) thay vì một số; (b) TP ghi rõ "ước tính, không phải trần / sàn"; (c) reviewer không so số case với ước mà **so độ phủ vế BR / AC / biên** (đã làm đúng); (d) khi viết lại header TP sau gộp, thay số ước bằng số thực (đã làm ở §7).
+- **Ưu tiên:** P3
+- **Status:** open
+
+---
+
+## Done Items (changelog)
+
+> Khi item chuyển `done`, di chuyển xuống đây kèm ngày + commit/PR link.
+
+| HB-ID | Tên | Done date | Bằng cách nào |
+|---|---|---|---|
+| _(chưa có)_ | | | |
+
+---
+
+## Quy tắc
+
+1. Không xoá item — chỉ chuyển status `wontfix` + ghi lý do.
+2. Mỗi sprint review, lọc P0/P1 để xử lý.
+3. Khi 1 backlog item được fix → update SKILL.MD / checklist / template / Intake Form tương ứng, **rồi** chuyển item về Done.
+4. Nếu cùng pattern friction xuất hiện ở nhiều backlog item → gom thành 1 ADR (`document/adr/`) thay vì chỉ patch lẻ.

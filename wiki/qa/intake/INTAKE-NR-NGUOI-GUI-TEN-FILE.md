@@ -209,3 +209,17 @@ nextAction:
 | Ngày | Ai | Thay đổi |
 |---|---|---|
 | 2026-12-17 | AI (qa-intake-classifier) | Tạo intake từ bản Outline 17/12: 29 mã BR (11 mã gán), 26 AC, lane normal, 13 Q (3 chặn, chưa Q nào được trả lời), 7 GA, ước 115-135 case / 3 part |
+
+## Q bổ sung từ Phase 3 (18/12)
+
+> Phát sinh khi viết test case (4 part, run OUTLINE-1712 đợt 3), gán mã chính thức ở bước gộp — nối tiếp Q-16 (Q-14…Q-16 do planner đặt ở `TP-NR-NGUOI-GUI-TEN-FILE` §8.1, chưa ghi vào intake). Case liên quan theo ID của **file case chính** `wiki/qa/test-cases/NR-NGUOI-GUI-TEN-FILE.md` (167 case sau review loop 0: nhóm A `[NGTF_001]`–`[NGTF_131]`, nhóm B `[NGTF_132]`–`[NGTF_167]`; bảng ID part → ID file chính và mã tạm: `wiki/qa/test-cases/_parts-NR-NGUOI-GUI-TEN-FILE/ID-MAP.md`). Mục này chỉ thêm, không sửa §1–§10. Không có GA mới. **Tổng Q sau Phase 3 = 21** (Q-01…Q-13 intake, Q-14…Q-16 TP, Q-17…Q-21 dưới đây); chặn cục bộ vẫn chỉ Q-01, Q-02 (một vế), Q-03 — 5 Q mới đều **không chặn**.
+
+| Q | Mã tạm | Mức | Câu hỏi | Nguồn (dòng) | Case liên quan / xử lý tạm |
+|---|---|---|---|---|---|
+| Q-17 | Q-P1-01 | Không chặn | Tên gợi nhớ đặt / đổi trên **app Zalo** về Gopany lúc nào: chỉ khi Admin bấm "Đồng bộ ngay" hay có đồng bộ nền định kỳ? BR-06 chỉ ghi "kế thừa cơ chế và thời điểm đồng bộ hiện tại"; Q-12 chỉ hỏi tin / trạng thái thu hồi, không hỏi tên liên hệ | ZNG:64; G006:45 (đồng bộ thủ công "Đồng bộ ngay"); G006:345 (OOS04 chưa có webhook realtime) | `[NGTF_021]` (XS-6) — bước trước "Đồng bộ ngay" chỉ ghi Actual, khẳng định tiền tố đổi sau "Đồng bộ ngay"; không có case Chờ |
+| Q-18 | Q-P2-01 | Không chặn | Tên file có khoảng trắng đầu / cuối, nhiều khoảng trắng liền nhau, chỉ có phần mở rộng (`.pdf`) hoặc không có phần mở rộng: dòng hiển thị nguyên văn dữ liệu hay chuẩn hóa? Tên chỉ có đuôi tính là "có tên" (icon + `.pdf`) hay `[Tệp]`? (mở rộng Q-07) | ZNG:67, :68, :85 | `[NGTF_146]`, `[NGTF_147]` (nhóm B, ĐO & GHI); không có case Chờ |
+| Q-19 | Q-P2-02 | Không chặn | Theo logic hiện tại, nhân sự có được thu hồi tin do **nhân sự khác** gửi qua Gopany không ("tin nhắn do mình gửi từ web Gopany" — "mình" là nhân sự hay tài khoản Zalo)? Ảnh hưởng cách dựng case BR-12 "người thu hồi khác người gửi" | ZNG:70; G003:183 | `[NGTF_049]` — cách dựng; không được thì người thu hồi là U-ADM; Expected không đổi; không có case Chờ. Gửi Dev / BA |
+| Q-20 | Q-P3-01 | Không chặn | Thành viên rời nhóm **trong im lặng**: phía tài khoản liên kết là **trưởng nhóm** có nhận thông báo không, dòng tin nhắn của nhóm có chuyển sang thông báo không? TP §4 (AC-22) ghi "rời im lặng → dòng không đổi" nhưng G008:185 nói khi rời im lặng "chỉ trưởng / phó nhóm biết" | ZNG:72, :115; G008:185, :192 | `[NGTF_148]` (nhóm B, ĐO & GHI); không có case Chờ. Gửi BA cùng Q-11 |
+| Q-21 | Q-P4-01 | Không chặn | Quy tắc dòng tin nhắn mới có áp cho nơi hiển thị dòng tin nhắn ngoài danh sách chính không: dòng dưới tên hội thoại trong **kết quả tìm kiếm**, hội thoại của **tài khoản Ngắt kết nối**? Tài liệu chỉ nói "danh sách hội thoại" | ZNG:17, :81 | `[NGTF_152]`, `[NGTF_153]` (nhóm B, ĐO & GHI); không có case Chờ |
+
+**Case `Chờ` sau Phase 3 (file chính):** 18, đều nhóm A — Q-01 ×14 (`[NGTF_007]`, `[NGTF_008]`, `[NGTF_009]`, `[NGTF_024]`, `[NGTF_029]`, `[NGTF_037]`, `[NGTF_043]`, `[NGTF_050]`, `[NGTF_052]`, `[NGTF_065]`, `[NGTF_087]`, `[NGTF_093]`, `[NGTF_094]`, `[NGTF_121]`), Q-02 ×2 (`[NGTF_109]`, `[NGTF_110]`), Q-03 ×2 (`[NGTF_022]`, `[NGTF_023]`). Ước intake §9 ≈ 15–20 — khớp.

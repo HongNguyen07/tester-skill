@@ -1,11 +1,13 @@
 ---
-name: OUTLINE-1712 nguồn Outline + trạng thái design (16 tài liệu, 3 đợt; đợt 1 + đợt 2 xong)
-description: Run /qa-orchestrator 17/12/2026 cho 16 tài liệu Outline (docs.gopany.tech, trang "[HRM]_Công việc" + "Zalo Chat") chưa có case, tải vào tailieu/outline-2026-12-17/; brief wiki/qa/features/OUTLINE-1712/_brief-orchestrator.md; chia 3 đợt (đợt 1 H1 H2 H3 Z08 Z09 Z10 Z13 design xong 17/12 — 558 case; đợt 2 Z05 Z11 Z12 Z06 design xong 18/12 — 802 case sau quyết định Hồng 18/12, review 94 pass cả 4; đợt 3 Z07 Z04 Z03 Z02 Z01 chưa chạy, tiếp theo); không FEAT, chưa execute; đợt 1 đã commit ed5e8df, đợt 2 sẵn sàng commit (chưa commit)
+name: OUTLINE-1712 nguồn Outline + trạng thái design (16 tài liệu, 3 đợt; cả 3 đợt design xong)
+description: Run /qa-orchestrator 17/12/2026 cho 16 tài liệu Outline (docs.gopany.tech, trang "[HRM]_Công việc" + "Zalo Chat") chưa có case, tải vào tailieu/outline-2026-12-17/; brief wiki/qa/features/OUTLINE-1712/_brief-orchestrator.md; chia 3 đợt (đợt 1 H1 H2 H3 Z08 Z09 Z10 Z13 design xong 17/12 — 558 case, commit ed5e8df; đợt 2 Z05 Z11 Z12 Z06 xong 18/12 — 802 case, review 94 pass, commit 916986a; đợt 3 Z07 Z04 Z03 Z02 Z01 xong 18/12 — 877 case, review 94.00 pass cả 5, chưa commit); không FEAT, chưa execute; tổng 16 tài liệu = 2.237 case
 type: project
 discipline: QA
 created: 2026-12-17
 lastVerified: 2026-12-18
 ---
+
+> Cập nhật 18/12 (đợt 3): cả 16 tài liệu design xong; đợt 3 mô tả ở mục "Đợt 3" bên dưới (chưa commit).
 
 16 tài liệu Outline (Gopany web: HRM module Dự án / Nhân sự + CRM Zalo Chat) chưa có test case, chạy `/qa-orchestrator` 17/12/2026. **Không FEAT spine, không `.project-config.yml`** (config inline ở brief); automation chưa cấu hình → chỉ design (shift-left), không execute, không sign-off.
 
@@ -27,7 +29,7 @@ lastVerified: 2026-12-18
 
 Điểm review đợt 1 chấm trên bản **trước vá**; số case trong review lệch file case cuối ở CBDD (88 → 91), TKNS (127 → 130), TGLK (68 → 69), MTVD (A 43 / B 8 → A 42 / B 9), DLGT (A 36 / B 9 → A 39 / B 6) — không re-review sau vá (HB-060, HB-061).
 
-**Đợt 2 (xong 18/12): 802 case (A 657 / B 145), 4 feature, review cuối 94 `pass` cả 4 (Z11 qua loop-back → loop 1 → loop 2), sẵn sàng commit (chưa commit).** *Số 791 / 160 / 309 / 219 trong bản trước là số lúc gộp — bảng dưới là số cuối sau quyết định Hồng 18/12.* File case `wiki/qa/test-cases/<ID>.md`, TP `wiki/qa/test-plans/TP-<ID>.md`, review `wiki/qa/reviews/REVIEW-<ID>.md`, intake `wiki/qa/intake/INTAKE-<ID>.md`; ghi chú gộp `wiki/qa/features/OUTLINE-1712/_notes-dot2-gop.md` (nằm trong repo, thay cho notes scratchpad đã mất — HB-063); part gốc + ID-MAP ở `wiki/qa/test-cases/_parts-<ID>/`.
+**Đợt 2 (xong 18/12): 802 case (A 657 / B 145), 4 feature, review cuối 94 `pass` cả 4 (Z11 qua loop-back → loop 1 → loop 2), đã commit 916986a (chưa push).** *Số 791 / 160 / 309 / 219 trong bản trước là số lúc gộp — bảng dưới là số cuối sau quyết định Hồng 18/12.* File case `wiki/qa/test-cases/<ID>.md`, TP `wiki/qa/test-plans/TP-<ID>.md`, review `wiki/qa/reviews/REVIEW-<ID>.md`, intake `wiki/qa/intake/INTAKE-<ID>.md`; ghi chú gộp `wiki/qa/features/OUTLINE-1712/_notes-dot2-gop.md` (nằm trong repo, thay cho notes scratchpad đã mất — HB-063); part gốc + ID-MAP ở `wiki/qa/test-cases/_parts-<ID>/`.
 
 | Feature (mã, Z) | Case (A / B) | Chờ | Review | Q | Ghi chú |
 |---|---|---|---|---|---|
@@ -48,6 +50,24 @@ lastVerified: 2026-12-18
 - TNCH: "huỷ liên kết = Xoá TK" (Q-36) → gửi BA; Q-22(a); 7 case bỏ trùng; `[TNCH_093]` cần seeder; `[TNCH_129]` có thể sang B.
 - XTFL: gửi Q-37 sớm; Q-03 chặn 67 case → sign-off có điều kiện?; Q-19 47 case; xác nhận 4 case bỏ trùng; baseline "giữ hành vi hiện tại".
 
-**Bước tiếp:** (1) **đợt 2 sẵn sàng commit** — vá nhỏ XTFL SF-8 + N-13; quyết TKLK có re-review rút gọn (chưa có loop 1); 1 commit cả đợt 2, chỉ stage file của 4 feature + dòng OUTLINE-1712 trong MATRIX / SCORING / HARNESS_BACKLOG / memory (các file wiki dùng chung đang có thay đổi chưa commit của feature khác; quality-trend reviewer đã append đủ dòng loop 0 / 1 / 2, không thêm), không push; (2) **đợt 3 tiếp theo: Z07, Z04, Z03, Z02, Z01** (Z07 `security-test` + `cross-service-e2e`, Z03 / Z02 `cross-service-e2e`; Z02 nâng high-risk); (3) gửi BA các Q chặn của hai đợt (đợt 2: XTFL Q-03 / Q-19 / Q-37, TNCH Q-17 / Q-22 / Q-36, BLHT Q-03 / Q-04 / Q-19, TKLK Q-01 / Q-07 / Q-18); (4) xác nhận MF-1 / MF-2 của DDST (đợt 1); (5) sign-off cần build + seed + chạy thật + evidence; Z05 / Z06 / Z11 cần hard gate `security-test` Pass, Z11 cần cả `cross-service-e2e` (phụ thuộc Q-03).
+**Đợt 3 (xong 18/12): 877 case (A 701 / B 176), 5 feature, Chờ 70, review cuối 94.00 `pass` cả 5 (mỗi feature loop 0 → loop 1 re-review rút gọn), chưa commit.** Chi tiết từng bước (part, Q mới, lệch TP, điểm chờ Hồng, ảnh hưởng chéo): `wiki/qa/features/OUTLINE-1712/_notes-dot3-gop.md`; số liệu cuối ở file case / REVIEW / chú thích ³¹–³⁵ của MATRIX; quality-trend đã đủ 10 dòng (loop 0 + loop 1 × 5, reviewer append).
 
-**Friction đã log ở HARNESS_BACKLOG:** đợt 1 — HB-058 (scratchpad dùng chung, lặp HB-038), HB-059 (writer / wiki-logger không có Bash, lặp HB-046 / HB-053), HB-060 (không re-review sau vá), HB-061 (trend append-only lệch sau vá); đợt 2 — HB-062 (giới hạn 5 giờ ngắt 12 writer song song, lần 4), HB-063 (scratchpad bị dọn → notes + script mất; notes phải ở repo), HB-064 (chưa có quy tắc acCoverage khi AC chỉ có case Chờ Q), HB-065 (nhãn "Hồng quyết" trần bị đọc thành đã chốt), HB-066 (seed TP vênh bảng kỳ vọng khi tên TK nguồn trùng từ khoá), HB-067 (đính chính số liệu sau vá + HB-060 lặp lần 2). Cập nhật 18/12 lượt cuối: HB-064 đã chốt + ghi SCORING (còn đồng bộ `qa-reviewer`), HB-065 brief đã áp nhãn ĐÃ CHỐT / CẦN Hồng quyết, HB-067 BLHT + TNCH + XTFL đã re-review rút gọn (đổi số nhóm B khi thêm case A → planner đổi cả dòng lịch sử cũ).
+| Feature (mã, Z) | Case (A / B) | Chờ | Review | Q | Hard gate |
+|---|---|---|---|---|---|
+| CR-KHONG-GIAN-HIEN-THI (KGHT, Z04) | 67 (56 / 11) | 7 (A 5 / B 2) | 91.33 → 94.00 | Q-01…Q-11 | normal, không có |
+| NR-NGUOI-GUI-TEN-FILE (NGTF, Z02) | 167 (131 / 36) | 18 (đều A) | 91.33 → 94.00 (nghiêm 88.00; AC-03, 04 chỉ Chờ Q-01) | Q-01…Q-21 | high-risk (Hồng nâng), `cross-service-e2e` XS-1…8 (XS-1 toàn Chờ Q-01) |
+| CR-RESPONSIVE-HOI-THOAI (RPHT, Z01) | 213 (183 / 30) | 18 (A 17 / B 1) | 91.33 → 94.00 (nghiêm 88.00; AC-11 chỉ Chờ Q-02) | Q-01…Q-24 | normal, không có |
+| CR-DAN-ANH-SOAN-TIN (DAAN, Z03) | 201 (147 / 54) | 11 (đều A) | 94.00 → 94.00 | Q-01…Q-31 | high-risk, `cross-service-e2e` E2E-1…8 |
+| CRNR-PHO-NHOM (PHNH, Z07) | 229 (184 / 45) | 16 (A 9 / B 7) | 94.00 → 94.00 | Q-01…Q-37 | high-risk, `security-test` SEC-1…15 (43 case) + `cross-service-e2e` E2E-1…10 (29 case) |
+
+**Đợt 3 — điểm CẦN Hồng quyết (chưa chốt; mặc định đang áp) / gửi BA** (brief chưa có mục "Quyết định sau đợt 3"; chỉ GA đã duyệt 17/12 là ĐÃ CHỐT):
+- KGHT: SF-1 8 case "sát mép phải viewport" tuyệt đối vs GA-02 (đã duyệt, đúng chữ) — nới hay giữ; `[KGHT_035]` quan sát hay Chờ Q-10; "desktop" gồm `< 880` không (Q-01).
+- NGTF: gửi **Q-01 ưu tiên** (chặn XS-1 + AC-03 / 04); env mobile (G003:385 "Web only"); thêm HIS-9 dựng trước deploy; baseline XTFL trước / sau + thứ tự triển khai NGTF / XTFL / DLGT; GA-03 khẳng định (intake từng ghi ĐO & GHI).
+- RPHT: D1…D6 (Q-02 giữ Chờ; zoom 125 / 150 % khẳng định; ẩn danh mới mỗi case ≈ 640 lượt dựng; menu lọc Z05 `< 880` không ai kiểm → báo BA; lăn danh sách khi popup / drawer mở).
+- DAAN: GA-09 (đề xuất, chưa duyệt); D2-2 thu hẹp (bỏ vế người nhận app Zalo nhận thông báo nhắc tên); phần writer tự mở rộng (`[DAAN_064]`, N-9 5 case); `[DAAN_090]`, `[DAAN_181]`, SF-2 giữ tách, `[DAAN_140]` giữ A.
+- PHNH: GA-12 / GA-13 (đề xuất) chưa duyệt, 0 chỗ làm căn cứ; SF-1 không thêm case vế "tạo ghi chú" (Q-26); `[PHNH_195]`, `[196]` giữ B; `Blocked (Chờ Q-14)` + MIG 1 lần / Round là mặc định (không phải ĐÃ CHỐT).
+- Ảnh hưởng chéo cần báo (không sửa case cũ): Z07 → NR-TIM-NHOM-CHUNG tab "Nhóm của tôi" tính cả phó, NR-THONG-TIN ~30 chỗ "trưởng nhóm", G026 / G025 / G033 / G008; Z03 → CR-CUM-ANH CUMA_66–68; Z04 → TNCH_071 / 196, BLHT, G036; Z01 → G036_141…145 / 159; Z02 → [XTFL_048].
+
+**Bước tiếp:** (1) **đợt 3 chưa commit** — 1 commit cả đợt 3, chỉ stage file của 5 feature + dòng OUTLINE-1712 trong MATRIX / HARNESS_BACKLOG / memory (các file wiki dùng chung còn thay đổi chưa commit của feature khác — NR-THONG-TIN, NR-DA-XEM-TIN-GUI, intake CR-*), không push; đợt 1 ed5e8df + đợt 2 916986a cũng chưa push; (2) gửi BA các Q chặn (đợt 3: NGTF Q-01, RPHT Q-02 / Q-04 / Q-05, KGHT Q-01 / Q-02, DAAN Q-01…Q-05, PHNH Q-05 / 06 / 08 / 09 / 11 / 20 / 26; đợt 2: XTFL Q-03 / Q-19 / Q-37, TNCH Q-17 / Q-22 / Q-36, BLHT Q-03 / Q-04 / Q-19, TKLK Q-01 / Q-07 / Q-18); (3) xác nhận MF-1 / MF-2 của DDST (đợt 1) và TKLK có re-review rút gọn không; vá nhỏ XTFL SF-8 + N-13 nếu chưa xong; (4) sign-off cần build + seed + chạy thật + evidence; hard gate: H1, Z05, Z06 `security-test`; Z10, Z03, Z02 `cross-service-e2e`; Z11, Z07 cả hai (Z11 phụ thuộc Q-03).
+
+**Friction đã log ở HARNESS_BACKLOG:** đợt 1 — HB-058 (scratchpad dùng chung, lặp HB-038), HB-059 (writer / wiki-logger không có Bash, lặp HB-046 / HB-053), HB-060 (không re-review sau vá), HB-061 (trend append-only lệch sau vá); đợt 2 — HB-062 (giới hạn 5 giờ ngắt 12 writer song song, lần 4), HB-063 (scratchpad bị dọn → notes + script mất; notes phải ở repo), HB-064 (chưa có quy tắc acCoverage khi AC chỉ có case Chờ Q), HB-065 (nhãn "Hồng quyết" trần bị đọc thành đã chốt), HB-066 (seed TP vênh bảng kỳ vọng khi tên TK nguồn trùng từ khoá), HB-067 (đính chính số liệu sau vá + HB-060 lặp lần 2). Cập nhật 18/12 lượt cuối: HB-064 đã chốt + ghi SCORING (còn đồng bộ `qa-reviewer`), HB-065 brief đã áp nhãn ĐÃ CHỐT / CẦN Hồng quyết, HB-067 BLHT + TNCH + XTFL đã re-review rút gọn (đổi số nhóm B khi thêm case A → planner đổi cả dòng lịch sử cũ). Đợt 3 — HB-068 (giới hạn 5 giờ ngắt 6 agent; resume bằng `SendMessage` tới agent cũ giữ ngữ cảnh), HB-069 (planner `Write` lại cả TP → dùng `Edit` từng đoạn), HB-070 (nhãn ĐÃ CHỐT gán cho mặc định, lặp HB-065), HB-071 (writer sửa review tự mở rộng phạm vi → báo rõ), HB-072 (báo cáo gộp ghi nhầm ID → đối chiếu ID-MAP), HB-073 (số case thực thấp hơn TP ước 20–37%).

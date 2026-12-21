@@ -683,6 +683,51 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P3
 - **Status:** open
 
+### HB-074 — Quét Outline theo `updatedAt` cho kết quả giả (tiêu đề đổi [CR-NR] → [NR], nội dung giữ nguyên) → phải quét bằng diff nội dung, không theo ngày cập nhật — run OUTLINE-2112
+- **Phát hiện ngày:** 2026-12-21
+- **Phát hiện trong task:** OUTLINE-2112 Phase 1 — brief `wiki/qa/features/OUTLINE-2112/_brief-orchestrator.md` §1 ("Các trang khác đổi `updatedAt` 18/12 07:21 chỉ do đổi tiêu đề … nội dung giữ nguyên → không làm gì"); Z11 chỉ khác 3 chỗ (BR-32, AC-49, Change Log) sau diff
+- **Loại:** process-debt
+- **Friction:** Khi Hồng quét lại 2 trang cha Outline, nhiều tài liệu có `updatedAt` mới nhưng **chỉ đổi tiêu đề** (không đổi nội dung). Nếu lấy `updatedAt` làm tín hiệu "tài liệu đã sửa" thì phải mở lại / viết lại case cho các feature không đổi. Run này chỉ phát hiện đúng delta nhờ diff nội dung (Z11: 3 chỗ).
+- **Đề xuất:** (a) quy trình quét Outline của `qa-orchestrator`: tải bản mới vào thư mục theo ngày rồi **diff nội dung từ dòng 3 trở đi** (bỏ dòng 1 comment nguồn + updatedAt) so với bản đã thiết kế; chỉ lập delta khi nội dung khác; (b) tên tài liệu đổi tiền tố không tính là sửa nội dung — ghi nhận để đổi tên file case / tiền tố trích nếu cần; (c) lưu hash nội dung từng tài liệu ở brief để lần quét sau so nhanh.
+- **Ưu tiên:** P3
+- **Status:** open
+
+### HB-075 — Planner không có shell → script kiểm seed / tập khớp chưa chạy khi nộp TP; orchestrator hoặc writer phải chạy (N2: `bulk 05` khớp 10 dòng, không rỗng) (lặp HB-053 / HB-059 / HB-066) — run OUTLINE-2112
+- **Phát hiện ngày:** 2026-12-21
+- **Phát hiện trong task:** OUTLINE-2112 Phase 2–3, N2 NR-TIM-TK-BO-LOC — `_notes.md` ("Script kiểm tập khớp scratchpad plan_TKBL/check.py — orchestrator chạy được; writer P1 so với §3.6"; "Lỗi TP §3.3: `bulk 05` khớp 10 dòng (không rỗng) → đã báo writer P2") và `test-cases/NR-TIM-TK-BO-LOC.md` mục "Lệch TP / INTAKE cần planner sửa" mục 1, 4
+- **Loại:** process-debt
+- **Friction:** Planner N2 viết bảng từ khoá §3.6 (~45) và seed WS-TB nhưng **không có shell** nên script `check.py` chưa chạy trước khi nộp TP; lỗi (`bulk 05` → ∅ thực tế khớp 10 dòng "Demo Bulk 050…059") chỉ lộ khi writer P2 chạy script. `check.py` còn thiếu 2 chế độ (tên giữ nguyên dấu câu; bỏ ký tự đặc biệt rồi mới gộp khoảng trắng). Script nằm ở scratchpad nên dễ mất (HB-063).
+- **Đề xuất:** (a) brief planner: "không có shell → ghi rõ script kiểm **chưa chạy**, liệt kê ô bảng chưa được máy kiểm" vào TP; (b) orchestrator chạy script ngay sau khi planner xong (trước khi giao writer), kết quả ghi `_notes.md`; (c) đặt `check.py` trong repo (`wiki/qa/features/<run>/`) cùng 2 chế độ dấu câu, không để ở scratchpad; (d) writer P1 đối chiếu bảng kỳ vọng với script trước khi viết (đã làm ở N2).
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-076 — TP ước ~184 case cho N1 HTNL nhưng writer chỉ viết 127 (−31%) vì không độn → ước nên dựa vế BR / AC, không đếm tay theo "tình huống" (lặp HB-073) — run OUTLINE-2112
+- **Phát hiện ngày:** 2026-12-21
+- **Phát hiện trong task:** OUTLINE-2112, N1 NR-HOI-THOAI-NGUOI-LA — `_notes.md` (TP "~184 case"; 4 part 25 / 40 / 30 / 32 = 127) và `REVIEW-NR-HOI-THOAI-NGUOI-LA.md` (SF-9 bỏ "không độn"; Chờ 8 so với ước 9–11, Blocked 32 so với ước 12–14)
+- **Loại:** template-gap
+- **Friction:** Intake ước ~170 (150–190), TP ước ~184 (P1 ~48 / P2 ~42 / P3 ~46 / P4 ~48); thực tế P1 25 / P2 40 / P3 30 / P4 32 = **127**. Reviewer xác nhận không sót vế BR / AC (25/26 AC, 28/28 BR) nên không trừ điểm; chênh lệch do ước theo tình huống con thay vì theo số vế. Ngược lại Blocked (môi trường) cao gấp ~2,5 lần ước (32 so với 12–14) — số đó mới ảnh hưởng sign-off.
+- **Đề xuất:** (a) planner ước = **số vế BR / AC / biên × hệ số 1–1,5**, ghi khoảng min–max và "ước tính, không phải trần / sàn" (HB-073 (a)(b)); (b) TP ghi riêng ước **Blocked (môi trường)** và case cần hook / seeder Dev, vì đây là rủi ro sign-off; (c) khi gộp xong thay số ước bằng số thực trong TP §7 (đã làm ở N1).
+- **Ưu tiên:** P3
+- **Status:** open
+
+### HB-077 — Agent làm đúng chữ prompt vá của orchestrator dù REVIEW đề nghị khác (`[HTNL_082]`, Trace BR-16) → prompt vá phải trỏ "theo đề xuất REVIEW mục n", không diễn đạt lại — run OUTLINE-2112
+- **Phát hiện ngày:** 2026-12-21
+- **Phát hiện trong task:** OUTLINE-2112 Phase 8, N1 — `_notes.md` ("N1 vá xong SF-1,2,4–8 … `[082]` giữ Trace BR-16 theo REVIEW") và `REVIEW-NR-HOI-THOAI-NGUOI-LA.md` mục 7 / 9
+- **Loại:** process-debt
+- **Friction:** Khi giao writer vá theo review, orchestrator **diễn đạt lại** đề nghị của REVIEW trong prompt; writer làm đúng chữ prompt (khác chi tiết với đề nghị REVIEW ở `[HTNL_082]`), cuối cùng phải chốt lại giữ Trace BR-16 **theo REVIEW**. Cùng họ HB-071 (writer sửa lệch phạm vi review) và HB-072 (báo cáo trung gian ghi sai) — thông tin qua tay orchestrator bị lệch so với nguồn.
+- **Đề xuất:** (a) prompt vá viết "**vá theo đề xuất của REVIEW mục <n> (<SF-n>); mâu thuẫn giữa prompt này và REVIEW → làm theo REVIEW và báo lại**" thay vì chép lại nội dung; (b) kèm đường dẫn + số dòng mục REVIEW; (c) reviewer loop sau đối chiếu từng SF với đề xuất gốc (đã làm ở các loop 1).
+- **Ưu tiên:** P3
+- **Status:** open
+
+### HB-078 — Brief ban đầu ghi ngược chiều gạch của BR-32 (Z11 v1.0.1) → phải kiểm bằng diff trước khi giao planner / writer — run OUTLINE-2112
+- **Phát hiện ngày:** 2026-12-21
+- **Phát hiện trong task:** OUTLINE-2112 Phase 1, Z11Δ — `_notes.md` ("BR-32 ZXT1:227 (bản mới gạch đoạn cũ — brief ban đầu ghi ngược, đã sửa)"; INTAKE mục "Cập nhật v1.0.1" U1–U7; git diff xác nhận chỉ append 142 dòng) và `_brief-orchestrator.md` §1 (bản đã sửa)
+- **Loại:** process-debt
+- **Friction:** Brief ban đầu của run mô tả chiều gạch BR-32 ngược với tài liệu: thực tế **bản mới gạch** đoạn "thay đổi kích thước cửa sổ" và thay bằng "thay đổi mức thu phóng trang trình duyệt", bản cũ không gạch. Intake đối chiếu bằng diff nên bắt được trước khi planner dùng sai (nếu sai thì case "đổi kích thước cửa sổ giữ mức zoom" bị hiểu là bỏ / giữ ngược). Kéo theo Q-40 (AC-36 resize cửa sổ không bị gạch).
+- **Đề xuất:** (a) brief của orchestrator: mô tả delta kèm **`file:dòng` + trích nguyên văn đoạn gạch / thêm** (không chỉ tóm tắt) và ghi rõ "bản nào gạch"; (b) intake delta phải xác nhận lại bằng diff và ghi vào INTAKE nếu brief lệch (đã làm — U-mục); (c) đưa vào checklist orchestrator: kiểm lại brief với nguồn ở bước chuyển giao Phase 1 → 2.
+- **Ưu tiên:** P3
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

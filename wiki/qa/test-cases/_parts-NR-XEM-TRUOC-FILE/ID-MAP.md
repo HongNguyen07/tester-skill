@@ -4,6 +4,8 @@
 
 > **Đổi số 18/12 (quyết định Hồng sau đợt 2):** thêm 5 case nhóm A `[XTFL_265]`–`[XTFL_269]` và 1 case nhóm B `[XTFL_315]` cho seed FX33–FX41; nhóm B cũ dịch +5. Mọi ID `[XTFL_nnn]` trong file này **đã đổi sang số hiện hành** (bảng ID, bỏ do trùng, chồng một phần, sửa nội dung khi gộp), **trừ dòng "Tổng" ngay dưới** (giữ số lúc gộp: B 45 = `[XTFL_265]`–`[XTFL_309]` cũ). Bảng đổi số: mục "Case thêm sau quyết định Hồng 18/12" cuối file.
 
+> **Đổi số 21/12 (v1.0.1, quyết định Hồng — brief `wiki/qa/features/OUTLINE-2112/_brief-orchestrator.md` §5):** thêm 8 case nhóm A `[XTFL_270]`–`[XTFL_277]` (A.9) và 5 case nhóm B `[XTFL_324]`–`[XTFL_328]` (B.9) cho BR-32 mới / AC-49; nhóm B cũ dịch **+8**. Mọi `[XTFL_nnn]` nhóm B trong các mục "Bỏ do trùng", "Bảng ID", "Q tạm → Q chính thức", "Sửa nội dung khi gộp" **đã đổi sang số hiện hành 21/12**; dòng "Tổng" và toàn bộ mục "Case thêm sau quyết định Hồng 18/12" giữ số của thời điểm đó (cột "ID mới" của bảng +5 = số 18/12, tra tiếp bảng +8 ở mục cuối file). ID part (không ngoặc vuông, vd `XTFL_050`) không đổi.
+
 Tổng: 313 dòng part (P1 49 A + 3 B; P2 30 A + 4 B; P3 48 A + 6 B; P4 40 A + 8 B; P5 45 A + 5 B; P6 41 A + 7 B; P7 13 A + 14 B) → **309 case** (nhóm A 264 `[XTFL_001]`–`[XTFL_264]`, nhóm B 45 `[XTFL_265]`–`[XTFL_309]`). **Bỏ do trùng: 4** (A 2, B 2). Chuyển nhóm: 0. Case mới: 0 (không phát hiện vế BR / AC nào thiếu case nhóm A mà có dữ liệu để viết — các lỗ còn lại do thiếu seed, ghi ở mục "Dữ liệu case đang dùng nhưng chưa có ở TP" của file gộp).
 
 ## Bỏ do trùng
@@ -12,10 +14,10 @@ Tổng: 313 dòng part (P1 49 A + 3 B; P2 30 A + 4 B; P3 48 A + 6 B; P4 40 A + 8
 | --- | --- | --- | --- |
 | P6 · XTFL_509 | A | P3 XTFL_227 → [XTFL_106] | Bước 2 của 509 (click nền tối ngoài F7.png ở mức 1) trùng bước 4 của 227. Nhánh riêng (mức 0,5) **gộp vào [XTFL_106]** thành bước 5; Trace 227 thêm UI55-1 |
 | P7 · XTFL_605 | A | P1 XTFL_045…049 → [XTFL_045]–[XTFL_049] | 605 chỉ hover tại Panel Tài liệu / ghim / trích dẫn / tìm kiếm / dòng danh sách + hover thẻ khung chat; P1 đã có đúng các bước hover đó (kèm click) và hover thẻ khung chat ở [XTFL_001]. Note của 605 tự ghi "nếu P1 đã có hover cùng vị trí → gộp". Regression R5 trỏ về [XTFL_045]–[XTFL_049]; bỏ group row "R5" của P7; seed `F1_R5.pdf` không còn cần |
-| P4 · XTFL_346 | B | P5 XTFL_450 → [XTFL_294] | Cùng tệp FX27.pdf, cùng mục tiêu (PDF hành động tự chạy, BR-27 liên quan). Bước "so host với F1.pdf" của 346 **gộp vào [XTFL_294]** (bước 7) |
-| P7 · XTFL_622 | B | P5 XTFL_450 → [XTFL_294] | Cùng FX27.pdf. Bước "cuộn qua tất cả trang, click vùng hành động" của 622 **gộp vào [XTFL_294]** (bước 3). Vế domain giữ `Chờ Q-20` |
+| P4 · XTFL_346 | B | P5 XTFL_450 → [XTFL_302] | Cùng tệp FX27.pdf, cùng mục tiêu (PDF hành động tự chạy, BR-27 liên quan). Bước "so host với F1.pdf" của 346 **gộp vào [XTFL_302]** (bước 7) |
+| P7 · XTFL_622 | B | P5 XTFL_450 → [XTFL_302] | Cùng FX27.pdf. Bước "cuộn qua tất cả trang, click vùng hành động" của 622 **gộp vào [XTFL_302]** (bước 3). Vế domain giữ `Chờ Q-20` |
 
-Chồng một phần — **giữ**, ghi chú ở Note: [XTFL_249] ↔ [XTFL_107] (ảnh lỗi + thao tác khác vs Esc PDF lỗi); [XTFL_259] ↔ [XTFL_100] (thêm bước gửi thật + đối chiếu app Zalo); [XTFL_255] ↔ [XTFL_106] (đặt hai trình xem cạnh nhau, regression R4); [XTFL_262]–[XTFL_264] (Firefox) ↔ case Chrome tương ứng; [XTFL_295] ↔ [XTFL_290] (ảnh vs PDF, cùng GA-11).
+Chồng một phần — **giữ**, ghi chú ở Note: [XTFL_249] ↔ [XTFL_107] (ảnh lỗi + thao tác khác vs Esc PDF lỗi); [XTFL_259] ↔ [XTFL_100] (thêm bước gửi thật + đối chiếu app Zalo); [XTFL_255] ↔ [XTFL_106] (đặt hai trình xem cạnh nhau, regression R4); [XTFL_262]–[XTFL_264] (Firefox) ↔ case Chrome tương ứng; [XTFL_303] ↔ [XTFL_298] (ảnh vs PDF, cùng GA-11).
 
 ## Bảng ID
 
@@ -287,53 +289,53 @@ Chồng một phần — **giữ**, ghi chú ở Note: [XTFL_249] ↔ [XTFL_107]
 | P7 | A | XTFL_611 | [XTFL_262] | Firefox: hover có tooltip và click mở Trình xem cho Word, Excel, PDF, ảnh dạng file, không mở tab mới, không tải file |
 | P7 | A | XTFL_612 | [XTFL_263] | Firefox: ô số trang, Phóng to/Kính lúp của PDF và Esc theo loại file |
 | P7 | A | XTFL_613 | [XTFL_264] | Firefox: giữ Ctrl và cuộn chuột trong vùng nội dung chỉ đổi mức zoom nội dung, không đổi zoom trang Firefox |
-| P1 | B | XTFL_050 | [XTFL_270] | Đo độ trễ xuất hiện, vị trí và lúc ẩn của tooltip "Nhấn để xem trước" |
-| P1 | B | XTFL_051 | [XTFL_271] | Đo kiểu con trỏ khi hover thẻ không đủ điều kiện và thẻ Đang gửi |
-| P1 | B | XTFL_052 | [XTFL_272] | Đo kết quả Ctrl + click, click chuột giữa và chuột phải trên vùng thẻ file đủ điều kiện |
-| P2 | B | XTFL_131 | [XTFL_273] | Đo độ lệch thực tế giữa cú click và lúc TOAST-02 xuất hiện khi lấy file quá 15 giây, lặp 5 lần |
-| P2 | B | XTFL_132 | [XTFL_274] | Nhấn Esc khi thẻ đang lấy file (Trình xem chưa mở): ghi nhận Esc có thoát đoạn chat không và Trình xem có mở sau đó không |
-| P2 | B | XTFL_133 | [XTFL_275] | Tải lại trang khi thẻ đang lấy file chậm: ghi nhận sau khi tải lại có Trình xem, TOAST-02 hay lượt tự tải nào xuất hiện không |
-| P2 | B | XTFL_134 | [XTFL_276] | Mạng mất rồi có lại trước mốc 15 giây trong lúc đang lấy file: ghi nhận báo lỗi ngay, chờ tiếp hay tự thử lại |
-| P3 | B | XTFL_249 | [XTFL_277] | Ghi nhận vùng màn hình bị Trình xem che khi mở (danh sách hội thoại, panel Thông tin, header) |
-| P3 | B | XTFL_250 | [XTFL_278] | Ghi nhận focus bàn phím khi mở / đóng Trình xem và thứ tự Tab trong thanh thông tin |
-| P3 | B | XTFL_251 | [XTFL_279] | Ghi nhận hiển thị Thông tin gửi khi tên gợi nhớ người gửi rất dài |
-| P3 | B | XTFL_252 | [XTFL_280] | Ghi nhận số lần tải khi click icon Tải xuống tại Trình xem 3 lần liên tiếp |
-| P3 | B | XTFL_253 | [XTFL_281] | Ghi nhận request mạng khi mở, xem, đóng Trình xem so với vế "không gửi yêu cầu lên Zalo" |
-| P3 | B | XTFL_254 | [XTFL_282] | Ghi nhận Back rồi Forward của trình duyệt sau khi Trình xem đóng theo trang |
-| P4 | B | XTFL_341 | [XTFL_283] | Sửa một ký tự trong phần định danh của link tạm rồi gọi: không lấy được file nào; định danh không đoán được |
-| P4 | B | XTFL_342 | [XTFL_284] | Link tạm không lộ trên thanh địa chỉ và lịch sử trình duyệt của user |
-| P4 | B | XTFL_343 | [XTFL_285] | U0 dán địa chỉ hội thoại CV-B lấy từ phiên của A: không xem được thẻ file và Trình xem |
-| P4 | B | XTFL_344 | [XTFL_286] | Tên file chứa ký tự đặc biệt của HTML hiển thị nguyên văn tại thẻ, thanh thông tin và tooltip |
-| P4 | B | XTFL_345 | [XTFL_287] | Tệp HTML đổi đuôi thành FX26.png: Trình xem hiển thị trạng thái lỗi, nội dung tệp không được diễn giải |
-| P4 | B | XTFL_346 | — (bỏ do trùng → [XTFL_294]) | PDF có hành động tự chạy khi mở FX27.pdf: Trình xem chỉ hiển thị trang, không phát sinh tab, hộp thoại hay request lạ |
-| P4 | B | XTFL_347 | [XTFL_288] | Phím tắt in, lưu, sao chép khi focus trong bộ xem Word, Excel |
-| P4 | B | XTFL_348 | [XTFL_289] | Máy user không truy cập được bộ xem Microsoft (mạng chặn): Trình xem Word hiển thị ra sao |
-| P5 | B | XTFL_446 | [XTFL_290] | Ctrl + cuộn khi con trỏ trên thanh công cụ PDF / thanh thông tin: ghi nhận mức zoom nội dung và zoom trình duyệt |
-| P5 | B | XTFL_447 | [XTFL_291] | Thu phóng không bằng chuột (Ctrl + "+"/"−"/"0", pinch trên touchpad) khi Trình xem PDF mở: ghi nhận đổi zoom nội dung hay zoom trình duyệt |
-| P5 | B | XTFL_448 | [XTFL_292] | Phím điều hướng (PageDown, PageUp, Home, End, mũi tên, Space) trong vùng trang PDF: ghi nhận có chuyển trang / cuộn không |
-| P5 | B | XTFL_449 | [XTFL_293] | Ô số trang khi nhiều trang cùng hiển thị (mức 0,5) và khi dừng ở ranh giới hai trang: ghi nhận số hiển thị |
-| P5 | B | XTFL_450 | [XTFL_294] | PDF có hành động tự chạy khi mở (FX27.pdf, mô tả bằng lời): ghi nhận hộp thoại, tab mới, tải xuống, chuyển hướng và request mạng so với PDF thường |
-| P6 | B | XTFL_542 | [XTFL_295] | Cuộn / Ctrl + cuộn khi con trỏ trên thanh thông tin file và thanh công cụ ảnh (ngoài vùng nội dung) |
-| P6 | B | XTFL_543 | [XTFL_296] | Kéo ảnh khi ảnh không vượt vùng nội dung (F7.png mức 1, F24.png mức 1,25) |
-| P6 | B | XTFL_544 | [XTFL_297] | Kéo ảnh mức 4 tới giới hạn: ảnh dừng ở mép vùng nội dung hay kéo được ra để lộ nền |
-| P6 | B | XTFL_545 | [XTFL_298] | Double click trên vùng nền ngoài ảnh (mức 1 và mức 0,5) |
-| P6 | B | XTFL_546 | [XTFL_299] | Hiệu năng mở và thao tác ảnh pixel rất lớn FX29.png (12000×8000) |
-| P6 | B | XTFL_547 | [XTFL_300] | Nối mạng lại sau khi PDF đã báo lỗi do mất kết nối: trạng thái lỗi giữ hay tự tải tiếp |
-| P6 | B | XTFL_548 | [XTFL_301] | Đổi kích thước cửa sổ khi ảnh đã kéo lệch ở mức 3 và khi PDF đang ở trang 6: vị trí ảnh, trang đang xem sau khi đổi |
-| P7 | B | XTFL_614 | [XTFL_302] | Bàn phím: thẻ file đủ điều kiện có nhận focus, tooltip khi focus và Enter/Space có mở Trình xem không |
-| P7 | B | XTFL_615 | [XTFL_303] | Tab trong Trình xem PDF: thứ tự focus, focus có lọt ra hội thoại phía sau không, Enter trên icon |
-| P7 | B | XTFL_616 | [XTFL_304] | Screen reader đọc tên và trạng thái các icon, ô số trang và thanh thông tin của Trình xem PDF/ảnh |
-| P7 | B | XTFL_617 | [XTFL_305] | Tương phản chữ và icon trên nền tối (thanh thông tin, thanh công cụ, trạng thái lỗi) và quét axe |
-| P7 | B | XTFL_618 | [XTFL_306] | Zoom trình duyệt 200% trên cửa sổ 1366×768: thanh thông tin và thanh công cụ PDF còn đủ thành phần, không chồng, vẫn thao tác được |
-| P7 | B | XTFL_619 | [XTFL_307] | Charter 20 phút: click nhanh xen kẽ nhiều thẻ khác loại, double/triple click, click thẻ rồi icon Tải xuống ngay khi đang lấy file |
-| P7 | B | XTFL_620 | [XTFL_308] | Charter: hai tab cùng tài khoản và phiên nhân sự khác cùng mở Trình xem trên một hội thoại |
-| P7 | B | XTFL_621 | [XTFL_309] | Charter: Trình xem file khi đang có lớp khác (Panel Thông tin, menu tin, popup Gửi tập tin) và phím tắt trình duyệt Ctrl+F, Ctrl+P, Ctrl+S, F11 |
-| P7 | B | XTFL_622 | — (bỏ do trùng → [XTFL_294]) | PDF có hành động tự chạy khi mở (FX27): Trình xem không bật hộp thoại, tab mới hay điều hướng; request mạng chờ chốt tập domain |
-| P7 | B | XTFL_623 | [XTFL_310] | Charter: đổi kích thước cửa sổ liên tục, phóng to/khôi phục cửa sổ khi ảnh đã kéo lệch và khi PDF ở mức 4 |
-| P7 | B | XTFL_624 | [XTFL_311] | Charter mạng chậm (Slow 4G): đóng, mở lại, chuyển hội thoại, tải xuống ngay trong lúc file đang lấy hoặc đang hiển thị dần |
-| P7 | B | XTFL_625 | [XTFL_312] | Thời gian mở Trình xem và hiển thị nội dung cho 4 loại file ở mốc dung lượng tối đa được xem trước |
-| P7 | B | XTFL_626 | [XTFL_313] | PDF 300 trang: thời gian hiện trang 1, nhảy tới trang 250, cuộn hết file và bộ nhớ tab trước/sau |
-| P7 | B | XTFL_627 | [XTFL_314] | Mở/đóng lặp 20 lần cùng file: thời gian, số request lấy file và bộ nhớ có tăng dần không |
+| P1 | B | XTFL_050 | [XTFL_278] | Đo độ trễ xuất hiện, vị trí và lúc ẩn của tooltip "Nhấn để xem trước" |
+| P1 | B | XTFL_051 | [XTFL_279] | Đo kiểu con trỏ khi hover thẻ không đủ điều kiện và thẻ Đang gửi |
+| P1 | B | XTFL_052 | [XTFL_280] | Đo kết quả Ctrl + click, click chuột giữa và chuột phải trên vùng thẻ file đủ điều kiện |
+| P2 | B | XTFL_131 | [XTFL_281] | Đo độ lệch thực tế giữa cú click và lúc TOAST-02 xuất hiện khi lấy file quá 15 giây, lặp 5 lần |
+| P2 | B | XTFL_132 | [XTFL_282] | Nhấn Esc khi thẻ đang lấy file (Trình xem chưa mở): ghi nhận Esc có thoát đoạn chat không và Trình xem có mở sau đó không |
+| P2 | B | XTFL_133 | [XTFL_283] | Tải lại trang khi thẻ đang lấy file chậm: ghi nhận sau khi tải lại có Trình xem, TOAST-02 hay lượt tự tải nào xuất hiện không |
+| P2 | B | XTFL_134 | [XTFL_284] | Mạng mất rồi có lại trước mốc 15 giây trong lúc đang lấy file: ghi nhận báo lỗi ngay, chờ tiếp hay tự thử lại |
+| P3 | B | XTFL_249 | [XTFL_285] | Ghi nhận vùng màn hình bị Trình xem che khi mở (danh sách hội thoại, panel Thông tin, header) |
+| P3 | B | XTFL_250 | [XTFL_286] | Ghi nhận focus bàn phím khi mở / đóng Trình xem và thứ tự Tab trong thanh thông tin |
+| P3 | B | XTFL_251 | [XTFL_287] | Ghi nhận hiển thị Thông tin gửi khi tên gợi nhớ người gửi rất dài |
+| P3 | B | XTFL_252 | [XTFL_288] | Ghi nhận số lần tải khi click icon Tải xuống tại Trình xem 3 lần liên tiếp |
+| P3 | B | XTFL_253 | [XTFL_289] | Ghi nhận request mạng khi mở, xem, đóng Trình xem so với vế "không gửi yêu cầu lên Zalo" |
+| P3 | B | XTFL_254 | [XTFL_290] | Ghi nhận Back rồi Forward của trình duyệt sau khi Trình xem đóng theo trang |
+| P4 | B | XTFL_341 | [XTFL_291] | Sửa một ký tự trong phần định danh của link tạm rồi gọi: không lấy được file nào; định danh không đoán được |
+| P4 | B | XTFL_342 | [XTFL_292] | Link tạm không lộ trên thanh địa chỉ và lịch sử trình duyệt của user |
+| P4 | B | XTFL_343 | [XTFL_293] | U0 dán địa chỉ hội thoại CV-B lấy từ phiên của A: không xem được thẻ file và Trình xem |
+| P4 | B | XTFL_344 | [XTFL_294] | Tên file chứa ký tự đặc biệt của HTML hiển thị nguyên văn tại thẻ, thanh thông tin và tooltip |
+| P4 | B | XTFL_345 | [XTFL_295] | Tệp HTML đổi đuôi thành FX26.png: Trình xem hiển thị trạng thái lỗi, nội dung tệp không được diễn giải |
+| P4 | B | XTFL_346 | — (bỏ do trùng → [XTFL_302]) | PDF có hành động tự chạy khi mở FX27.pdf: Trình xem chỉ hiển thị trang, không phát sinh tab, hộp thoại hay request lạ |
+| P4 | B | XTFL_347 | [XTFL_296] | Phím tắt in, lưu, sao chép khi focus trong bộ xem Word, Excel |
+| P4 | B | XTFL_348 | [XTFL_297] | Máy user không truy cập được bộ xem Microsoft (mạng chặn): Trình xem Word hiển thị ra sao |
+| P5 | B | XTFL_446 | [XTFL_298] | Ctrl + cuộn khi con trỏ trên thanh công cụ PDF / thanh thông tin: ghi nhận mức zoom nội dung và zoom trình duyệt |
+| P5 | B | XTFL_447 | [XTFL_299] | Thu phóng không bằng chuột (Ctrl + "+"/"−"/"0", pinch trên touchpad) khi Trình xem PDF mở: ghi nhận đổi zoom nội dung hay zoom trình duyệt |
+| P5 | B | XTFL_448 | [XTFL_300] | Phím điều hướng (PageDown, PageUp, Home, End, mũi tên, Space) trong vùng trang PDF: ghi nhận có chuyển trang / cuộn không |
+| P5 | B | XTFL_449 | [XTFL_301] | Ô số trang khi nhiều trang cùng hiển thị (mức 0,5) và khi dừng ở ranh giới hai trang: ghi nhận số hiển thị |
+| P5 | B | XTFL_450 | [XTFL_302] | PDF có hành động tự chạy khi mở (FX27.pdf, mô tả bằng lời): ghi nhận hộp thoại, tab mới, tải xuống, chuyển hướng và request mạng so với PDF thường |
+| P6 | B | XTFL_542 | [XTFL_303] | Cuộn / Ctrl + cuộn khi con trỏ trên thanh thông tin file và thanh công cụ ảnh (ngoài vùng nội dung) |
+| P6 | B | XTFL_543 | [XTFL_304] | Kéo ảnh khi ảnh không vượt vùng nội dung (F7.png mức 1, F24.png mức 1,25) |
+| P6 | B | XTFL_544 | [XTFL_305] | Kéo ảnh mức 4 tới giới hạn: ảnh dừng ở mép vùng nội dung hay kéo được ra để lộ nền |
+| P6 | B | XTFL_545 | [XTFL_306] | Double click trên vùng nền ngoài ảnh (mức 1 và mức 0,5) |
+| P6 | B | XTFL_546 | [XTFL_307] | Hiệu năng mở và thao tác ảnh pixel rất lớn FX29.png (12000×8000) |
+| P6 | B | XTFL_547 | [XTFL_308] | Nối mạng lại sau khi PDF đã báo lỗi do mất kết nối: trạng thái lỗi giữ hay tự tải tiếp |
+| P6 | B | XTFL_548 | [XTFL_309] | Đổi kích thước cửa sổ khi ảnh đã kéo lệch ở mức 3 và khi PDF đang ở trang 6: vị trí ảnh, trang đang xem sau khi đổi |
+| P7 | B | XTFL_614 | [XTFL_310] | Bàn phím: thẻ file đủ điều kiện có nhận focus, tooltip khi focus và Enter/Space có mở Trình xem không |
+| P7 | B | XTFL_615 | [XTFL_311] | Tab trong Trình xem PDF: thứ tự focus, focus có lọt ra hội thoại phía sau không, Enter trên icon |
+| P7 | B | XTFL_616 | [XTFL_312] | Screen reader đọc tên và trạng thái các icon, ô số trang và thanh thông tin của Trình xem PDF/ảnh |
+| P7 | B | XTFL_617 | [XTFL_313] | Tương phản chữ và icon trên nền tối (thanh thông tin, thanh công cụ, trạng thái lỗi) và quét axe |
+| P7 | B | XTFL_618 | [XTFL_314] | Zoom trình duyệt 200% trên cửa sổ 1366×768: thanh thông tin và thanh công cụ PDF còn đủ thành phần, không chồng, vẫn thao tác được |
+| P7 | B | XTFL_619 | [XTFL_315] | Charter 20 phút: click nhanh xen kẽ nhiều thẻ khác loại, double/triple click, click thẻ rồi icon Tải xuống ngay khi đang lấy file |
+| P7 | B | XTFL_620 | [XTFL_316] | Charter: hai tab cùng tài khoản và phiên nhân sự khác cùng mở Trình xem trên một hội thoại |
+| P7 | B | XTFL_621 | [XTFL_317] | Charter: Trình xem file khi đang có lớp khác (Panel Thông tin, menu tin, popup Gửi tập tin) và phím tắt trình duyệt Ctrl+F, Ctrl+P, Ctrl+S, F11 |
+| P7 | B | XTFL_622 | — (bỏ do trùng → [XTFL_302]) | PDF có hành động tự chạy khi mở (FX27): Trình xem không bật hộp thoại, tab mới hay điều hướng; request mạng chờ chốt tập domain |
+| P7 | B | XTFL_623 | [XTFL_318] | Charter: đổi kích thước cửa sổ liên tục, phóng to/khôi phục cửa sổ khi ảnh đã kéo lệch và khi PDF ở mức 4 |
+| P7 | B | XTFL_624 | [XTFL_319] | Charter mạng chậm (Slow 4G): đóng, mở lại, chuyển hội thoại, tải xuống ngay trong lúc file đang lấy hoặc đang hiển thị dần |
+| P7 | B | XTFL_625 | [XTFL_320] | Thời gian mở Trình xem và hiển thị nội dung cho 4 loại file ở mốc dung lượng tối đa được xem trước |
+| P7 | B | XTFL_626 | [XTFL_321] | PDF 300 trang: thời gian hiện trang 1, nhảy tới trang 250, cuộn hết file và bộ nhớ tab trước/sau |
+| P7 | B | XTFL_627 | [XTFL_322] | Mở/đóng lặp 20 lần cùng file: thời gian, số request lấy file và bộ nhớ có tăng dần không |
 
 ## Q tạm → Q chính thức
 
@@ -364,11 +366,11 @@ Số Q lớn nhất trong intake §8 là Q-19; Q-20 đã có ở TP §5.3 (plann
 ## Sửa nội dung khi gộp (ngoài đổi ID / mã Q)
 
 - [XTFL_106]: gộp nhánh mức 0,5 của P6 509 (Purpose, Trace + UI55-1, Steps bước 5, Expected bước 5, Note, Evidence).
-- [XTFL_294]: gộp bước 3 (của P7 622) và bước 7 (của P4 346); Expected bước 7 `Chờ Q-20`, Note thêm "❓ Cần chốt: Q-20", "KHÔNG tính phủ"; bỏ chữ "GA-14" khỏi Expected — thay bằng "giả định planner đề xuất cho Q-20 chưa được duyệt — không assert".
+- [XTFL_302]: gộp bước 3 (của P7 622) và bước 7 (của P4 346); Expected bước 7 `Chờ Q-20`, Note thêm "❓ Cần chốt: Q-20", "KHÔNG tính phủ"; bỏ chữ "GA-14" khỏi Expected — thay bằng "giả định planner đề xuất cho Q-20 chưa được duyệt — không assert".
 - [XTFL_160]: Note "GA-14 chưa được Hồng duyệt → …" đổi thành "Giả định planner đề xuất cho Q-20 chưa được Hồng duyệt — không assert …" (case không dựa GA-14; Trace giữ BR-27).
 - [XTFL_113] (P6 523): Note ghi rõ Q-37 là mâu thuẫn AC-33[2] / T63-3 / T63-4 với BR-29.
 - [XTFL_249], [XTFL_259]: Note thêm ghi chú chồng một phần (giữ cả hai). [XTFL_259]: nhãn vị trí cuộn "P1" đổi thành "VT1" (tránh nhầm với tên part).
-- Tham chiếu "P1…P7 / part P2 / ở P7" trong Note đổi sang ID mới: [XTFL_005], [XTFL_064], [XTFL_106], [XTFL_132], [XTFL_148], [XTFL_166], [XTFL_287], [XTFL_169], [XTFL_214], [XTFL_253], [XTFL_254], [XTFL_259], [XTFL_303], [XTFL_312]. Group row P6 "vế Word/Excel ở P4" → "[XTFL_148], [XTFL_149]".
+- Tham chiếu "P1…P7 / part P2 / ở P7" trong Note đổi sang ID mới: [XTFL_005], [XTFL_064], [XTFL_106], [XTFL_132], [XTFL_148], [XTFL_166], [XTFL_295], [XTFL_169], [XTFL_214], [XTFL_253], [XTFL_254], [XTFL_259], [XTFL_311], [XTFL_320]. Group row P6 "vế Word/Excel ở P4" → "[XTFL_148], [XTFL_149]".
 - Mọi `[XTFL_nnn]` trong Steps / Expected / Note và mọi `Q-P<n>-nn` trong case đã đổi sang ID / mã Q mới (kiểm bằng script: không còn chuỗi `Q-P`, mọi ID tham chiếu ≤ 309).
 
 ## Case thêm sau quyết định Hồng 18/12
@@ -411,3 +413,52 @@ Không bỏ đuôi nào vì trùng: rà [XTFL_001]–[XTFL_309] cũ — đuôi n
 Mục B.1–B.7 giữ nguyên: B.1 [XTFL_270]–[XTFL_272] · B.2 [XTFL_273]–[XTFL_276] · B.3 [XTFL_277]–[XTFL_282] · B.4 [XTFL_283]–[XTFL_289] · B.5 [XTFL_290]–[XTFL_294] · B.6 [XTFL_295]–[XTFL_301] · B.7 [XTFL_302]–[XTFL_314]; B.8 (mới) [XTFL_315].
 
 **Còn trỏ số B cũ (writer không sửa theo phạm vi giao):** `TP-NR-XEM-TRUOC-FILE.md`, `INTAKE-NR-XEM-TRUOC-FILE.md`, `REVIEW-NR-XEM-TRUOC-FILE.md`, `wiki/QA_COVERAGE_MATRIX.md`, memory `project_outline-1712-sources.md` — tra bảng trên khi đọc; dòng Lịch sử cũ trong file case cũng giữ số cũ.
+
+## 21/12 v1.0.1: nhóm B +8
+
+Run /qa-orchestrator OUTLINE-2112, delta Z11 v1.0.1 (`tailieu/outline-2026-12-21/[NR] [Zalo Chat] Bổ sung xem trước file trong hội thoại v1.0.1.md`, trích `ZXT1:`): BR-32 sửa (thu phóng trang trình duyệt), AC-49 mới. Hồng chốt 21/12: case A mới nối sau `[XTFL_269]`, nhóm B dịch +8, case B mới nối cuối nhóm B; không gộp / sắp lại case cũ. Kế hoạch: `TP-NR-XEM-TRUOC-FILE` mục "Cập nhật v1.0.1" V4–V6. Tổng sau cập nhật: **328 case** (A 277 · B 51), Chờ 27 (A 25 · B 2).
+
+### Case mới (13)
+
+| ID | Nhóm | Mục | Dữ liệu | Purpose (rút gọn) | Trace BR | Chờ |
+| --- | --- | --- | --- | --- | --- | --- |
+| [XTFL_270] | A | A.9 | F1.pdf | PDF: thu phóng trang 100 → 150 → 100 → 80%, [1]–[4] | BR-32 (mới) · AC-49[1]–[4] · GA-17 · GA-18 | Chờ Q-41 vế [1][3] (KHÔNG tính phủ) |
+| [XTFL_271] | A | A.9 | F7.png | Ảnh lớn (mức 1 vừa vùng): cùng chuỗi | BR-32 (mới) · AC-49[1]–[4] · BR-29 · GA-17 · GA-18 | Chờ Q-41 vế [1][3] (KHÔNG tính phủ) |
+| [XTFL_272] | A | A.9 | F24.png | Ảnh nhỏ (mức 1 = gốc): cùng chuỗi, khẳng định r = 1,5 / 1 / 0,8 | BR-32 (mới) · AC-49[1]–[4] · BR-29 · GA-17 · GA-18 | — |
+| [XTFL_273] | A | A.9 | F5.docx | Word: cùng chuỗi, khung bộ xem Microsoft (Blocked Q-03 khi chạy) | AC-49[1]–[4] · BR-32 (mới) · GA-03 · GA-16 · GA-17 · GA-18 | Chờ Q-41(c) vế [1][3] (KHÔNG tính phủ) |
+| [XTFL_274] | A | A.9 | F6.xlsx | Excel (ô B5 đã chọn): cùng chuỗi (Blocked Q-03 khi chạy) | AC-49[1]–[4] · BR-32 (mới) · GA-03 · GA-16 · GA-17 · GA-18 | Chờ Q-41(c) vế [1][3] (KHÔNG tính phủ) |
+| [XTFL_275] | A | A.9 | F1.pdf (mức 2), F7.png (mức 3) | Mức zoom giữ khi đổi thu phóng trang (tỷ lệ hai mức liên tiếp + icon) | BR-32 (mới) · AC-49[4] · BR-30 · GA-17 | — |
+| [XTFL_276] | A | A.9 | F1.pdf (mức 0,5), F7.png (mức 4) | Mức biên: icon disable giữ, mức giữ | BR-32 (mới) · BR-31 · AC-49[4] · GA-17 | — |
+| [XTFL_277] | A | A.9 | F24.png, Firefox | Firefox smoke: phím Ctrl + "+" / "0" / "−", [1]–[4] | BR-32 (mới) · AC-49[1]–[4] · GA-17 | — |
+| [XTFL_324] | B | B.9 | F1.pdf, F7.png | Đặt 150% / 80% trước khi mở: mức 1 tính theo đâu — ĐO & GHI | BR-32 (liên quan) · BR-28 · BR-29 · GA-17 | — |
+| [XTFL_325] | B | B.9 | F1.pdf | Đóng / mở lại sau khi đổi thu phóng: trang đầu, mức 1, thu phóng không bị đổi — ĐO & GHI | BR-20 · BR-32 (liên quan) | — |
+| [XTFL_326] | B | B.9 | F1.pdf (trang 6), F7.png (mức 3, kéo lệch) | Ô số trang / vị trí ảnh khi đổi thu phóng — ĐO & GHI | BR-32 (liên quan) · UI54-3 (liên quan) · GA-19 | — |
+| [XTFL_327] | B | B.9 | F1.pdf, F7.png | Thu phóng cực biên 25% / 500% — ĐO & GHI | BR-32 (liên quan) · GA-17 | — |
+| [XTFL_328] | B | B.9 | F8.pdf (đang tải), F28.pdf (lỗi 5.6) | Đổi thu phóng khi đang tải / trạng thái lỗi — ĐO & GHI | BR-32 (liên quan) · BR-34 · UI56 · GA-19 | — |
+
+Case cũ sửa nội dung (không đổi số ngoài +8): [XTFL_240], [XTFL_241], [XTFL_242] (Trace AC-36 + GA-15; [XTFL_242] bước 4 `Chờ Q-40`), [XTFL_299] (cũ 291), [XTFL_309] (cũ 301), [XTFL_314] (cũ 306), [XTFL_318] (cũ 310) — chi tiết ở Lịch sử cập nhật của file case.
+
+### Bảng đổi số nhóm B (cũ 18/12 → mới 21/12, +8, giữ thứ tự)
+
+| ID cũ (18/12) | ID mới (21/12) | ID cũ (18/12) | ID mới (21/12) | ID cũ (18/12) | ID mới (21/12) |
+| --- | --- | --- | --- | --- | --- |
+| [XTFL_270] | [XTFL_278] | [XTFL_271] | [XTFL_279] | [XTFL_272] | [XTFL_280] |
+| [XTFL_273] | [XTFL_281] | [XTFL_274] | [XTFL_282] | [XTFL_275] | [XTFL_283] |
+| [XTFL_276] | [XTFL_284] | [XTFL_277] | [XTFL_285] | [XTFL_278] | [XTFL_286] |
+| [XTFL_279] | [XTFL_287] | [XTFL_280] | [XTFL_288] | [XTFL_281] | [XTFL_289] |
+| [XTFL_282] | [XTFL_290] | [XTFL_283] | [XTFL_291] | [XTFL_284] | [XTFL_292] |
+| [XTFL_285] | [XTFL_293] | [XTFL_286] | [XTFL_294] | [XTFL_287] | [XTFL_295] |
+| [XTFL_288] | [XTFL_296] | [XTFL_289] | [XTFL_297] | [XTFL_290] | [XTFL_298] |
+| [XTFL_291] | [XTFL_299] | [XTFL_292] | [XTFL_300] | [XTFL_293] | [XTFL_301] |
+| [XTFL_294] | [XTFL_302] | [XTFL_295] | [XTFL_303] | [XTFL_296] | [XTFL_304] |
+| [XTFL_297] | [XTFL_305] | [XTFL_298] | [XTFL_306] | [XTFL_299] | [XTFL_307] |
+| [XTFL_300] | [XTFL_308] | [XTFL_301] | [XTFL_309] | [XTFL_302] | [XTFL_310] |
+| [XTFL_303] | [XTFL_311] | [XTFL_304] | [XTFL_312] | [XTFL_305] | [XTFL_313] |
+| [XTFL_306] | [XTFL_314] | [XTFL_307] | [XTFL_315] | [XTFL_308] | [XTFL_316] |
+| [XTFL_309] | [XTFL_317] | [XTFL_310] | [XTFL_318] | [XTFL_311] | [XTFL_319] |
+| [XTFL_312] | [XTFL_320] | [XTFL_313] | [XTFL_321] | [XTFL_314] | [XTFL_322] |
+| [XTFL_315] | [XTFL_323] |  |  |  |  |
+
+Mục: B.1 [XTFL_278]–[XTFL_280] · B.2 [XTFL_281]–[XTFL_284] · B.3 [XTFL_285]–[XTFL_290] · B.4 [XTFL_291]–[XTFL_297] · B.5 [XTFL_298]–[XTFL_302] · B.6 [XTFL_303]–[XTFL_309] · B.7 [XTFL_310]–[XTFL_322] · B.8 [XTFL_323]; B.9 (mới) [XTFL_324]–[XTFL_328].
+
+**Còn trỏ số B 18/12 (ngoài phạm vi writer):** `REVIEW-NR-XEM-TRUOC-FILE.md` (reviewer xử lý theo TP V7), `wiki/QA_COVERAGE_MATRIX.md`, memory — tra bảng trên. INTAKE / TP đã đổi sang số 21/12 (planner).

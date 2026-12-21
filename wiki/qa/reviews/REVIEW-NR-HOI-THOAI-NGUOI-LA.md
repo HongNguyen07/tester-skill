@@ -1,0 +1,113 @@
+# REVIEW-NR-HOI-THOAI-NGUOI-LA (HTNL) — Design review (loop 0)
+
+- Phạm vi: `wiki/qa/test-cases/NR-HOI-THOAI-NGUOI-LA.md` (127 case = A 112 / B 15, mã HTNL, gộp từ 4 part, ID-MAP `wiki/qa/test-cases/_parts-NR-HOI-THOAI-NGUOI-LA/ID-MAP.md`) + `wiki/qa/test-plans/TP-NR-HOI-THOAI-NGUOI-LA.md` + `wiki/qa/intake/INTAKE-NR-HOI-THOAI-NGUOI-LA.md`. Nguồn: `tailieu/outline-2026-12-21/[NR] [Zalo Chat] Bổ sung hiển thị hội thoại với người lạ.md` (ZNL:, 117 dòng, **Status trống**, Change Log rỗng, không có ảnh).
+- Mode: design · shift-left · loopIteration 0 · lane high-risk, hard gate `security-test` + `cross-service-e2e` · reviewer: qa-reviewer · 2026-12-21 · read-only (không sửa case / TP / intake).
+- Chuẩn chấm: brief `OUTLINE-2112/_brief-orchestrator.md` §5 (ĐÃ CHỐT: gate shift-left, lane high-risk, GA-01…GA-11 duyệt), brief `OUTLINE-1712/_brief-orchestrator.md` §3, §4, §8 (§7/§8 "ĐÃ CHỐT" chỉ gồm quyết định Hồng 17–21/12; mục khác là "mặc định đang áp"), `wiki/SCORING.md` (kể cả quy tắc acCoverage 18/12). Planner đang đồng bộ TP: mọi lệch đã liệt kê ở mục "Lệch TP / INTAKE cần planner sửa" (`NR-HOI-THOAI-NGUOI-LA.md:375-390`, 12 điểm gồm Q-17…Q-24 chưa có trong INTAKE / TP) **không tính lại, không trừ điểm**.
+- Kết quả: **gate pass, headline total 94.00 (đếm nghiêm 88.00 — cả hai ≥ 85)**; 0 critical / high; **0 must-fix**; 9 should-fix (2 mức medium); 5 nit.
+
+## 1. Score
+
+```yaml
+score:
+  antiHallucination:
+    faithfulness: 5     # ① 112/112 case A trace mã gốc có thật (BR-01…12, AC-01…26; BR-13…16 intake gán; OOS-01/02; GA-01…11 đã duyệt); 0 no-such-ac, 0 out-of-spec; 0 case nhắc GA ở Expected / Note / Steps mà Trace thiếu GA đó (script)
+    attribution: 5      # ② 112/112 case A có `Evidence:`; 15/15 case B có Evidence + Ưu tiên + "Loại: QA bổ sung"; mọi nhãn "ZNL:n (AC-m / BR-m)" đúng công thức dòng (AC-m = 76+m, BR-m = 43+m; BR-14a / BR-16 là mã intake gán), 0 tham chiếu dòng trắng; trích ngoặc kép khớp nguyên văn trừ 10 trích ghép ô / đổi nháy (N-1); mọi finding dưới đây gắn dòng file
+    contradiction: 5    # ⑤ 0 Expected trái nguồn; đáp án Người lạ khớp seed TP §3.6 (mục 2); không có case vừa Chờ vừa Blocked; Thống kê / 2 ma trận khớp thực đếm (trừ 3 ô Trace ↔ ma trận, SF-5)
+    subtotal: 15
+  quality:
+    acCoverage: 5       # headline: 25/25 AC (đã loại AC-23 — chỉ có case Chờ) có >= 1 case nhóm A không Chờ = 100% -> 5. Đếm nghiêm: 25/26 = 96.15% -> 4 (mục 3)
+    caseCompleteness: 4 # Happy / Edge / Error đủ ở phần lớn AC (decision table §3, quyền, phân trang, kết nối); 6 AC chỉ có 1 case Positive riêng (SF-9); hard gate security 26 A + 1 B
+    defectQuality: n/a  # design
+    automationStability: n/a  # chưa cấu hình automation
+  total: 94.00          # headline: 40*(15/15) + 60*(4.5/5) = 40.00 + 54.00 ; đếm nghiêm: 40 + 60*(4.0/5) = 88.00
+  gate: pass
+  weakDim: []
+nextAction: continue-to-qa-wiki-logger   # planner đồng bộ TP / INTAKE (mục 7); writer vá SF-1, SF-2 trước khi thực thi hard gate; không loop-back
+```
+
+Ghi chú gate: không critical / high; ⑤ = 5; không finding thiếu evidence; total >= 85 ở cả hai cách tính → pass theo SCORING (hai số **không** nằm hai phía ngưỡng 85, không cần người duyệt chọn). Hard gate `security-test` đủ về thiết kế (mục 5); hard gate `cross-service-e2e` đủ về thiết kế nhưng **chỉ chạy chứng minh được một phần nếu không có hook / seeder của Dev** (mục 6) — đây là điều kiện sign-off, không phải lỗi thiết kế.
+
+## 2. Kiểm máy / đối chiếu nguồn
+
+| Kiểm | Kết quả |
+| --- | --- |
+| Cấu trúc | 127 hàng `[HTNL_nnn]` (001–127 liên tục, không trùng; A 001–112 / B 113–127), mọi hàng đủ 15 ô; Round 1/2/3 = `Todo` 127/127 và bảng Manual test (`:18-22`) khớp; Error Code / Date / Tester trống; Expected mọi dòng bắt đầu bằng số bước và số đó có trong Steps (0 lệch, script); 0 "ĐO & GHI" ở nhóm A, 15/15 nhóm B có "ĐO & GHI"; 0 tham chiếu `[HTNL_nnn]` > 127; ID-MAP 127/127 cặp, Purpose khớp file gộp; 4 part có 25 / 40 / 30 / 32 hàng = 127 |
+| Thống kê (`:256-274`) | Khớp thực đếm: A Positive 47 / Negative 10 / Edge 26 / Security 26 / Performance 3; B Edge 5 / UI 7 / Security 1 / Performance 2; Chờ = 8 ([018], [092], [099], [100] Q-02; [095], [098], [100] Q-03; [111], [112] Q-05), đều nhóm A, 8/8 có `❓ Cần chốt` + "KHÔNG tính phủ" (0 lệch); Blocked (môi trường) = 32, khớp danh sách `:266`, không case nào vừa Chờ vừa Blocked; "Theo mã chính" (`:272`) khớp thực đếm từ cột Trace (44 mã, 0 lệch) |
+| Trace → nguồn | Mọi mã Trace có thật; BR-13 a…f = `ZNL:33-38`, BR-14 a…e = `ZNL:63-67`, BR-15 a…d = `ZNL:108-111`, BR-16 = `ZNL:19-20` đúng bảng intake §2.1. 3 ô Trace ↔ ma trận lệch (SF-5) |
+| Trích `ZNL:<dòng>` | Script so từng trích có ngoặc kép với dòng nguồn: khớp nguyên văn, trừ 10 trích ghép hai ô bảng bằng dấu gạch dài hoặc đổi nháy kép → nháy đơn ([001], [002], [003], [004] `ZNL:33-36`; [081] `ZNL:55`; [085] `ZNL:37`; [087] `ZNL:35`; [088] `ZNL:38`; [090] `ZNL:66`; [112] `ZNL:69`) — N-1. Không có trích sai dòng |
+| Đáp án Người lạ ↔ seed TP §3.6 | Kiểm tay toàn bộ Expected có danh sách / số dòng: ADM·Z1 11 dòng ([001], [024], [070], [072], [082]), ADM·Z1+Z2 15 dòng và thứ tự theo tin ([037], [071]), ADM·Z2 4 ([038], [040]), ADM·Z6 22 = CG21 + DG01…DG19 / DG20, DG21 ([031], [061], [063], [073]), An·Z1 3, An·Z2 1, An·Z1+Z2 4 ([025], [026]), Bình·Z1 7, Bình·Z2 3, Bình·Z1+Z2 10 ([027], [028]), Cường·Z6 1, Cường·Z2 trống ([029], [030], [060]), Dũng·Z6 20 + 1 ([031], [063], [068]); [047] H05 chuyển An→Bình rơi giữa H04 và H06 (10:10 > 09:50 > 09:40); [050] An có thêm quyền chưa gán = 8 dòng; [103] / [086] H30 / H31 xếp sau H33 (06:20 / 06:10 < 08:40): ADM 12, Bình 8. **0 lệch thật.** Hai lệch đã biết không tính: AC-12[1] chạy "riêng Z2" thay "Z2 + Mới → K05"; AC-12[2] chạy Z1+Z2+VIP (`:382`, mục 4 "Lệch TP") |
+| Expected ↔ chữ tài liệu | Mọi AC-01…AC-26 + BR-01…12 + §3 / §5 / §7: Expected khẳng định đúng chữ `ZNL` hoặc GA đã duyệt (đã đối chiếu AC-01…AC-26 từng nhánh `[n]`, "độc lập" tách case: AC-04 [012]/[013], AC-05 [014]/[015], AC-06 [017]/[018], AC-08 [064]/[065]; AC-11 [1]→[2] là chuỗi tuần tự nên một case [089]). Chữ giao diện chỉ dùng hai chuỗi của tài liệu ("Chưa có hội thoại với người lạ", "Chưa có đoạn hội thoại nào được chọn"); thông báo lỗi / toast = "theo nghiệp vụ hiện tại" (trừ [058], SF-4) |
+| Nhóm A / B | Quy ước "vế BR không có AC → nhóm A" áp đúng: BR-04 thất bại [019]/[020]; BR-07 thu hồi quyền [048]; BR-10 Hoàn tác [058]; BR-14a thu hồi / từ chối ngoài Gopany [091]; BR-15b [110]; BR-05 vế mất kết nối [010] — đều A, Expected khẳng định. B chỉ cho phần chỉ đo được hoặc ngoài chữ tài liệu: BR-01 "không gọi Hub từng dòng" [119]; a11y [121]/[122]; perf [120]; header Q-10 [127]; vị trí sau xóa lịch sử [116] (Q-07); Phân loại khi hết quyền [115] (Q-19). 3 kết hợp "vế khẳng định lọt ĐO & GHI" xem SF-7 |
+| Nhãn "ĐÃ CHỐT" | Dùng đúng: INTAKE `:170`, `:231` ghi "ĐÃ DUYỆT 21/12" cho GA (đúng brief §5.2); INTAKE `:105` "Hồng chốt 20/11" cho quy tắc vế BR không AC (đúng brief OUTLINE-1712 §4); TP `:14` "quyết định Hồng đã chốt 21/12" (đúng §5); file case 0 chỗ gán ĐÃ CHỐT cho Q / mặc định chưa có quyết định. Q-15 ghi "căn cứ tạm G009:248 — vẫn cần BA", Q-01…Q-24 đều "Mở" |
+| Không độn / payload | Đã so cặp gần trùng ([012]/[013], [014]/[016]/[023], [017]/[018], [044]/[045], [053]/[054]/[055], [064]/[065]/[066]/[067]/[068]/[069], [093]/[094]/[095], [106]/[107], [118]/[124]/[125]): mỗi cặp một cạnh state-transition / một ô decision table / một biên riêng, Note có dẫn chiếu case lân cận. Trùng nhẹ: N-3, N-4. 0 payload / đường dẫn / token / mã lỗi API (script chặn `<script`, `alert(`, SQL, `/api`, URL); case security mô tả "R-NL / R-NL2 / R-MSG" bằng lời, ghi rõ không ghi tham số |
+| Quy ước dữ liệu | Seed dùng đúng tên TP §3.3–§3.5 (H01…H34, K01…K05, CG / DG / LD, Lan A…R, X08 / X10), 0 placeholder; case đổi state có bước / Postcondition khôi phục (trừ 2 chỗ đặt Expected lên bước Khôi phục — SF-8); mục "Thứ tự chạy / khôi phục seed" (`:364-373`) khớp từng chuỗi (Lan M 7 case, Lan N 3 case, Lan K, Lan J) |
+
+## 3. acCoverage — minh bạch theo SCORING (quy tắc 18/12)
+
+- AC bị **loại khỏi mẫu số** (mọi case nhóm A đều `Chờ`, case đã viết đủ bước + dữ liệu): **AC-23** — Q chặn **Q-02** (loại sự kiện Hub: đối phương xóa bạn; G007 OQ01 Pending) và **Q-03** (độ trễ tối đa); case `Chờ`: [HTNL_099] (Q-02), [HTNL_100] (Q-02 + Q-03). Hai case đã có đủ bước, seed Lan N và điều kiện "Hub không gửi sự kiện" (hook Dev) → điều kiện loại thỏa.
+- Số liệu: **headline 25/25 = 100% → 5**; **đếm nghiêm 25/26 = 96.15% → 4** (AC-23 coi là chưa phủ). Hai số chênh một bậc điểm nhưng cùng ≥ 85 (94.00 và 88.00) → không cần người duyệt chọn; `qa-wiki-logger` ghi "AC phủ %" của matrix theo số nghiêm (25/26).
+- AC chỉ phủ một phần: **AC-06** — [1] ([HTNL_017]) khẳng định, [2] vế đối phương xóa bạn chỉ có [HTNL_018] `Chờ Q-02` (AC-06 vẫn tính có case A không Chờ). BR phủ một phần: **BR-14a** (vế app Zalo của TK liên kết / đối phương xóa bạn `Chờ` [018], [092]; vế "cập nhật đúng cặp" khi một khách có hai TK động chưa có seed — `:380`), **BR-14b** (nhánh đang kết nối + Hub thiếu sự kiện chỉ có [099], [100] Chờ; còn [093] chỉ nhánh kết nối lại), **BR-15a** (vế "bổ sung cặp thiếu" / nhóm chưa thể phân loại `Chờ` [111], [112]).
+- BR: 28/28 mục (BR-01…12, BR-13a…f, BR-14a…e, BR-15a…d, BR-16) có >= 1 case nhóm A không Chờ = 100%; OOS-01 ([005], [006]), OOS-02 ([074] bước 2) có case phủ định.
+- Khi chấm execution / sign-off: AC-23, AC-06[2], BR-14a/b, BR-15a vế `Chờ` phải có Q-02 / Q-03 / Q-05 trả lời (đếm nghiêm); Blocked (môi trường) không phải Chờ nhưng cũng **không tính pass** (mục 6).
+
+## 4. Must-fix
+
+Không có.
+
+## 5. Hard gate `security-test` — phạm vi đủ (thiết kế)
+
+| Chân kiểm | Case | Nhận xét |
+| --- | --- | --- |
+| Phạm vi theo quyền từng user (UI) | [024]–[031] (ADM đủ 11 · An 3 · Bình 7 · Cường 1 / trống · Dũng 21), [037] (cặp khách × TK), [042] (Phân loại không mở rộng quyền), [076] (tìm kiếm) | decision table user × TK × người phụ trách × ẩn × thẻ khớp TP §3.6; mỗi case có đối chứng ADM / user có quyền (tránh Pass oan do danh sách rỗng) |
+| API danh sách / tải thêm / đổi Phân loại | [032] (An: đổi TK, thêm thẻ, bỏ Phân loại), [033] (Cường đổi sang TK không chia sẻ, kể cả tải thêm), [034] (trộn TK hợp lệ + không hợp lệ), [035] (Dũng đổi trang / kích thước trang), [117] B (trường / tổng số so với Tất cả) | mô tả bằng lời, "chỉ đổi một tham số"; Evidence HAR che token; 0 payload. [033] xem SF-1 |
+| Mở hội thoại ngoài quyền | [036] (Bình tải tin hội thoại gán An), [048] (mất quyền khi đang mở) | có đối chứng request hợp lệ |
+| Tải thêm / phân trang không lộ | [031], [035], [063] (HAR phản hồi trang 2 không chứa "Lâm Thế Vinh" / "Khách Cường") | lọc trước phân trang (BR-01) kiểm cả UI và HAR |
+| Tổng số / trạng thái trống | [029], [042], [052] (trống không đếm hội thoại ngoài quyền), [032] / [103] / [104] / [117] (trường tổng số "nếu có") | UI không có bộ đếm (tài liệu không nêu) → kiểm qua API |
+| Đổi quyền / phân công / chia sẻ TK / ẩn giữa chừng | [043]–[052], [058] | real time không tải lại, hai–ba cửa sổ đồng thời |
+| Real time không lộ dòng ngoài quyền | [044], [045], [047], [049], [050], [051] (chạy không cần hook); [103], [104] (dòng quan hệ mới / đồng bộ lặp, cần hook) | xem SF-2 |
+
+- Không có case security nào chỉ chạy được khi có hook ngoài [085], [103], [104]: **24/26 case security nhóm A chạy được chỉ cần DevTools + nhiều phiên đăng nhập** (không cần hook / TK Zalo thật). Hard gate security **chứng minh được** ngay khi dựng seeder §3.1–3.3; phần phụ thuộc hook chỉ là kênh "dòng do đổi quan hệ" ([103], [104]).
+
+## 6. Hard gate `cross-service-e2e` — chạy được tới đâu
+
+27 case ghi "cross-service-e2e" ở Note (4 chạy được không cần hook, 16 Blocked có điều kiện, 7 Chờ):
+
+| Nhóm | Case | Điều kiện chạy | Tác động tới chứng minh hard gate |
+| --- | --- | --- | --- |
+| Hub có sự kiện, chỉ cần TK Zalo thật (Z3 + app Zalo của khách) | [008] (AC-02[1]), [009] (AC-02[2]), [013] (AC-04[2]), [015] (AC-05[2]) | TK thật, không hook | **Chứng minh được** nhánh Hub có sự kiện: tin đến, chủ TK nhắn từ app Zalo, khách gửi / chấp nhận lời mời |
+| Cần TK thật / QR, không hook | [006] OA, [007], [010], [055], [091], [093], [094], [096] (QR Z5) (8 case Blocked có điều kiện; 7 trong số đó ghi cross-service-e2e, trừ [007]) | Blocked nếu thiếu TK Zalo thật / QR | AC-19 (mất kết nối → nối lại) và BR-14a vế thu hồi / từ chối ngoài Gopany chứng minh được nếu có TK Z4 / Lan M thật |
+| **Cần hook / seeder Dev** (24 case) | [064]–[069] (cặp Z6 – khách seeder), [085]–[090] (chưa xác định, khách bị xóa, lỗi tạm thời), [097], [101]–[104] (đến muộn / lặp, chưa xác định), [106]–[110] (liên kết lại, dữ liệu cũ, TK mất kết nối), [019]/[020] (thất bại — hoặc DevTools Offline) | Blocked (môi trường) nếu Dev không cấp hook (Q-04) | **Không chứng minh được** nếu thiếu hook: BR-13e, 13f, BR-14c, 14d, 14e, BR-15a…d, AC-11, 20, 22, 24, 26 (tới 14 mã). Đây là phần lớn của §5 "Nguồn dữ liệu" và §7 "Data Migration" |
+| **Chờ** (7 case) | [018], [092], [099], [100], [095], [098], [112] | Q-02, Q-03, Q-05 | **Không tính phủ**: nhánh Hub **thiếu** sự kiện (BR-14b / AC-23) và nhánh đối phương xóa bạn có sự kiện không có case khẳng định nào |
+
+- Kết luận: thiết kế cross-service-e2e **đủ bề mặt** (mọi dòng §5 và §7 đều có case), nhưng khi chạy: **chỉ nhánh "Hub có sự kiện" + mất / nối kết nối chứng minh được**; nhánh "Hub thiếu sự kiện" (AC-23) không có case nào ngoài Chờ; các điều kiện khó phụ thuộc hook. Theo TP `:208` hard gate `cross-service-e2e` yêu cầu "AC-02, 05[2], 19, 26 pass": AC-02, 05[2] chạy được, AC-19 cần TK Z4 / Lan M thật, **AC-26 [106]/[107] cần QR Z7 + hook thứ tự** → có thể chưa đạt. Sign-off nên ghi riêng 24 case hook + 7 Chờ là "chưa phủ" (đúng như TP `:210`), không tính pass.
+- Số Chờ 8 (TP ước ~9–11) và Blocked 32 (TP ước 12–14): Blocked cao gấp ~2,5 lần ước — đã ghi ở `:384`, không trừ; nhưng nghĩa là gần một phần tư số case phụ thuộc Dev cấp hook / TK thật.
+
+## 7. Should-fix
+
+| # | Mức | Case · dòng | Vấn đề | Đề xuất (builder: qa-test-case-writer) |
+| --- | --- | --- | --- | --- |
+| SF-1 | medium (hard gate) | [HTNL_033] `:96` b2–b4; [HTNL_036] `:99` b3; [HTNL_051] `:117` b5; [HTNL_103] `:186` b4 ↔ [HTNL_034] `:97` | Expected khẳng định "**Hệ thống từ chối**" cho request ngoài quyền, trong khi Q-20 (`:250`) hỏi chính điều đó — từ chối kèm mã lỗi hay trả thành công danh sách rỗng — và [034] đã ghi "từ chối cả request **hoặc** chỉ trả …". Nếu API trả 200 + danh sách rỗng thì [033], [036], [051], [103] Fail giả dù không lộ dữ liệu (TP §7.2 mục 7 cho phép khẳng định "từ chối + không trả dữ liệu", nhưng Quy ước 10 `:47` ghi "Expected chỉ khẳng định từ chối + không trả dữ liệu") | Đổi thành "từ chối **hoặc** trả rỗng; trong mọi trường hợp không có hội thoại / tên khách / preview / tổng số của TK ngoài quyền" (như [034]); giữ nguyên vế không lộ dữ liệu (đây mới là khẳng định theo `ZNL:46`) |
+| SF-2 | medium (hard gate) | [HTNL_103] `:186` b2–b4, [HTNL_104] `:187` b3–b5; [HTNL_008] `:66`, [HTNL_009] `:67` | (a) Chân "real time không lộ" chỉ kiểm bằng UI + API danh sách: nếu server **đẩy** sự kiện / dữ liệu hội thoại ngoài quyền xuống FE rồi FE ẩn đi thì UI và API list đều sạch nhưng vẫn rò. Không có bước nào xem frame / kênh push. (b) Chân này chỉ có [103], [104], đều cần hook (Blocked nếu thiếu) → hard gate "dòng do đổi quan hệ không lộ qua real time" không chứng minh được khi chưa có hook | (a) Thêm bước vào [103] (và [104]): mở DevTools → Network → kênh real time (WS / SSE) ở cửa sổ An và Cường trong bước 2, tìm tên "Tạ Quốc Việt" / mã hội thoại trong frame — Expected: không có. (b) Thêm cửa sổ quan sát An và Cường vào [008] / [009] (khách mới nhắn đến, chưa gán, TK Z3): ADM, Bình thấy dòng; An (không có quyền xem chưa gán), Cường (không có Z3) không thấy dòng nào, kể cả thoáng qua — chạy được bằng TK Zalo thật, không cần hook |
+| SF-3 | low (đã biết — không trừ) | [HTNL_099] `:180` b4, [HTNL_100] `:181` | AC-23 chỉ có case Chờ. `ZNL:99` đã cố định tiền đề "Hub không gửi sự kiện … Gopany tự đối chiếu thành công" và kết quả "dòng Lan tự xuất hiện theo thứ tự hiện tại … không cần reload"; INTAKE Q-03 (`:145`) ghi phần "tự xuất hiện không cần reload vẫn kiểm — GA-03". Q-02 chỉ quyết định **cách tạo** điều kiện (hook chặn sự kiện — thuộc Q-04 Blocked), không đổi Expected của AC-23 | Nếu Hồng đồng ý: [099] bỏ Q-02, khẳng định "dòng Lan N tự xuất hiện, đúng thứ tự, không reload" (hook chặn sự kiện thiếu → Blocked Q-04); [100] giữ Chờ Q-03 (chỉ vế số giây). Khi đó AC-23 có case A không Chờ → đếm nghiêm 26/26 (headline = nghiêm = 100%, total 94.00). Quyết định planner / Hồng, không bắt buộc |
+| SF-4 | low | [HTNL_081] `:154`, [HTNL_082] `:156`, [HTNL_083] `:157`, [HTNL_084] `:158`; [HTNL_058] `:125` b3 | (a) Expected nhóm A dựa hành vi / chữ của **Z05** (chữ trống Cá nhân, Cá nhân gồm người lạ, Nhóm, giữ nháp khi dòng biến mất, "chỉ hiển thị kết quả điều kiện mới nhất") nhưng Trace chỉ `BR-16 · BR-01 · GA-11` — mã Z05 không có ở Trace (Nguồn ở Note có `ZBL BR-06 / BR-07`, đúng dòng; cùng kiểu TKBL SF-4). (b) [058] b3 khẳng định toast "Đã ẩn trò chuyện" kèm "Hoàn tác" (nguồn G024), trong khi GA-09 chỉ cho khẳng định phần ZNL nói rõ, "không khẳng định chữ / hiệu ứng" | (a) Thêm "Z05 BR-06 / BR-07" vào Trace [081], [083], [084] hoặc chuyển nhóm B "regression"; giữ [082] vì BR-16 `ZNL:20`. (b) [058] b3 bỏ chữ toast, ghi "toast ẩn có nút Hoàn tác (ghi Actual)" |
+| SF-5 | low | [HTNL_005] `:62`, [HTNL_006] `:63`, [HTNL_094] `:172`, [HTNL_108] `:193`; ma trận `:302`, `:310`, `:311` | Ma trận BR liệt kê case khẳng định nhưng Trace của case không có mã: OOS-01 ← [005], [006] (Trace chỉ `BR-02 · AC-10`; Nguồn ở Note có `ZNL:24`); BR-14b ← [094] (Trace `BR-06 · BR-13d …`); BR-16 ← [108] (Trace `AC-20 · BR-15a …`). Truy vết hai chiều lệch 3 ô | Thêm `OOS-01` vào Trace [005], [006]; thêm `BR-14b` vào [094] (hoặc bỏ [094] khỏi dòng BR-14b); thêm `BR-16` vào [108] hoặc bỏ khỏi dòng BR-16 |
+| SF-6 | low | Quy ước 10 `:47`; [HTNL_103] `:186` b4, [HTNL_104] `:187` b5 | Quy ước 10 ghi "Gọi API trực tiếp bằng phiên khác chỉ ở nhóm [032]–[036], [051]" nhưng [103] b4 (phiên An / Cường) và [104] b5 (phiên An / Bình) cũng gọi API trực tiếp, mô tả ngắn hơn ("mô tả bằng lời"), không nêu R-NL / R-NL2, thao tác "chỉ đổi một tham số" như [032] | Sửa Quy ước 10 thêm [103], [104]; mô tả b4 / b5 theo mẫu [032] (R-NL, R-NL2, phiên, tham số TK) để người chạy không phải đoán |
+| SF-7 | low | [HTNL_117] `:211` b3; [HTNL_118] `:212` b3; [HTNL_124] `:220` b3; [HTNL_125] `:221` b3 | Brief §8: vế tài liệu đã khẳng định không nằm trong ĐO & GHI. Bốn case nhóm B chứa "kỳ vọng tham chiếu / tham khảo" về điều đã có case A: trạng thái cuối theo quyền ([118] ↔ [044]/[045]), không có Lan M vì quan hệ cuối là bạn ([124], [125] ↔ BR-04 / [093]), tổng số = 3 ([117] ↔ [032]) | Bỏ vế "kỳ vọng tham chiếu" khỏi ô ĐO & GHI (chỉ đo độ trễ, nhấp nháy, dòng trùng, dòng treo) hoặc ghi "đã khẳng định ở [044] / [093] / [032]" |
+| SF-8 | low | [HTNL_064] `:133` bước 6; [HTNL_067] `:136` bước 6 | Header file (`:3`) ghi "bước Khôi phục không có Expected" nhưng hai case đặt Expected b6 trên bước bắt đầu bằng "Khôi phục: …" ("dòng rời Người lạ" ở [064]; "dòng 'Khách Dũng 10' trở lại giữa 'Khách Dũng 09' và 'Khách Dũng 11'" ở [067]) | Tách thành bước 6 "Khôi phục" (không Expected) và bước 7 "Kiểm sau khôi phục" (có Expected), hoặc bỏ Expected 6 nếu chỉ để xác nhận seed |
+| SF-9 | low (`missing-case-class`) | AC-01 [007] `:65`; AC-03 [011] `:69`; AC-09 [037] `:101`; AC-16 [074] `:145`; AC-18 [080] `:153`; AC-21 [096] `:175` | Mỗi AC chỉ 1 case Positive riêng; Edge / Negative nằm ở case BR lân cận ([013], [016], [023], [085], [105]) nên acCoverage không bị trừ, chỉ trừ caseCompleteness | Không bắt buộc cho loop này. Gợi ý ưu tiên khi vá đợt sau: AC-03 thêm Edge "trả lời từ app Zalo khi đang đọc"; AC-18 thêm Negative "dòng đầu tiên có nhưng không đủ điều kiện Phân loại vẫn trống" ([040] đã gần) |
+
+## 8. Nit
+
+| # | Vị trí | Nội dung |
+| --- | --- | --- |
+| N-1 | [001]–[004] `:57-60` (`ZNL:33-36`), [081] `:154` (`ZNL:55`), [085] `:160` (`ZNL:37`), [087] `:162` (`ZNL:35`), [088] `:164` (`ZNL:38`), [090] `:166` (`ZNL:66`), [112] `:197` (`ZNL:69`) | Trích ngoặc kép không phải chữ nguyên văn: ghép hai ô bảng bằng "—" ("Hai bên chưa kết bạn — Hiển thị, …") hoặc đổi nháy kép → nháy đơn. Bỏ ngoặc kép hoặc chép đúng chữ (mỗi ô một trích) |
+| N-2 | Note [HTNL_113]–[HTNL_127] `:206-223` | 15 case nhóm B không có dòng "KHÔNG tính phủ" (Thống kê `:265` khẳng định "không tính phủ"). Brief không bắt buộc, nhưng TKBL SF-1 đã coi là chuẩn; thêm một dòng cho đồng nhất |
+| N-3 | [HTNL_024] `:86` b5 ↔ [HTNL_003] `:59` b4 | Cùng kiểm 5 khách bạn (H20, H21, H22, H32, H34) có ở Tất cả · Z1; [024] chủ yếu là mốc "đủ" cho security — có thể bỏ b5 hoặc ghi "xem [003]" |
+| N-4 | [HTNL_018], [092], [099], [100] `:78`, `:169`, `:180`, `:181` | Bốn case `Chờ Q-02` quanh một hành động "xóa bạn trên Zalo" (đối phương / chủ TK, có / không sự kiện Hub). Khác nhau về chủ thể và nhánh nên giữ; nếu Q-02 trả lời "Hub không có sự kiện xóa bạn" thì [018], [092] chuyển nhánh tự đối chiếu và nên gộp với [099] |
+| N-5 | [HTNL_105] `:189` b1; Quy ước 4 `:36` | [105] bỏ mọi lựa chọn TK ("không Phân loại") ở ADM; Quy ước 4 / TP §3.2 dặn ADM luôn ghi rõ TK. Không ảnh hưởng Expected (chỉ kiểm vắng "Lan Q"), nhưng nên nêu TK cho đồng nhất |
+
+## 9. Việc cần planner / writer vá (không loop-back)
+
+- **Planner (TP / INTAKE)** — chỉ các lệch đã liệt kê ở `NR-HOI-THOAI-NGUOI-LA.md:375-390` (không tính lại): seed Z4–Lan C2 và Lan F (thêm vào TP §3.4), seed BR-14a "đúng cặp" (hai TK động), Q-15 căn cứ tạm, lệch AC-12 so với TP §3.6, số case thực tế 127 (TP ước ~184), Chờ 8 / Blocked 32, BR-02 vế xóa lịch sử phủ bằng [057], ranh giới security API, seed CG05 / DG10 / DG21 / người gắn thẻ AC-18 là Bình, Q-17…Q-24 vào INTAKE §5 / TP §5.1, SĐT H27 (Q-22). Thêm: TP `:208` Exit "AC-26 pass" cần ghi rõ phụ thuộc QR Z7 + hook thứ tự; thêm Entry "Dev cung cấp hook cho 24 case" thành điều kiện sign-off riêng.
+- **Writer** — SF-1 và SF-2 trước khi thực thi hard gate (hai case sửa ý nghĩa Expected + thêm bước quan sát); SF-3…SF-8 cơ học (~12 case: [005], [006], [058], [064], [067], [081], [083], [084], [094], [108], [117], [118], [124], [125] + Quy ước 10); SF-9 tuỳ chọn.
+- **Điểm Hồng quyết (không trừ điểm):** (i) SF-3 — tách [099] để AC-23 có case A không Chờ hay giữ Chờ Q-02; (ii) Status tài liệu trống (Q-01): sign-off chỉ khi BA xác nhận duyệt; (iii) có chạy hard gate `cross-service-e2e` khi chưa có hook (24 case Blocked + 7 Chờ không tính pass); (iv) ảnh hưởng chéo Z05 BLHT (X-1): Hồng chốt không sửa run này — vẫn cần re-review BLHT sau khi ZNL duyệt (`:353`).

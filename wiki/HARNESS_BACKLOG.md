@@ -728,6 +728,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P3
 - **Status:** open
 
+### HB-079 — Quét Outline phải quét TOÀN collection (Hồng dặn 23/12), không chỉ 2 trang cha đã biết (HRM, Zalo Chat) — tài liệu mới nằm ở nhánh khác (2.2. PRDs › CMS Document) — run OUTLINE-2312
+- **Phát hiện ngày:** 2026-12-23
+- **Phát hiện trong task:** OUTLINE-2312 Phase 0 — `wiki/qa/features/OUTLINE-2312/_notes.md` ("Quét toàn collection 'Gopany Space Home' (1368 trang). Hồng chọn chạy 1 tài liệu") và `_brief-orchestrator.md` §1 (tài liệu "Bot noti …" ở 2. Product Management › 2.2. PRDs › CMS Document, Approved, v1.4, chưa có case nào)
+- **Loại:** process-debt
+- **Friction:** Hai run trước (OUTLINE-1712, OUTLINE-2112) chỉ quét 2 trang cha cố định ("[HRM]_Công việc", "Zalo Chat"); tài liệu NR "Bot noti" (và tài liệu anh em "khách mới đăng ký", chưa có case) nằm ở nhánh khác nên không bao giờ lọt vào danh sách. Chỉ phát hiện khi Hồng dặn quét cả collection (1368 trang). Quét theo nhánh cha cố định = bỏ sót tài liệu Approved chưa có case; quét theo `updatedAt` thì sai (HB-074).
+- **Đề xuất:** (a) quy trình quét của `qa-orchestrator`: duyệt **toàn collection**, lọc theo (Status Approved / có tiền tố [NR] [CR] [CR-NR]) **và** chưa có file `wiki/qa/test-cases/<feature>.md` / chưa có tiền tố trích trong wiki; (b) lưu danh sách "đã quét — chưa chọn" (vd NR "Bot noti - khách mới đăng ký", `BNDK:`) vào brief / `_notes.md` để lần sau không phải quét lại; (c) diff nội dung theo HB-074 cho tài liệu đã có case; (d) cột "nhánh cha" trong brief để biết còn nhánh nào chưa quét.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-080 — Case "không có tin" của tính năng bot / Job cần khuôn đối chứng "bot đang sống" ([ĐỐI-CHỨNG-GD]) ngay từ TP, không đợi review (8 case [064][065][067][068][070]–[073] thiếu đối chứng → Pass giả khi bot hỏng) — run OUTLINE-2312
+- **Phát hiện ngày:** 2026-12-23
+- **Phát hiện trong task:** OUTLINE-2312 Phase 8, NR-BOT-NOTI-DOI-GOI — `qa/reviews/REVIEW-NR-BOT-NOTI-DOI-GOI.md` M-2 (`:63`) + L1.2 (M-2 đóng); `qa/test-cases/NR-BOT-NOTI-DOI-GOI.md` quy ước chung mục 15 + TP §3.3
+- **Loại:** template-gap
+- **Friction:** Writer P2 chỉ có khuôn [ĐỐI-CHỨNG] cho case Job (log Job + Company đối chứng có tin); 8 case giao dịch / nội bộ kết luận "không có tin mang companyId …" chỉ dựa [LỌC] theo companyId + cửa sổ thời gian, không có tin dương trong cùng cửa sổ chứng minh webhook / bot đang chạy → Pass giả khi bot hỏng. Reviewer bắt ở loop 0 (major), phải vá 8 case + quy ước + TP. Họ chung với "case phủ định thiếu đối chứng" ở các feature có hành vi không-gửi / không-hiển thị.
+- **Đề xuất:** (a) checklist planner / writer cho tính năng **gửi tin / thông báo / Job**: mọi case khẳng định "không có tin / không gửi" phải kèm **đối chứng dương trong cùng cửa sổ quan sát** (tin dựng của case lân cận hoặc Company đối chứng); thiếu đối chứng → kết luận `NA`, không `Pass`; (b) đưa khuôn [ĐỐI-CHỨNG-GD] (giao dịch) + [ĐỐI-CHỨNG] (Job) vào `qa-test-case-writer` / template test-case như quy ước chung sẵn có; (c) TP có mục "đối chứng bot sống" ở §3.3 ngay từ đầu; (d) reviewer thêm kiểm "mọi Expected phủ định có đối chứng" vào bước ② / ⑤ cho feature loại này.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-081 — Tính năng backend / Job / bot: 122/143 case (85%) cần hook Dev E-xx ngoài sandbox → bảng hook E-xx phải có từ Intake và Dev xác nhận TRƯỚC Phase 3 / trước lịch Round (rủi ro Blocked môi trường, không phải Chờ Q) — run OUTLINE-2312
+- **Phát hiện ngày:** 2026-12-23
+- **Phát hiện trong task:** OUTLINE-2312 Phase 1–8, NR-BOT-NOTI-DOI-GOI — `qa/test-cases/NR-BOT-NOTI-DOI-GOI.md` Thống kê ("Có ≥ 1 E-xx 133 / 143; cần hook / quyền Dev ngoài sandbox E-06 122 / 143"; E-01 68, E-02 32, E-14 25, E-17 18), `REVIEW-NR-BOT-NOTI-DOI-GOI.md` mục 8.3 (INTAKE ước 50–70 Blocked, thực tế vượt) và `_notes.md` (E-15…E-17 thêm ở Phase 2)
+- **Loại:** template-gap
+- **Friction:** Tính năng không có UI (bot Mattermost + Job hằng ngày) → gần như mọi case cần dựng trạng thái theo thời gian (đổi ngày hết hạn E-01, chạy Job thủ công E-02, giả callback E-03, tắt webhook E-04, đọc log E-05, công cụ nội bộ E-07, mã ưu đãi E-08…). Intake chỉ liệt kê E-01…E-14 và ước Blocked 50–70; TP phải thêm E-15…E-17; thực tế 85% case ngoài sandbox. Nếu Dev chưa cấp E-01 / E-02 / E-06 trước Round thì gần như toàn bộ P1 / P2 `Blocked (môi trường)` — ảnh hưởng thẳng đến sign-off nhưng bị phát hiện muộn, và ước Blocked của Intake lệch xa (cùng họ HB-076).
+- **Đề xuất:** (a) Intake mẫu cho feature backend / Job / bot: bảng **hook Dev E-xx** (điều kiện, cách Dev cấp, ai xác nhận, môi trường) + ước **tỉ lệ case phụ thuộc hook** tính từ số AC / BR cần trạng thái theo thời gian, không đếm tay; (b) orchestrator gate Phase 1 → 2: gửi bảng E-xx cho Dev **trước** Phase 3 và ghi trạng thái xác nhận vào brief (vẫn shift-left được, nhưng ghi rõ "chưa Dev xác nhận"); (c) TP ghi riêng số case Blocked (môi trường) và điều kiện sign-off theo hook (đã làm ở BNDG TP §3.2 + Thống kê); (d) tách "Blocked môi trường" khỏi "Chờ Q" trong matrix cột QA status để sign-off không nhầm.
+- **Ưu tiên:** P2
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)

@@ -755,6 +755,33 @@ Bắt buộc log proposal khi:
 - **Ưu tiên:** P2
 - **Status:** open
 
+### HB-082 — Lịch chạy phải kiểm khả thi cho MỌI slot (số case × thời lượng ước ≤ khung, 1 tester) ngay khi lập TP và khi gộp part: loop 0 chỉ bắt S2, loop 1 mới bắt S1 (122 case trong 3 giờ) → Round dài thêm 3 ngày; kèm kiểm "case không chạy trước điều kiện của nó" ([163]) — run OUTLINE-2412
+- **Phát hiện ngày:** 2026-12-24
+- **Phát hiện trong task:** OUTLINE-2412 Phase 2 / 8, APP-004 — `qa/reviews/REVIEW-APP-004.md` M-1 (S2 4 giờ vs 13 case biên ≈ 6–7,5 giờ) và N-1 (`:179`–`:181`, "lỗi của reviewer: loop 0 chỉ kiểm khung S2, không đối chiếu số case / thời lượng cho mọi slot"); `qa/test-plans/TP-APP-004.md:104` (S1 T 09:00–12:00) vs `qa/test-cases/APP-004.md:683` cũ (122 case vào S1); sau sửa `APP-004.md:706`–`:726` (S1 tách S0a…S0g, ≈ 23 giờ 05 phút thao tác, "Round dài thêm 3 ngày", brief ước 1–2 ngày); `[GNLK_163]` S1 → S6 (`APP-004.md:708`); `OUTLINE-2412/_notes.md` ("Review loop 1", "Writer tách S1 xong")
+- **Loại:** checklist-fix
+- **Friction:** Planner chia slot theo ngày / giờ của TP nhưng không tính số case × thời lượng cho từng slot; writer gộp part cũng không tính lại. Reviewer loop 0 chỉ thấy S2 quá tải (13 case biên ± phút) và để lọt S1: 122 case (128 chạm S1) trong khung 3 giờ cho 1 tester ≈ 1,5 phút / case trong khi đa số case tạo tài khoản bằng OTP / Google / Apple mất vài phút. Hậu quả: loop 1 phải mở thêm 1 vòng, tách S1 thành 7 buổi S0a…S0g, dời S0 lên T−4, Round thêm 3 ngày (kéo theo Dev trực T−4…T+1) và lịch cuối Hồng chưa xác nhận. Cùng lúc phát hiện lỗi thứ tự: `[GNLK_163]` bị xếp S1 nhưng cần số liệu R-22 do `[GNLK_100]` dựng ở S3 (case chạy trước điều kiện của chính nó) — không có bước nào kiểm "mỗi case chạy sau case / sự kiện nó phụ thuộc".
+- **Đề xuất:** (a) TP có **bảng khả thi lịch** bắt buộc: mỗi slot ghi số case, công thức ước thời lượng (vd 3 phút chuẩn bị + 1 phút / bước + 5 phút / tài khoản OTP + 4 phút / bước cần Dev), tổng ≤ khung và ≤ số tester; planner tự kiểm khi lập TP **và** khi đồng bộ sau gộp; (b) `qa-reviewer` thêm mục "khả thi lịch **mọi** slot (không chỉ slot tải nặng nhất)" vào bước ③ / ⑤ cho feature có lịch theo giờ; (c) script merge kiểm "case không xếp vào slot trước điều kiện / dữ liệu nó cần" (Precondition tham chiếu case / slot khác → slot của case ≥ slot của nguồn); (d) orchestrator: khi brief ước thời lượng Round, đối chiếu với tổng ước của TP trước khi giao writer.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-083 — TP phải cấp trước dải định danh NEW-* và tên seed bổ sung theo part trước khi giao writer song song (4 part tự lấy dải chồng nhau, BR-15 trùng tên, kho 60 → cần 101) — run OUTLINE-2412
+- **Phát hiện ngày:** 2026-12-24
+- **Phát hiện trong task:** OUTLINE-2412 Phase 3, APP-004 — `qa/test-cases/APP-004.md:602` ("Các part tự lấy NEW-* chồng nhau: P1 S001…S026; P2 S001…S045; P3 S040…S060; P4 S051…S060; E / G / A cũng trùng"), `:604`–`:610` (bảng cấp lại: NEW-S cần 100 + S091 dự phòng vs TP §3.4 kho 60 → thiếu 41), `:598` (BR-7 / giữ lượt R-14 TP chưa ghi); `OUTLINE-2412/_notes.md` Phase 3 (P1 BR-15 `GNLK-RefX` TRÙNG TÊN với P2 BR-15; P3 thêm BR-RX + 6 profile H-nn; P4 thêm R-P4-01 + BR-P4-01/02; "8 mục planner cần sửa TP"); `REVIEW-APP-004.md` m-4 (NEW-S 100 không 101), m-5 (NEW-E001 dùng lại chưa ghi TP)
+- **Loại:** template-gap
+- **Friction:** TP cấp kho định danh dùng một lần (NEW-S / E / G / A) và bảng seed R-nn / BR-nn nhưng không chia dải theo part; 4 writer chạy song song nên mỗi part tự đánh số từ đầu (NEW-S001…, NEW-S040…, NEW-S051…) → chồng nhau; 2 part cùng thêm "BR-15 GNLK-RefX" (cùng mục đích, trùng tên); ba part thêm seed / profile ngoài TP (BR-RX, H-08…H-14, R-P4-01, BR-P4-01/02). Số định danh thực dùng 100 so với kho TP 60 (ước thiếu hụt từ đầu, không đếm theo số case tạo tài khoản). Merge agent phải cấp lại toàn bộ dải, bảng đổi ID-MAP §3, rồi planner sửa lại TP (8 mục) và reviewer bắt thêm lệch nhỏ (m-4 / m-5). Cùng họ HB-076 (ước lệch) và các HB về gộp part (ID-MAP).
+- **Đề xuất:** (a) planner chia sẵn **dải NEW-* và tiền tố tên seed theo part** (vd P1 S001…S030, P2 S031…S080, P3 S081…S110, P4 S111…S130; seed bổ sung ghi `BR-P<n>-nn` / `R-P<n>-nn`) trong TP §3.4 / §7 và đưa vào brief từng writer; (b) kho NEW-* tính theo **số case tạo tài khoản thực** (ước từ bảng AC × phương thức đăng ký), cộng dự phòng ≥ 20%, không con số tròn 60; (c) writer chỉ tạo seed ngoài TP trong dải đã cấp, ghi vào mục "Seed bổ sung ngoài TP" để merge không phải đổi tên; (d) script merge kiểm 0 định danh trùng giữa part và đối chiếu tổng dùng với kho TP, cảnh báo khi vượt.
+- **Ưu tiên:** P2
+- **Status:** open
+
+### HB-084 — Trước khi chuyển case nhóm A → B (hoặc bỏ case), phải kiểm mã trace của case có mất phủ nhóm A không và báo người quyết TRƯỚC khi chọn ([127] → TK-01 mất phủ) — run OUTLINE-2412
+- **Phát hiện ngày:** 2026-12-24
+- **Phát hiện trong task:** OUTLINE-2412 Phase 8, APP-004 — `qa/reviews/REVIEW-APP-004.md` (loop 0 m-6 `:88` "Rút [127] về phần APP-004 hoặc chuyển sang nhóm B" + mục 10 `:116` "[127] ở lại nhóm A hay chuyển B" — không nêu hệ quả mất phủ TK-01; loop 1 m-6 `:155` "Closed (hệ quả đã biết)"); `qa/test-cases/APP-004.md:215`, `:220` (`[GNLK_135]` TK-01 "liên quan", KHÔNG tính phủ), `:342` (118 + 7 / 127, chưa phủ nhóm A: HN-01, TK-01); `OUTLINE-2412/_notes.md` ("HỆ QUẢ: TK-01 mất phủ nhóm A (case A duy nhất là [127] cũ)")
+- **Loại:** coverage-gap
+- **Friction:** Reviewer đề xuất chuyển `[127]` sang nhóm B (ô "Thời gian ghi nhận link" thuộc ADM-010, bước hạn trùng `[005]`); Hồng chọn "chuyển B" nhưng hệ quả mất phủ mã TK-01 ở nhóm A (case A duy nhất của TK-01) chỉ lộ ra sau khi writer sửa xong, không nằm trong lựa chọn trình Hồng ở loop 0. Hậu quả: phải đổi số 9 case (`[128]`–`[135]` cũ), đồng bộ lại Thống kê / ma trận / TP / INTAKE / ID-MAP, ma trận chỉ còn "118 + 7 một phần / 127, chưa phủ A: HN-01, TK-01", loop 1 phải ghi "hệ quả đã biết". acCoverage không đổi (TK-01 là mã truy vết, không phải AC) nên điểm không phản ánh, nhưng người đọc ma trận cần biết.
+- **Đề xuất:** (a) reviewer / writer, **trước** khi đề xuất hoặc thực hiện chuyển A → B / xoá case: liệt kê mã Trace của case và kiểm mỗi mã còn ≥ 1 case A không Chờ khác không; nếu mất phủ → ghi "mất phủ nhóm A: <mã>" ngay trong câu hỏi trình người quyết, kèm phương án giữ phủ (tách phần trong phạm vi thành case A mới, hoặc khẳng định đúng chữ spec ở nhóm A còn vế ngoài phạm vi sang B — theo quyết định "Vế BR không có AC → nhóm A" của Hồng); (b) script `check` của writer in danh sách "mã mất phủ nhóm A so với bản trước sửa" mỗi lần sửa theo review; (c) bảng "Điểm cần Hồng quyết" của REVIEW có cột "ảnh hưởng phủ".
+- **Ưu tiên:** P3
+- **Status:** open
+
 ---
 
 ## Done Items (changelog)
